@@ -155,6 +155,10 @@
                                     </div>
                                 </div>
                             </fieldset>
+                            {{--  @if ($Maquila->Clientes->social_reason == "QUALA ECUADOR S.A.")
+                               hola es QUALA
+                            @else  --}}
+
                             <form action="{{ route('adm.Guias.Maquila.update', $Maquila->Guias->id) }}" method="POST">
                                 @method('PUT')
                                 @csrf
@@ -198,6 +202,7 @@
                                     </x-jet-button>
                                 </div>
                             </form>
+                            {{--  @endif  --}}
                             </div>
         </div>
     </div>

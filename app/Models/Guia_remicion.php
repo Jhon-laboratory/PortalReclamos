@@ -47,6 +47,11 @@ class Guia_remicion extends Model
     //     return $this->hasOne();
     // }
 
+    function Cabeceras()
+    {
+        return $this->belongsToMany(Cabecera::class, 'cabecera_id');
+    }
+
     function UsuarioFirma()
     {
         return $this->hasOne(User::class,'id','user_id');

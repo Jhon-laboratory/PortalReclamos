@@ -37,6 +37,7 @@
                                         <th>ID</th>
                                         <th>Orden de Trabajo</th>
                                         <th>N° Guia</th>
+                                        <th>Cliente</th>
                                         <th data-priority="1">Proveedor</th>
                                         <th>Fecha de la Solicitud</th>
                                         <th>Estado</th>
@@ -49,16 +50,17 @@
                                         <td>{{ $listados->id }}</td>
                                         <td> <strong>{{ $listados->Cabecera->codigo }}</strong></td>
                                         <td> <strong>{{ $listados->n_guia }}</strong></td>
+                                        <td> {{ $listados->Cabecera->Clientes->social_reason }} </td>
                                         <td>{{ $listados->Cabecera->Proveedores->social_reason }}</td>
                                         <td>{{ $listados->Cabecera->fecha }}</td>
                                         <td>
 
                                            @switch($listados->estado)
                                                     @case(3)
-                                                    <span class="bg-green-500 p-1 rounded text-white">Cerrado Operación - Maquila</span>
+                                                    <span class="bg-green-500 p-1 rounded text-white">Guia de entrega Cerrado</span>
                                                     @break
                                                     @case(5)
-                                                    <span class="bg-orange-500 p-1 rounded text-white">Cerrado Maquila - Operación</span>
+                                                    <span class="bg-orange-500 p-1 rounded text-white">Guia de avances Cerrado</span>
                                                     @break
                                                 @default
 

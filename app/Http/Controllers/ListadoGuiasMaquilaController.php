@@ -21,6 +21,12 @@ class ListadoGuiasMaquilaController extends Controller
             })->get();
         } else {
             $listado = Guia_remicion::whereIn('estado', [3, 5])->get();
+                // $listado = Guia_remicion::whereIn('estado', [3, 5])->with('Cabecera', function($query){
+                //     foreach (auth()->user()->Employee->clients as $ids) {
+                //         $client_id[] = $ids->id;
+                //       }
+                //     $query->whereIn('client_id', $client_id);})->get();
+        // dd($listado->Cabecera);
         }
         return view('modulos.ListadoGuiasMaquila.index', compact('listado'));
     }

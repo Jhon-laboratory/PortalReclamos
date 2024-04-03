@@ -37,6 +37,7 @@
                                         <th>ID</th>
                                         <th>Orden de Trabajo</th>
                                         <th>N° Guia</th>
+                                        <th>Cliente</th>
                                         <th data-priority="1">Proveedor</th>
                                         <th>Fecha de la Solicitud</th>
                                         <th>Estado</th>
@@ -44,16 +45,17 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                   @foreach ($Cabecera as $Cabeceras )
+                                   @foreach ($Cabeceras as $cabeceras )
                                        <tr>
-                                        <td>{{ $Cabeceras->id }}</td>
-                                        <td> <strong>{{ $Cabeceras->Cabecera->codigo }}</strong></td>
-                                        <td> <strong>{{ $Cabeceras->n_guia }}</strong></td>
-                                        <td>{{ $Cabeceras->Cabecera->Proveedores->social_reason }}</td>
-                                        <td>{{ $Cabeceras->Cabecera->fecha }}</td>
+                                        <td>{{ $cabeceras->id }}</td>
+                                        <td> <strong>{{ $cabeceras->Cabecera->codigo }}</strong></td>
+                                        <td> <strong>{{ $cabeceras->n_guia }}</strong></td>
+                                        <td>{{ $cabeceras->cabecera->Clientes->social_reason }}</td>
+                                        <td>{{ $cabeceras->Cabecera->Proveedores->social_reason }}</td>
+                                        <td>{{ $cabeceras->Cabecera->fecha }}</td>
                                         <td>
 
-                                            @switch($Cabeceras->estado)
+                                            @switch($cabeceras->estado)
                                                 @case(2)
                                                 <span class="bg-lead-500 p-1 rounded text-white">En confirmación</span>
                                                     @break
@@ -76,16 +78,23 @@
                                         <td>
                                             <div class="btn-group btn-group-sm" role="group">
 
-                                                @switch($Cabeceras->estado)
+                                                @switch($cabeceras->estado)
                                                     @case(1)
-                                                    <a href="{{ route('adm.pdf.guia.operacion', encrypt($Cabeceras->cabecera_id)) }}" target="_blank" class="btn btn-green-500 text-white border"><i class="fa fa-file-pdf"></i></a>
-                                                    <a href="{{ route('adm.Operacion.Maquila', encrypt($Cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                    <a href="{{ route('adm.pdf.guia.operacion', encrypt($cabeceras->cabecera_id)) }}" target="_blank" class="btn btn-green-500 text-white border"><i class="fa fa-file-pdf"></i></a>
+                                                    <a href="{{ route('adm.Operacion.Maquila', encrypt($cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                        @break
+                                                        @case(2)
+                                                         @if ($cabeceras->cabecera->client_id == 2)
+                                                         <a href="{{ route('adm.Operacion.Maquila', encrypt($cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                         @else
+
+                                                         @endif
                                                         @break
                                                         @case(4)
-                                                        <a href="{{ route('adm.Confirmar.Operacion.Maquila', encrypt($Cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                        <a href="{{ route('adm.Confirmar.Operacion.Maquila', encrypt($cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
                                                         @break
                                                         @case(5)
-                                                        <a href="{{ route('adm.Guia.confirmacion.maquila', encrypt($Cabeceras->id)) }}" target="_blank" class="btn btn-orange-500 text-white border"><i class="fa fa-file-pdf"></i></a>
+                                                        <a href="{{ route('adm.Guia.confirmacion.maquila', encrypt($cabeceras->id)) }}" target="_blank" class="btn btn-orange-500 text-white border"><i class="fa fa-file-pdf"></i></a>
                                                         @break
 
                                                     @default

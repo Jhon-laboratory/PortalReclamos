@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Cabecera;
 use App\Models\Guia_remicion;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use PDF;
 
@@ -17,10 +18,18 @@ class Guia_MaquilaController extends Controller
      */
     public function index()
     {
-        //
-       $Cabecera = Guia_remicion::whereIn('estado', [1,2,4])->get();
+        //dd(auth()->user()->Employee->clients);
+        // foreach (auth()->user()->Employee->clients as $ids) {
+        //   $client_id[] = $ids->id;
+        // }
+        // dd($client_id);
+       $Cabeceras = Guia_remicion::whereIn('estado', [1,2,4])->with('Cabecera', function($query){
+        foreach (auth()->user()->Employee->clients as $ids) {
+            $client_id[] = $ids->id;
+          }
+        $query->whereIn('client_id', $client_id);})->get();
 
-       return view('modulos.Guias_Maquila.index', compact('Cabecera'));
+       return view('modulos.Guias_Maquila.index', compact('Cabeceras'));
     }
 
     /**
@@ -31,7 +40,7 @@ class Guia_MaquilaController extends Controller
     public function ConfirmaOperacion($id)
     {
       $Maquila = Cabecera::find(decrypt($id));
-      $Avance = Guia_remicion::where('cabecera_id', decrypt($id))->get();
+    //   $Avance = Guia_remicion::where('cabecera_id', decrypt($id))->get();
       return view('modulos.Maquila_confirmacion.confirmaOperacion', compact('Maquila'));
     }
      /**

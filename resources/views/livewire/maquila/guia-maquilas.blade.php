@@ -162,6 +162,7 @@
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Detalles de compomentes</legend>
                                         <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Detalles de compomentes</legend>
                                     <div class="ms-4">
+
                                         <table class="table w-100 text-green-400">
                                             <thead>
                                                 <th>Sku</th>
@@ -170,6 +171,24 @@
                                                 <th>Fecha de vencimiento</th>
                                             </thead>
                                             <tbody>
+                                            @if ($Inf->Clientes->social_reason == "QUALA ECUADOR S.A.")
+                                            @foreach ($Inf->Componentes as $Component)
+                                            <tr>
+                                                <td style="color: black">
+                                                    {{ $Component->Codigos->codigo }}
+                                                </td>
+                                                <td style="color: black">
+                                                    {{ $Component->Codigos->descripcion }}
+                                                 </td>
+                                                 <td style="color: black">
+                                                    <input type="number" class="form-control rounded" wire:model.defer="avance.{{ $Component->id }}">
+                                                 </td>
+                                                 <td style="color: black">
+                                                    {{ $Component->fecha }}
+                                                </td>
+                                            </tr>
+                                            @endforeach
+                                               @else
                                              @foreach ($Inf->Componentes as $Component)
                                                 <tr>
                                                     <td style="color: black">
@@ -186,14 +205,22 @@
                                                     </td>
                                                 </tr>
                                             @endforeach
+                                            @endif
                                         </tbody>
                                         </table>
                                     </div>
                                 </fieldset>
+                                @if ($Inf->Clientes->social_reason == "QUALA ECUADOR S.A.")
+                                <div class="text-center">
+                                    <x-jet-button id="confirmaction" wire:click='Quala' class="mt-4">Confirmar Acción
+                                    </x-jet-button>
+                                </div>
+                                @else
                                 <div class="text-center">
                                     <x-jet-button id="confirmaction" wire:click='saveSignature' class="mt-4">Confirmar Acciones
                                     </x-jet-button>
                                 </div>
+                               @endif
                             </div>
         </div>
     </div>
