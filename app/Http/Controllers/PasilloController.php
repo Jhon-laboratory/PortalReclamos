@@ -34,13 +34,13 @@ class PasilloController extends Controller
       if (Auth::user()->Employee->warehouse->id == 1) {
         $Zona = Seco_frio::all();
         $supervisores =  User::with('Employee')->whereHas('Employee', function($query){
-        $query->WhereIn('position_id', [3,1])->where('warehouse_id', 1)->where('departament_id', 1);
+        $query->WhereIn('position_id', [2])->where('warehouse_id', 1)->where('departament_id', 1);
         })->get();
       } else {
         $Zona = Seco_frio::whereIn('id', [1,4,7])->get();
         $supervisores =  User::with('Employee')->whereHas('Employee', function($query){
-            $query->WhereIn('position_id', [3])->where('warehouse_id', 2)->where('departament_id', 1);
-             })->get();
+        $query->WhereIn('position_id', [3])->where('warehouse_id', 2)->where('departament_id', 1);
+        })->get();
       }
 
 

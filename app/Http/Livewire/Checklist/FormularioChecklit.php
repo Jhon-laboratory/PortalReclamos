@@ -4,8 +4,12 @@ namespace App\Http\Livewire\Checklist;
 
 use App\Mail\NotificarPasillos;
 use App\Models\Chcklt_andene;
+use App\Models\Chcklt_areamaquila;
+use App\Models\Chcklt_areayreciclaje;
+use App\Models\Chcklt_areayrole;
 use App\Models\Chcklt_bodegayperimetro;
 use App\Models\Chcklt_contenedorytuberia;
+use App\Models\Chcklt_cuartobateria;
 use App\Models\Pasillo;
 use Livewire\Component;
 use App\Models\Seco_frio;
@@ -47,7 +51,8 @@ class FormularioChecklit extends Component
      public $bso8;
      public $bso9;
      public $bso10;
-     public $selectedOptions, $selectedOptions1, $selectedOptions3, $selectedOptions4, $selectedOptions5, $selectedOptions6, $selectedOptions7, $selectedOptions8, $selectedOptions9, $selectedOptions10 = null;
+     public $bso11;
+     public $selectedOptions, $selectedOptions1, $selectedOptions3, $selectedOptions4, $selectedOptions5, $selectedOptions6, $selectedOptions7, $selectedOptions8, $selectedOptions9, $selectedOptions10, $selectedOptions11 = null;
 
     //  Variable de bodega fria
      public $bfo1;
@@ -97,6 +102,15 @@ class FormularioChecklit extends Component
      public $bamo13;
      public $bam1, $bam2, $bam3, $bam4, $bam5, $bam6, $bam7, $bam8, $bam9, $bam10, $bam11, $bam12, $bam13 = null;
 
+     //Variable de Area y Roles / zona Supermercado
+     public $arsuper1, $arsuper2 = null;
+     public $arsupero1;
+     public $arsupero2;
+
+   //Variable de Arwa de Reciclaje / zona Supermercado
+     public $arcisuper1 = null;
+     public $arcisupero1;
+
     // Variable de zona y tuberia
     public $zt1, $zt2, $zt3 = null;
     public $zto1, $zto2, $zto3 = null;
@@ -104,6 +118,16 @@ class FormularioChecklit extends Component
     // Variable de bodega y si entorno
     public $cbde1, $cbde2, $cbde3 = null;
     public $cbdeo1, $cbdeo2, $cbdeo3 = null;
+
+    //Variable de cuarto de bateria
+    public $cbbs1, $cbbs2, $cbbs3, $cbbs4, $cbbs5, $cbbs6, $cbbs7, $cbbs8, $cbbs9, $cbbs10, $cbbs11, $cbbs12, $cbbs13 = null;
+
+    public $cbbso1, $cbbso2, $cbbso3, $cbbso4, $cbbso5, $cbbso6, $cbbso7, $cbbso8, $cbbso9, $cbbso10, $cbbso11, $cbbso12, $cbbso13;
+
+    //Variable de zona Maquila
+
+    public $zmla1, $zmla2, $zmla3, $zmla4, $zmla5, $zmla6, $zmla7, $zmla8 = null;
+    public $zmlao1, $zmlao2, $zmlao3, $zmlao4, $zmlao5, $zmlao6, $zmlao7, $zmlao8;
 
      // Variable varias.
      public $seco_checklist;
@@ -121,6 +145,10 @@ class FormularioChecklit extends Component
      public $zonaguardada;
      public $Pasilloguar;
      public $Bodegas;
+     public $RolesSupermercado;
+     public $ReciclajeSupermercado;
+     public $guardarcuartobateria;
+     public $GuardarZonaMaquila;
 
      // variable de actulaizacion seco.
      public $bsa1;
@@ -143,6 +171,7 @@ class FormularioChecklit extends Component
      public $bsao8;
      public $bsao10;
      public $bsao9;
+
      // variable de actulaizacion Frio.
      public $bfa1;
      public $bfa2;
@@ -255,6 +284,7 @@ class FormularioChecklit extends Component
         $this->selectedOptions9 = 2;
         $this->selectedOptions8 = 2;
         $this->selectedOptions10 = 2;
+        $this->selectedOptions11 = 2;
      }
 
      function SelectAmpliacion()
@@ -272,6 +302,46 @@ class FormularioChecklit extends Component
       $this->bam11=2;
       $this->bam12=2;
       $this->bam13=2;
+     }
+
+     function seleccionRoles()
+     {
+        $this->arsuper1 = 2;
+        $this->arsuper2 = 2;
+     }
+
+     function seleccionReciclaje()
+     {
+        $this->arcisuper1 = 2;
+     }
+
+     function SeleccionCuatoBateria()
+     {
+        $this->cbbs1 = 2;
+        $this->cbbs2 = 2;
+        $this->cbbs3 = 2;
+        $this->cbbs4 = 2;
+        $this->cbbs5 = 2;
+        $this->cbbs6 = 2;
+        $this->cbbs7 = 2;
+        $this->cbbs8 = 2;
+        $this->cbbs9 = 2;
+        $this->cbbs10 = 2;
+        $this->cbbs11 = 2;
+        $this->cbbs12 = 2;
+        $this->cbbs13 = 2;
+     }
+
+     function seleccionZonaMaquila()
+    {
+        $this->zmla1 = 2;
+        $this->zmla2 = 2;
+        $this->zmla3 = 2;
+        $this->zmla4 = 2;
+        $this->zmla5 = 2;
+        $this->zmla6 = 2;
+        $this->zmla7 = 2;
+        $this->zmla8 = 2;
      }
 
      function selectReefer()
@@ -368,6 +438,7 @@ class FormularioChecklit extends Component
         'selectedOptions8'=> 'required',
         'selectedOptions9'=> 'required',
         'selectedOptions10'=> 'required',
+        'selectedOptions11'=> 'required',
         'bso1' => 'required_if:selectedOptions,1,0|nullable',
         'bso2' => 'required_if:selectedOptions2,1,0|nullable',
         'bso3' => 'required_if:selectedOptions3,1,0|nullable',
@@ -378,6 +449,7 @@ class FormularioChecklit extends Component
         'bso8' => 'required_if:selectedOptions8,1,0|nullable',
         'bso9' => 'required_if:selectedOptions9,1,0|nullable',
         'bso10' => 'required_if:selectedOptions10,1,0|nullable',
+        'bso11' => 'required_if:selectedOptions11,1,0|nullable',
     ]);
 
 
@@ -409,10 +481,14 @@ class FormularioChecklit extends Component
         'bso9'=> $ValidarSeco['bso9'],
         'bs10'=> $ValidarSeco['selectedOptions10'],
         'bso10'=> $ValidarSeco['bso10'],
+        'bs11'=> $ValidarSeco['selectedOptions11'],
+        'bso11'=> $ValidarSeco['bso11'],
         ]);
 
-        $this->reset('pasillo', 'selectedOptions', 'bso1', 'selectedOptions1','bso2', 'selectedOptions3','bso3', 'selectedOptions4','bso4', 'selectedOptions5','bso5', 'selectedOptions6','bso6', 'selectedOptions7','bso7', 'selectedOptions8','bso8', 'selectedOptions9','bso9', 'selectedOptions10','bso10');
-    //   } catch (Exception $e) {
+        $this->reset('pasillo', 'selectedOptions', 'bso1', 'selectedOptions1','bso2', 'selectedOptions3','bso3', 'selectedOptions4','bso4', 'selectedOptions5','bso5', 'selectedOptions6','bso6', 'selectedOptions7','bso7', 'selectedOptions8','bso8', 'selectedOptions9','bso9', 'selectedOptions10','bso10', 'selectedOptions11','bso11');
+
+        $this->emit('Guardar', 'Guardado exitosamente');
+        //   } catch (Exception $e) {
 
     //      $Mensaje = $e->getMessage();
 
@@ -495,6 +571,176 @@ class FormularioChecklit extends Component
              $Mensaje = $ampliacion->getMessage();
              return $this->emit('alert', $Mensaje);
       }
+    }
+
+    // Area y Roles de Supermercado
+    function AreasyRoles()
+    {
+        $validarAreasyRoles = $this->validate([
+            'secofrio' => 'required',
+            'pasillo' => 'required',
+             'arsuper1' => 'required',
+             'arsuper2' => 'required',
+             'arsupero1' => 'required_if:arsuper1,1,0|nullable',
+             'arsupero2' => 'required_if:arsuper2,1,0|nullable',
+        ]);
+
+        $this->RolesSupermercado = Chcklt_areayrole::create([
+            'info_checklist_id'=> $this->Infor_checklist->id,
+            'seco_frio_id'=> $validarAreasyRoles['secofrio'],
+            'pasillo_id'=> $validarAreasyRoles['pasillo'],
+            'arsuper1' => $validarAreasyRoles['arsuper1'],
+            'arsuper2'=> $validarAreasyRoles['arsuper2'],
+            'arsupero1'=> $validarAreasyRoles['arsupero1'],
+            'arsupero2'=> $validarAreasyRoles['arsupero2'],
+        ]);
+
+        $this->reset('pasillo', 'arsuper1', 'arsuper2', 'arsupero1', 'arsupero2');
+
+        $this->emit('Guardar', 'Guardado exitosamente');
+    }
+
+    // Area y Roles de Supermercado
+    function AreasyReciclaje()
+    {
+        $validarAreasyReciclaje = $this->validate([
+            'secofrio' => 'required',
+            'pasillo' => 'required',
+             'arcisuper1' => 'required',
+             'arcisupero1' => 'required_if:arcisuper1,1,0|nullable',
+        ]);
+
+        $this->ReciclajeSupermercado = Chcklt_areayreciclaje::create([
+            'info_checklist_id'=> $this->Infor_checklist->id,
+            'seco_frio_id'=> $validarAreasyReciclaje['secofrio'],
+            'pasillo_id'=> $validarAreasyReciclaje['pasillo'],
+            'arcisuper1' => $validarAreasyReciclaje['arcisuper1'],
+            'arcisupero1'=> $validarAreasyReciclaje['arcisupero1'],
+        ]);
+
+        $this->reset('pasillo', 'arcisuper1', 'arcisupero1');
+
+        $this->emit('Guardar', 'Guardado exitosamente');
+    }
+
+    function Checklist_cuarto_Bateria()
+    {
+        $validarCuartoBateria = $this->validate([
+            'secofrio' => 'required',
+            'pasillo' => 'required',
+             'cbbs1'=> 'required',
+             'cbbso1'=> 'required_if:cbbs1,1,0|nullable',
+             'cbbs2'=> 'required',
+             'cbbso2'=> 'required_if:cbbs2,1,0|nullable',
+             'cbbs3'=> 'required',
+             'cbbso3'=> 'required_if:cbbs3,1,0|nullable',
+             'cbbs4'=> 'required',
+             'cbbso4' => 'required_if:cbbs4,1,0|nullable',
+             'cbbs5'=> 'required',
+             'cbbso5' => 'required_if:cbbs5,1,0|nullable',
+             'cbbs6'=> 'required',
+             'cbbso6' => 'required_if:cbbs6,1,0|nullable',
+             'cbbs7'=> 'required',
+             'cbbso7' => 'required_if:cbbs7,1,0|nullable',
+             'cbbs8'=> 'required',
+             'cbbso8' => 'required_if:cbbs8,1,0|nullable',
+             'cbbs9'=> 'required',
+             'cbbso9'=> 'required_if:cbbs9,1,0|nullable',
+             'cbbs10'=> 'required',
+             'cbbso10' => 'required_if:cbbs10,1,0|nullable',
+             'cbbs11'=> 'required',
+             'cbbso11' => 'required_if:cbbs11,1,0|nullable',
+             'cbbs12'=> 'required',
+             'cbbso12' => 'required_if:cbbs12,1,0|nullable',
+             'cbbs13'=> 'required',
+             'cbbso13' => 'required_if:cbbs13,1,0|nullable',
+        ]);
+
+        $this->guardarcuartobateria = Chcklt_cuartobateria::create([
+            'info_checklist_id'=> $this->Infor_checklist->id,
+            'seco_frio_id'=> $validarCuartoBateria['secofrio'],
+            'pasillo_id'=> $validarCuartoBateria['pasillo'],
+            'cbbs1'=> $validarCuartoBateria['cbbs1'],
+            'cbbso1'=> $validarCuartoBateria['cbbso1'],
+            'cbbs2'=> $validarCuartoBateria['cbbs2'],
+            'cbbso2'=> $validarCuartoBateria['cbbso2'],
+            'cbbs3'=> $validarCuartoBateria['cbbs3'],
+            'cbbso3'=> $validarCuartoBateria['cbbso3'],
+            'cbbs4'=> $validarCuartoBateria['cbbs4'],
+            'cbbso4'=> $validarCuartoBateria['cbbso4'],
+            'cbbs5'=> $validarCuartoBateria['cbbs5'],
+            'cbbso5'=> $validarCuartoBateria['cbbso5'],
+            'cbbs6'=> $validarCuartoBateria['cbbs6'],
+            'cbbso6'=> $validarCuartoBateria['cbbso6'],
+            'cbbs7'=> $validarCuartoBateria['cbbs7'],
+            'cbbso7'=> $validarCuartoBateria['cbbso7'],
+            'cbbs8'=> $validarCuartoBateria['cbbs8'],
+            'cbbso8'=> $validarCuartoBateria['cbbso8'],
+            'cbbs9'=> $validarCuartoBateria['cbbs9'],
+            'cbbso9'=> $validarCuartoBateria['cbbso9'],
+            'cbbs10'=> $validarCuartoBateria['cbbs10'],
+            'cbbso10'=> $validarCuartoBateria['cbbso10'],
+            'cbbs11'=> $validarCuartoBateria['cbbs11'],
+            'cbbso11'=> $validarCuartoBateria['cbbso11'],
+            'cbbs12'=> $validarCuartoBateria['cbbs12'],
+            'cbbso12'=> $validarCuartoBateria['cbbso12'],
+            'cbbs13'=> $validarCuartoBateria['cbbs13'],
+            'cbbso13'=> $validarCuartoBateria['cbbso13'],
+        ]);
+
+        $this->reset('pasillo', 'cbbs1', 'cbbso1','cbbs2', 'cbbso2','cbbs3','cbbso3','cbbs4', 'cbbso4','cbbs5','cbbso5','cbbs6','cbbso6','cbbs7','cbbso7','cbbs8','cbbso8','cbbs9','cbbso9','cbbs10', 'cbbso10','cbbs11','cbbso11', 'cbbs12', 'cbbso12', 'cbbs13','cbbso13');
+
+        $this->emit('Guardar', 'Guardado exitosamente');
+    }
+
+    function Checklist_Zona_Maquila()
+    {
+       $validarZonaMaquila = $this->validate([
+        'secofrio'=>'required',
+         'pasillo'=>'required',
+         'zmla1' => 'required',
+         'zmlao1' => 'required_if:zmla1,1,0|nullable',
+         'zmla2' => 'required',
+         'zmlao2' => 'required_if:zmla2,1,0|nullable',
+         'zmla3' => 'required',
+         'zmlao3' => 'required_if:zmla3,1,0|nullable',
+         'zmla4' => 'required',
+         'zmlao4' => 'required_if:zmla4,1,0|nullable',
+         'zmla5' => 'required',
+         'zmlao5' => 'required_if:zmla5,1,0|nullable',
+         'zmla6' => 'required',
+         'zmlao6' => 'required_if:zmla6,1,0|nullable',
+         'zmla7' => 'required',
+         'zmlao7' => 'required_if:zmla7,1,0|nullable',
+         'zmla8' => 'required',
+         'zmlao8' => 'required_if:zmla8,1,0|nullable'
+       ]);
+
+       $this->GuardarZonaMaquila = Chcklt_areamaquila::create([
+        'info_checklist_id'=> $this->Infor_checklist->id,
+        'seco_frio_id'=> $validarZonaMaquila['secofrio'],
+        'pasillo_id'=> $validarZonaMaquila['pasillo'],
+        'zmla1' => $validarZonaMaquila['zmla1'],
+        'zmlao1' => $validarZonaMaquila['zmlao1'],
+        'zmla2' => $validarZonaMaquila['zmla2'],
+        'zmlao2' => $validarZonaMaquila['zmlao2'],
+        'zmla3' => $validarZonaMaquila['zmla3'],
+        'zmlao3' => $validarZonaMaquila['zmlao3'],
+        'zmla4' => $validarZonaMaquila['zmla4'],
+        'zmlao4' => $validarZonaMaquila['zmlao4'],
+        'zmla5' => $validarZonaMaquila['zmla5'],
+        'zmlao5' => $validarZonaMaquila['zmlao5'],
+        'zmla6' => $validarZonaMaquila['zmla6'],
+        'zmlao6' => $validarZonaMaquila['zmlao6'],
+        'zmla7' => $validarZonaMaquila['zmla7'],
+        'zmlao7' => $validarZonaMaquila['zmlao7'],
+        'zmla8' => $validarZonaMaquila['zmla8'],
+        'zmlao8' => $validarZonaMaquila['zmlao8'],
+       ]);
+
+       $this->reset('pasillo', 'zmla1','zmlao1', 'zmla2','zmlao2', 'zmla3','zmlao3', 'zmla4','zmlao4', 'zmla5','zmlao5', 'zmla6','zmlao6','zmla7','zmlao7','zmla8','zmlao8');
+
+       $this->emit('Guardar', 'Guardado exitosamente');
     }
 
 
@@ -725,42 +971,75 @@ class FormularioChecklit extends Component
             // $id = 62;
             $correosuper = Info_checklist::find($this->Infor_checklist->id);
 
+            // Bodega seca
              foreach ($correosuper->check_seco as $correosup) {
             $correoseco[] = $correosup->Pasillos->supervisor->email;
              }
              $seco = array_unique($correoseco);
 
+             // Bodega fria
              foreach ($correosuper->check_frio as $correosup) {
                 $correofrio[] = $correosup->Pasillos->supervisor->email;
                  }
                  $frio = array_unique($correofrio);
 
+                 // Bodega reefer
              foreach ($correosuper->check_reefer as $correosup) {
                   $correoreefer[] = $correosup->Pasillos->supervisor->email;
                  }
                      $reefer = array_unique($correoreefer);
 
+                     // Bodega ampliación
              foreach ($correosuper->check_Ampliacion as $correosup) {
                 $correoAmpliacion[] = $correosup->Pasillos->supervisor->email;
                }
                    $Ampliacion = array_unique($correoAmpliacion);
 
+                   // Bodega Andenes
              foreach ($correosuper->check_andenes as $correosup) {
               $correoandenes[] = $correosup->Pasillos->supervisor->email;
              }
                  $Andenes = array_unique($correoandenes);
 
+                 // Bodega contenedorey tuberia
             foreach ($correosuper->Check_Contenedorytuberia as $correosup) {
                $correocontenedor[] = $correosup->Pasillos->supervisor->email;
               }
                   $Contenedor = array_unique($correocontenedor);
 
+                  // Bodega perimetro
             foreach ($correosuper->Check_Bodegayperimetros as $correosup) {
               $correoperimetro[] = $correosup->Pasillos->supervisor->email;
              }
                  $Perimetro = array_unique($correoperimetro);
 
-                 $array = [$seco,$frio,$reefer,$Ampliacion,$Andenes,$Contenedor,$Perimetro];
+            // Bodega Roles de la ampliacion
+            foreach ($correosuper->check_areyrole as $correosup) {
+                $correoroles[] = $correosup->Pasillos->supervisor->email;
+               }
+                   $Roles = array_unique($correoroles);
+
+
+                // Bodega Area de Reciclaje
+            foreach ($correosuper->check_areyreciclaje as $correosup) {
+                $correoReciclaje[] = $correosup->Pasillos->supervisor->email;
+               }
+                   $Reciclaje = array_unique($correoReciclaje);
+
+                // Bodega Area de Maquila
+            foreach ($correosuper->check_areamaquila as $correosup) {
+                $correoMaquila[] = $correosup->Pasillos->supervisor->email;
+               }
+                   $Maquila = array_unique($correoMaquila);
+
+
+                  // Bodega Cuarto de Bateria
+            foreach ($correosuper->check_cuartobateria as $correosup) {
+                $correoCBateria[] = $correosup->Pasillos->supervisor->email;
+               }
+                   $CBateria = array_unique($correoCBateria);
+
+                 $array = [$seco,$frio,$reefer,$Ampliacion,$Andenes,$Contenedor,$Perimetro, $Roles, $Reciclaje, $Maquila, $CBateria];
 
                  $toltal2 = Arr::flatten($array);
 
@@ -819,6 +1098,14 @@ class FormularioChecklit extends Component
             $this->Bodegas = Chcklt_contenedorytuberia::where('seco_frio_id', $seco_frio_id)->where('info_checklist_id', $this->Infor_checklist->id)->get();
         }if ($seco_frio_id == 7) {
             $this->Bodegas = Chcklt_bodegayperimetro::where('seco_frio_id', $seco_frio_id)->where('info_checklist_id', $this->Infor_checklist->id)->get();
+        }if ($seco_frio_id == 8) {
+            $this->Bodegas = Chcklt_areayrole::where('seco_frio_id', $seco_frio_id)->where('info_checklist_id', $this->Infor_checklist->id)->get();
+        }if ($seco_frio_id == 9) {
+            $this->Bodegas = Chcklt_areayreciclaje::where('seco_frio_id', $seco_frio_id)->where('info_checklist_id', $this->Infor_checklist->id)->get();
+        }if ($seco_frio_id == 10) {
+            $this->Bodegas = Chcklt_cuartobateria::where('seco_frio_id', $seco_frio_id)->where('info_checklist_id', $this->Infor_checklist->id)->get();
+        }if ($seco_frio_id == 11) {
+            $this->Bodegas = Chcklt_areamaquila::where('seco_frio_id', $seco_frio_id)->where('info_checklist_id', $this->Infor_checklist->id)->get();
         }
        }
 
@@ -837,6 +1124,7 @@ class FormularioChecklit extends Component
           'bs8' => $this->bsa8[$id] ?? $valorseco[0]['bs8'],
           'bs9' => $this->bsa9[$id] ?? $valorseco[0]['bs9'],
           'bs10' => $this->bsa10[$id] ?? $valorseco[0]['bs10'],
+          'bs11' => $this->bsa11[$id] ?? $valorseco[0]['bs11'],
           'bso9' => $this->bsao9[$id] ?? $valorseco[0]['bso9'],
           'bso1' => $this->bsao1[$id] ?? $valorseco[0]['bso1'],
           'bso2' => $this->bsao2[$id] ?? $valorseco[0]['bso2'],
@@ -847,9 +1135,10 @@ class FormularioChecklit extends Component
           'bso7' => $this->bsao7[$id] ?? $valorseco[0]['bso7'],
           'bso8' => $this->bsao8[$id] ?? $valorseco[0]['bso8'],
           'bso10' => $this->bsao10[$id] ?? $valorseco[0]['bso10'],
+          'bso11' => $this->bsao11[$id] ?? $valorseco[0]['bso11'],
     ]);
 
-        $this->reset('open', 'bsa1', 'bsa2', 'bsa3', 'bsa4', 'bsa5', 'bsa6', 'bsa7',  'bsa8', 'bsa9', 'bsa10','bsao9', 'bsao1', 'bsao2', 'bsao3', 'bsao4', 'bsao5', 'bsao6', 'bsao7', 'bsao8', 'bsao10');
+        $this->reset('open', 'bsa1', 'bsa2', 'bsa3', 'bsa4', 'bsa5', 'bsa6', 'bsa7',  'bsa8', 'bsa9', 'bsa10', 'bsa11', 'bsao9', 'bsao1', 'bsao2', 'bsao3', 'bsao4', 'bsao5', 'bsao6', 'bsao7', 'bsao8', 'bsao10', 'bsao11');
        }
 
        function ActulizarBodegaFria($id)
@@ -1098,6 +1387,41 @@ class FormularioChecklit extends Component
        //  dd($this->consulta);
        $this->Pasillos = DB::table('pasillos')->where('seco_frio_id', $this->secofrio)->whereNotIn('id', $consultaCD)->Where('warehouse_id', Auth::user()->Employee->warehouse->id)->Where('estado', 1)->get();
 
+      }if(isset($this->RolesSupermercado->id)){
+        $excepto7 = Chcklt_areayrole::where('info_checklist_id', $this->Infor_checklist->id)->get();
+        foreach ($excepto7 as $exceptos) {
+         $consultarole[] = $exceptos->pasillo_id;
+       }
+       $consultaSp = $consultarole;
+       //  dd($this->consulta);
+       $this->Pasillos = DB::table('pasillos')->where('seco_frio_id', $this->secofrio)->whereNotIn('id', $consultaSp)->Where('warehouse_id', Auth::user()->Employee->warehouse->id)->Where('estado', 1)->get();
+
+    }if(isset($this->ReciclajeSupermercado->id)){
+        $excepto8 = Chcklt_areayreciclaje::where('info_checklist_id', $this->Infor_checklist->id)->get();
+        foreach ($excepto8 as $exceptos) {
+         $consultareci[] = $exceptos->pasillo_id;
+       }
+       $consultaSre = $consultareci;
+       //  dd($this->consulta);
+       $this->Pasillos = DB::table('pasillos')->where('seco_frio_id', $this->secofrio)->whereNotIn('id', $consultaSre)->Where('warehouse_id', Auth::user()->Employee->warehouse->id)->Where('estado', 1)->get();
+
+    }if(isset($this->guardarcuartobateria->id)){
+        $excepto9 = Chcklt_cuartobateria::where('info_checklist_id', $this->Infor_checklist->id)->get();
+        foreach ($excepto9 as $exceptos) {
+         $consultarbate[] = $exceptos->pasillo_id;
+       }
+       $consultaCb = $consultarbate;
+       //  dd($this->consulta);
+       $this->Pasillos = DB::table('pasillos')->where('seco_frio_id', $this->secofrio)->whereNotIn('id', $consultaCb)->Where('warehouse_id', Auth::user()->Employee->warehouse->id)->Where('estado', 1)->get();
+
+    }if(isset($this->GuardarZonaMaquila->id)){
+        $excepto10 = Chcklt_areamaquila::where('info_checklist_id', $this->Infor_checklist->id)->get();
+        foreach ($excepto10 as $exceptos) {
+         $consultarMaq[] = $exceptos->pasillo_id;
+       }
+       $consultazM = $consultarMaq;
+       //  dd($this->consulta);
+       $this->Pasillos = DB::table('pasillos')->where('seco_frio_id', $this->secofrio)->whereNotIn('id', $consultazM)->Where('warehouse_id', Auth::user()->Employee->warehouse->id)->Where('estado', 1)->get();
       }else {
         # code...
       }

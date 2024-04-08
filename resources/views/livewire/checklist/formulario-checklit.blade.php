@@ -43,7 +43,7 @@
                                         <select class="form-select rounded" wire:model.enter="Infor_checklist" wire:ignore>
                                             <option value="">Seleccionar una opcción</option>
                                             @foreach ($forenid as $foreid )
-                                                <option value="{{ $foreid->id }}">{{ $foreid->Codigo }}</option>
+                                                <option value="{{ $foreid->id }}">{{ $foreid->codigo }}</option>
                                             @endforeach
                                             </select>
                                         @endif
@@ -57,6 +57,28 @@
 
                         <div class="x_content">
                             <div class="row">
+                                @if (!is_null($Infor_checklist))
+                                <div class="col-sm-12 col-md-4">
+                                    <div class="mb-3">
+                                    <label for="fecha" class="form-label fs-6 text-lead-500">Fecha:</label>
+                                    <p style="color: #333">{{ $Infor_checklist->fecha }}</p>
+                                    </div>
+                                </div>
+
+                                    <div class="col-sm-12 col-md-4">
+                                        <div class="mb-3">
+                                    <label for="evaluador" class="form-label fs-6 text-lead-500">Evaluador:</label>
+                                    <p style="color: #333">{{ $Infor_checklist->evaluador }}</p>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-4">
+                                <div class="mb-3">
+                                <label for="almacen" class="form-label fs-6 text-lead-500">Almacén:</label>
+                                <p style="color: #333">{{ $Infor_checklist->almacen }}</p>
+                                </div>
+                            </div>
+                                @else
                                     <div class="col-sm-12 col-md-4">
                                     <div class="mb-3">
                                     <label for="fecha" class="form-label fs-6 text-lead-500">Fecha:</label>
@@ -73,7 +95,7 @@
                                     <label for="evaluador" class="form-label fs-6 text-lead-500">Evaluador:</label>
                                     <select class="form-control rounded @error('evaluador') is-invalid @enderror" wire:model.defer="evaluador" name="evaluador" id="evaluador">
                                        <option value="">Seleccionar una opción </option>
-                                       <option value="Walter Fuentes">Walter Fuentes</option>
+                                       <option value="Pasante Calidad">Pasante Calidad</option>
                                        <option value="Kevin Siñalin">Kevin Siñalin</option>
                                        <option value="Evelyn Ganan">Evelyn Ganan</option>
                                     </select>
@@ -98,7 +120,7 @@
                                     @enderror
                                 </div>
                             </div>
-
+                            @endif
                               @if (!is_null($Infor_checklist))
                             <div class="col-sm-12 col-md-4 mt-3">
                                 <div class="mb-1">
@@ -268,9 +290,15 @@
                                 </tr>
 
                              <tr>
+                            @if ($Infor_checklist->alamcen == 'Bodega Gye')
                             <td class="border-end">
                                 7. No existen objetos en desuso como cartones, madera, retazos de madera o stretch film adheridos al pallets.
                             </td>
+                            @else
+                            <td class="border-end">
+                                7. No existen objetos en desuso como cartones, madera, pallets vacios, retazos de madera o stretch film adheridos al pallets.
+                            </td>
+                            @endif
                             <td>
                                 <select class="form-control rounded @error('selectedOptions7') is-invalid @enderror" wire:model="selectedOptions7" name="selectedOptions7" id="selectedOptions7" required>
                                     <option value="">Seleccionar</option>
@@ -322,7 +350,7 @@
                             </tr>
 
                             <tr>
-                                <td class="border-end">
+                                <td class="border border-start-0">
                                     10. El pallets se encuentra ubicado correctamente en el rack (cuadrado en la viga o en el piso).
                                 </td>
                                 <td>
@@ -338,6 +366,31 @@
                                     <textarea name="" id="" class="form-control rounded @error('bso10') is-invalid @enderror" wire:model="bso10" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
                                 </td>
                                 </tr>
+
+                                <tr>
+                                    @if ($Infor_checklist->almacen == 'Bodega Gye')
+                                    <td class="border-end">
+                                        11. El POP se encuentra almacenado dentro de cajas y sin acumulación de polvo.
+                                    </td>
+                                    @else
+                                    <td class="border-end">
+                                        11. No existen vigan en mal estado (golpeadas o deformadas).
+                                    </td>
+                                    @endif
+
+                                    <td>
+                                        <select class="form-control rounded @error('selectedOptions11') is-invalid @enderror" wire:model="selectedOptions11" name="selectedOptions11" id="selectedOptions11" required>
+                                            <option value="">Seleccionar</option>
+                                            <option value="2">Cumple</option>
+                                            <option value="1">Cumple parcialmente</option>
+                                            <option value="0">No cumple</option>
+                                         </select>
+                                    </td>
+
+                                    <td>
+                                        <textarea name="" id="" class="form-control rounded @error('bso11') is-invalid @enderror" wire:model="bso11" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                                    </td>
+                                    </tr>
                             </table>
                            </div>
                            <div class="mt-4">
@@ -1207,6 +1260,506 @@
                                         </button>
                                     </div>
                                 @break
+                                @case(8)
+                                <div class="clearfix"></div>
+                                <div class="mt-3 d-flex justify-content-end">
+                                 <button class="btn-sm btn-green-500 text-center text-white" wire:click='seleccionRoles'>Cumple todo</button>
+                               </div>
+                                <div class="table-responsive col-sm-12 col-md-12 d-flex">
+                                 <table class="border border-dark col-sm-12 col-md-12" width="100%">
+                                 <tr align="center">
+                                     <td colspan="3" class="border border-dark bg-green-500 text-white">
+                                        Areas de roles / Zona de supermecado.
+                                     </td>
+                                 </tr>
+                                 <tr align="left">
+                                 <td class="border border-start-0" style="width: 350px;">
+                                    1. La zona de roles está ordenada e identificada, los roles están alineados, agrupados y correctamente ubicados.
+                                 </td>
+                                 <td style="width: 145px;">
+                                    <select class="form-control rounded @error('arsuper1') is-invalid @enderror" wire:model="arsuper1" name="arsuper1" id="arsuper1">
+                                        <option value="">Seleccionar</option>
+                                        <option value="2">Cumple</option>
+                                        <option value="1">Cumple parcialmente</option>
+                                        <option value="0">No cumple</option>
+                                     </select>
+                                 </td>
+                                 <td>
+                                     <textarea name="" id="arsupero1" class="form-control rounded @error('arsupero1') is-invalid @enderror" wire:modal.defer='arsupero1' cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                                 </td>
+                                 </tr>
+
+                                 <tr align="left">
+                                     <td class="border-end" style="width: 350px;">
+                                        2. No hay presencia de gabetas y/o cajas vacias en los roles.
+                                    </td>
+                                    <td>
+                                        <select class="form-control rounded @error('arsuper2') is-invalid @enderror" wire:model="arsuper2" name="arsuper2" id="arsuper2">
+                                            <option value="">Seleccionar</option>
+                                            <option value="2">Cumple</option>
+                                            <option value="1">Cumple parcialmente</option>
+                                            <option value="0">No cumple</option>
+                                         </select>
+                                 </td>
+                                 <td>
+                                     <textarea name="" id="arsupero2" class="form-control rounded @error('arsupero2') is-invalid @enderror" wire:modal.defer='arsupero2' cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                                 </td>
+                                 </tr>
+
+                                 </table>
+                                </div>
+                                <div class="mt-4 text-center">
+                                    <button class="btn-sm btn btn-outline-success" wire:click="AreasyRoles">Guardar</button>
+                                </div>
+                                @break
+                                @case(9)
+                                <div class="clearfix"></div>
+                                <div class="mt-3 d-flex justify-content-end">
+                                 <button class="btn-sm btn-green-500 text-center text-white" wire:click='seleccionReciclaje'>Cumple todo</button>
+                               </div>
+                                <div class="table-responsive col-sm-12 col-md-12 d-flex">
+                                 <table class="border border-dark col-sm-12 col-md-12" width="100%">
+                                 <tr align="center">
+                                     <td colspan="3" class="border border-dark bg-green-500 text-white">
+                                        Area de Reciclaje / Zona de supermecado.
+                                     </td>
+                                 </tr>
+                                 <tr align="left">
+                                 <td class="border-end" style="width: 350px;">
+                                    1. El material de reciclaje está correctamente apilado y tienen una zona de acopio asignado y rotulado.
+                                 </td>
+                                 <td style="width: 145px;">
+                                    <select class="form-control rounded @error('arcisuper1') is-invalid @enderror" wire:model="arcisuper1" name="arcisuper1" id="arcisuper1">
+                                        <option value="">Seleccionar</option>
+                                        <option value="2">Cumple</option>
+                                        <option value="1">Cumple parcialmente</option>
+                                        <option value="0">No cumple</option>
+                                     </select>
+                                 </td>
+                                 <td>
+                                     <textarea name="" id="arcisupero1" class="form-control rounded @error('arcisupero1') is-invalid @enderror" wire:modal.defer='arcisupero1' cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                                 </td>
+                                 </tr>
+
+                                 </table>
+                                </div>
+                                <div class="mt-4 text-center">
+                                    <button class="btn-sm btn btn-outline-success" wire:click="AreasyReciclaje">Guardar</button>
+                                </div>
+                                @break
+                                @case(10)
+                                <div class="mt-3 d-flex justify-content-end">
+                                    <button class="btn-sm btn-green-500 text-center text-white rounded" wire:click="SeleccionCuatoBateria">Cumple todo</button>
+                                  </div>
+                            <div class="table-responsive col-sm-12 col-md-12 d-flex">
+                            <table class="border border-dark col-sm-12 col-md-12" width="100%">
+                            <tr align="center">
+                                <td colspan="3" class="border border-dark bg-green-500 text-white">
+                                    Bodega seca/ Cuarto de baterias.
+                                </td>
+                            </tr>
+                            <tr align="left">
+                            <td class="border border-start-0" style="width: 350px;">
+                                1. El piso del cuarto de baterias está limpio, no hay papeles, madera o astillas, cartones o trozos de madera, líquidos o lubricante derramado.
+                            </td>
+                            <td style="width: 150px;">
+
+                                <select class="form-control rounded @error('cbbs1') is-invalid @enderror" wire:model="cbbs1" name="cbbs1" id="cbbs1" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('cbbso1') is-invalid @enderror" wire:model.defer="cbbso1" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr align="left">
+                                <td class="border border-start-0" style="width: 350px;">
+                                    2. Los cargadores y baterías se encuentra en condiciones óptimas, sin ningún daño externo o evidencias de golpes.
+                               </td>
+                               <td>
+                                <select class="form-control rounded @error('cbbs2') is-invalid @enderror" wire:model="cbbs2" name="cbbs2" id="cbbs2" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('cbbso2') is-invalid @enderror" wire:model.defer="cbbso2" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr align="left">
+                            <td class="border border-start-0">
+                                3.  La zona de mantenimiento está ordenada e identificada, las piezas estan guardadas y ubicadas correctamente en el lugar establecido.
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('cbbs3') is-invalid @enderror" wire:model="cbbs3" name="cbbs3" id="cbbs3" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('cbbso3') is-invalid @enderror" wire:model.defer="cbbso3" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr>
+                            <td class="border border-start-0">
+                                4.  No existe filas de pallets que obstaculicen el tránsito en el cuarto de baterias, los extintores y puertas de emergencia están despejadas.
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('cbbs4') is-invalid @enderror" wire:model="cbbs4" name="cbbs4" id="cbbs4" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('cbbso4') is-invalid @enderror" wire:model.defer="cbbso4" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                             </tr>
+
+                             <tr>
+                            <td class="border border-start-0">
+                                5.  Las ubicaciones de las baterias, cargadores, montacargas y traspaletas están identificadas, se respecta los rótulos de identificación de áreas y/o equipo.
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('cbbs5') is-invalid @enderror" wire:model="cbbs5" name="cbbs5" id="cbbs5" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('cbbso5') is-invalid @enderror" wire:model.defer="cbbso5" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr>
+                                <td class="border border-start-0">
+                                    6. El kit antiderrame de producto esta en la zona asignada,ordenada y señalizada.
+                                </td>
+                                <td>
+                                    <select class="form-control rounded @error('cbbs6') is-invalid @enderror" wire:model="cbbs6" name="cbbs6" id="cbbs6" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="2">Cumple</option>
+                                        <option value="1">Cumple parcialmente</option>
+                                        <option value="0">No cumple</option>
+                                     </select>
+                                </td>
+
+                                <td>
+                                    <textarea name="" id="" class="form-control rounded @error('cbbso6') is-invalid @enderror" wire:model.defer="cbbso6" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                                </td>
+                                </tr>
+
+                             <tr>
+                            <td class="border-end">
+                                7. Las estaciones para monitoreo de roedores se encuentran despejadas (zona interna).
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('cbbs7') is-invalid @enderror" wire:model="cbbs7" name="cbbs7" id="cbbs7" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('cbbso7') is-invalid @enderror" wire:model.defer="cbbso7" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr>
+                            <td class="border border-start-0">
+                                8. Los utensilios de limpieza y  tallos de basura,  están ubicados en la zona asignada, correctamente ordenados, rotulados y limpios.
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('cbbs8') is-invalid @enderror" wire:model="cbbs8" name="cbbs8" id="cbbs8">
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('cbbso8') is-invalid @enderror" wire:model.defer="cbbso8" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr>
+                            <td class="border border-start-0">
+                                9. El armario esta ordenado y limpio.
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('cbbs9') is-invalid @enderror" wire:model="cbbs9" name="cbbs9" id="cbbs9">
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('cbbso9') is-invalid @enderror" wire:model="cbbso9" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr>
+                                <td class="border border-start-0">
+                                    10. La puerta del cuarto de baterias se mantiene cerrada si la misma no está siendo usada para ingreso de equipos y/o pallets.
+                                </td>
+                                <td>
+                                    <select class="form-control rounded @error('cbbs10') is-invalid @enderror" wire:model="cbbs10" name="cbbs10" id="cbbs10" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="2">Cumple</option>
+                                        <option value="1">Cumple parcialmente</option>
+                                        <option value="0">No cumple</option>
+                                     </select>
+                                </td>
+
+                                <td>
+                                    <textarea name="" id="" class="form-control rounded @error('cbbso10') is-invalid @enderror" wire:model="cbbso10" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                                </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="border border-start-0">
+                                        11. La ducha de emergencia se encuentra limpia y sin residuos que causen obstruccion del flujo de agua.
+                                    </td>
+                                    <td>
+                                        <select class="form-control rounded @error('cbbs11') is-invalid @enderror" wire:model="cbbs11" name="cbbs11" id="cbbs11" required>
+                                            <option value="">Seleccionar</option>
+                                            <option value="2">Cumple</option>
+                                            <option value="1">Cumple parcialmente</option>
+                                            <option value="0">No cumple</option>
+                                         </select>
+                                    </td>
+
+                                    <td>
+                                        <textarea name="" id="" class="form-control rounded @error('cbbso11') is-invalid @enderror" wire:model="cbbso11" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                                    </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="border border-start-0">
+                                            12.Los  depositos de aceite usado se mantiene cerrados y no presenta riesgo de derrame.
+                                        </td>
+                                        <td>
+                                            <select class="form-control rounded @error('cbbs12') is-invalid @enderror" wire:model="cbbs12" name="cbbs12" id="cbbs12" required>
+                                                <option value="">Seleccionar</option>
+                                                <option value="2">Cumple</option>
+                                                <option value="1">Cumple parcialmente</option>
+                                                <option value="0">No cumple</option>
+                                             </select>
+                                        </td>
+
+                                        <td>
+                                            <textarea name="" id="" class="form-control rounded @error('cbbso12') is-invalid @enderror" wire:model="cbbso12" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                                        </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td class="border-end">
+                                                13. Los equipos se matienen alineados dentro del cuarto de baterias (permiten el transito).
+                                            </td>
+                                            <td>
+                                                <select class="form-control rounded @error('cbbs13') is-invalid @enderror" wire:model="cbbs13" name="cbbs13" id="cbbs13" required>
+                                                    <option value="">Seleccionar</option>
+                                                    <option value="2">Cumple</option>
+                                                    <option value="1">Cumple parcialmente</option>
+                                                    <option value="0">No cumple</option>
+                                                 </select>
+                                            </td>
+
+                                            <td>
+                                                <textarea name="" id="" class="form-control rounded @error('cbbso13') is-invalid @enderror" wire:model="cbbso13" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                                            </td>
+                                            </tr>
+                            </table>
+                           </div>
+                           <div class="mt-4">
+                            <button class="btn-sm btn btn-outline-success" wire:click="Checklist_cuarto_Bateria">Guardar</button>
+                           </div>
+                                @break
+                                @case(11)
+                                <div class="mt-3 d-flex justify-content-end">
+                                    <button class="btn-sm btn-green-500 text-center text-white rounded" wire:click="seleccionZonaMaquila">Cumple todo</button>
+                                  </div>
+                            <div class="table-responsive col-sm-12 col-md-12 d-flex">
+                            <table class="border border-dark col-sm-12 col-md-12" width="100%">
+                            <tr align="center">
+                                <td colspan="3" class="border border-dark bg-green-500 text-white">
+                                    Zona de Maquila
+                                </td>
+                            </tr>
+                            <tr align="left">
+                            <td class="border border-start-0" style="width: 350px;">
+                                1. El piso está limpio, no hay papeles, madera o astillas de ella, cartones o trozos, líquidos o producto derramado.
+                            </td>
+                            <td style="width: 150px;">
+
+                                <select class="form-control rounded @error('zmla1') is-invalid @enderror" wire:model="zmla1" name="zmla1" id="zmla1" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('zmlao1') is-invalid @enderror" wire:model.defer="zmlao1" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr align="left">
+                                <td class="border border-start-0" style="width: 350px;">
+                                    2. Las estaciones para monitoreo de roedores se encuentran despejadas (zona interna).
+                               </td>
+                               <td>
+                                <select class="form-control rounded @error('zmla2') is-invalid @enderror" wire:model="zmla2" name="zmla2" id="zmla2" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('zmlao2') is-invalid @enderror" wire:model.defer="zmlao2" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr align="left">
+                            <td class="border border-start-0">
+                                3. Los utensilios de limpieza están ubicados en la zona asignadas correctamente ordenados.
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('zmla3') is-invalid @enderror" wire:model="zmla3" name="zmla3" id="zmla3" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('zmlao3') is-invalid @enderror" wire:model.defer="zmlao3" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr>
+                            <td class="border border-start-0">
+                                4. No existen objetos que obstaculicen el acceso a cajetines y/o extintores de la red contra incendio.
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('zmla4') is-invalid @enderror" wire:model="zmla4" name="zmla4" id="zmla4" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('zmlao4') is-invalid @enderror" wire:model.defer="zmlao4" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                             </tr>
+
+                             <tr>
+                            <td class="border border-start-0">
+                                5. Los pallets utilizados están limpios, sin manchas, sin trozos o tacos de madera faltante, clavos expuestos, residuos de producto o evidencia de plaga o polilla.
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('zmla5') is-invalid @enderror" wire:model="zmla5" name="zmla5" id="zmla5" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('zmlao5') is-invalid @enderror" wire:model.defer="zmlao5" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr>
+                                <td class="border border-start-0">
+                                    6. Las líneas de proceso evitan contaminación cruzada de producto (ejemplo: no hay acondicionamiento de alimentos junto a detergente).
+                                </td>
+                                <td>
+                                    <select class="form-control rounded @error('zmla6') is-invalid @enderror" wire:model="zmla6" name="zmla6" id="zmla6" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="2">Cumple</option>
+                                        <option value="1">Cumple parcialmente</option>
+                                        <option value="0">No cumple</option>
+                                     </select>
+                                </td>
+
+                                <td>
+                                    <textarea name="" id="" class="form-control rounded @error('zmlao6') is-invalid @enderror" wire:model.defer="zmlao6" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                                </td>
+                                </tr>
+
+                             <tr>
+                            <td class="border-end">
+                                7. El producto se coloca ordenado sobre pallets, no hay producto en piso.
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('zmla7') is-invalid @enderror" wire:model="zmla7" name="zmla7" id="zmla7" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('zmlao7') is-invalid @enderror" wire:model.defer="zmlao7" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            <tr>
+                            <td class="border-end">
+                                8. Se mantiene el orden y limpieza en el area.
+                            </td>
+                            <td>
+                                <select class="form-control rounded @error('zmla8') is-invalid @enderror" wire:model="zmla8" name="zmla8" id="zmla8">
+                                    <option value="">Seleccionar</option>
+                                    <option value="2">Cumple</option>
+                                    <option value="1">Cumple parcialmente</option>
+                                    <option value="0">No cumple</option>
+                                 </select>
+                            </td>
+
+                            <td>
+                                <textarea name="" id="" class="form-control rounded @error('zmlao8') is-invalid @enderror" wire:model.defer="zmlao8" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
+                            </td>
+                            </tr>
+
+                            </table>
+                           </div>
+                           <div class="mt-4">
+                            <button class="btn-sm btn btn-outline-success" wire:click="Checklist_Zona_Maquila">Guardar</button>
+                           </div>
+                                @break
                                 @default
 
                             @endswitch
@@ -1296,8 +1849,17 @@
                                             </td>
                                            </tr>
                                             <tr>
-                                                <td colspan="3" class="border-0" style="font-size:11px;" align="center">10. El pallets se encuentra ubicado correctamente en el rack (cuadrado en la viga o en el piso).</td>
+                                                <td colspan="3" class="border border-end-0" style="font-size:11px;" align="center">10. El pallets se encuentra ubicado correctamente en el rack (cuadrado en la viga o en el piso).</td>
                                             </tr>
+                                            @if ($Infor_checklist->almacen == 'Bodega Gye')
+                                            <tr>
+                                                <td colspan="3" class="border-0" style="font-size:11px;" align="center">11. El POP se encuentra almacenado dentro de cajas y sin acumulación de polvo.</td>
+                                            </tr>
+                                            @else
+                                            <tr>
+                                                <td colspan="3" class="border-0" style="font-size:11px;" align="center">11. No existen vigan en mal estado (golpeadas o deformadas).</td>
+                                            </tr>
+                                            @endif
                                           </table>
                                         <div class="table-responsive">
                                    <table class="table table-striped">
@@ -1335,6 +1897,9 @@
                                         </th>
                                         <th class="text-center">
                                             10
+                                        </th>
+                                        <th class="text-center">
+                                            11
                                         </th>
                                         <th class="text-center">
                                             Observacion / ubicaciones
@@ -1382,6 +1947,9 @@
                                                 <input type="text" wire:model.prevent.lazy='bsa10.{{$Bodegaseca->id}}' class="form-control rounded text-center" placeholder="{{$Bodegaseca->bs10}}" value="{{$Bodegaseca->bs10}}" style="width: 50px">
                                             </td>
                                             <td class="text-center">
+                                                <input type="text" wire:model.prevent.lazy='bsa11.{{$Bodegaseca->id}}' class="form-control rounded text-center" placeholder="{{$Bodegaseca->bs11}}" value="{{$Bodegaseca->bs11}}" style="width: 50px">
+                                            </td>
+                                            <td class="text-center">
                                             @isset($Bodegaseca->bso1)
                                             <textarea name="" id="" cols="30" rows="2" wire:model.prevent.lazy="bsao1.{{$Bodegaseca->id}}" class="form-control rounded" placeholder="{{$Bodegaseca->bso1}}" ></textarea>
                                             @endisset
@@ -1411,6 +1979,9 @@
                                             @endisset
                                             @isset($Bodegaseca->bso10)
                                             <textarea name="" id="" cols="30" rows="2" wire:model.prevent.lazy="bsao10.{{$Bodegaseca->id}}" class="form-control rounded" placeholder="{{$Bodegaseca->bso10}}"></textarea>
+                                            @endisset
+                                            @isset($Bodegaseca->bso11)
+                                            <textarea name="" id="" cols="30" rows="2" wire:model.prevent.lazy="bsao11.{{$Bodegaseca->id}}" class="form-control rounded" placeholder="{{$Bodegaseca->bso11}}"></textarea>
                                             @endisset
 
                                             </td>
@@ -2268,6 +2839,9 @@
                                     @else
                                     @endif
                                     @break
+                                    @case(8)
+
+                                    @break
 
                                     @default
 
@@ -2310,6 +2884,18 @@
             text: message,
             showConfirmButton: false,
             timer: 1500
+        });
+    });
+</script>
+
+<script>
+    Livewire.on('Guardar', function(message){
+        Swal.fire({
+            position: "top-end",
+            icon:'success',
+            text: message,
+            showConfirmButton: false,
+            timer: 1200
         });
     });
 </script>

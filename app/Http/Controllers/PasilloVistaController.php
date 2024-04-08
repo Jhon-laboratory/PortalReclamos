@@ -83,16 +83,67 @@ class PasilloVistaController extends Controller
         $supervinave = array_unique($superisoreAndenes);
           array_multisort($supervinave);
         // dd($supervinave);
+
         foreach ($pdf->Check_Bodegayperimetros as $contenedorres) {
             $superisorp[] = $contenedorres->Pasillos->supervisor->name;
         }
          $supervist = array_unique($superisorp);
           array_multisort($supervist);
 
+           // checklist de cuartos de bateria verificamos si esta lleno o no si no q sea null.
+          foreach ($pdf->check_cuartobateria as $CuartoBateria) {
+            $superisorcB[] = $CuartoBateria->Pasillos->supervisor->name;
+        }
+        if (isset($superisorcB)) {
+            $supervisbc = array_unique($superisorcB);
+          array_multisort($supervisbc);
+        } else {
+            $supervisbc = null;
+        }
+
+        // checklist de area de maquila si esta lleno pasa si no sea en null.
+        foreach ($pdf->check_areamaquila as $AreaMaquila) {
+          $superisorAM[] = $AreaMaquila->Pasillos->supervisor->name;
+        }
+        if (isset($superisorAM)) {
+            $supervisMA = array_unique($superisorAM);
+          array_multisort($supervisMA);
+        } else {
+            $supervisMA = null;
+        }
+
+      // checklist de area de roles supermecado si esta lleno pasa si no sea en null.
+        foreach ($pdf->check_areyrole as $AreaRole) {
+          $superisorARS[] = $AreaRole->Pasillos->supervisor->name;
+        }
+        if (isset($superisorARS)) {
+         $superisorAR = array_unique($superisorARS);
+         array_multisort($superisorAR);
+        } else {
+            $superisorAR = null;
+        }
+
+   // checklist de area de reciclaje supermecado si esta lleno pasa si no sea en null.
+        foreach ($pdf->check_areyreciclaje as $AreaReciclaje) {
+            $superisorAReS[] = $AreaReciclaje->Pasillos->supervisor->name;
+         }
+         if (isset($superisorAReS)) {
+            $superisorAReci = array_unique($superisorAReS);
+            array_multisort($superisorAReci);
+         } else {
+            $superisorAReci = null;
+         }
+
+
+
       /*===============================================================================================
         Aqui agrupo todo los nombre de los supervisores y lo combino en una solo consulta y lo organizo.
         ===============================================================================================*/
-        $NombreSupervisores = [$supervist, $supervinave, $superisoreamp, $supervij, $supervioresR, $supervioresF, $supervioresp];
+        if (!is_null($supervisMA)) {
+            $NombreSupervisores = [$supervist, $supervinave, $superisoreamp, $supervij, $supervioresR, $supervioresF, $supervioresp, $supervisMA,$supervisbc,$superisorAR,$superisorAReci];
+        } else {
+            $NombreSupervisores = [$supervist, $supervinave, $superisoreamp, $supervij, $supervioresR, $supervioresF, $supervioresp];
+        }
         $nombres = Arr::flatten($NombreSupervisores);
         $Resultado1 = array_unique($nombres);
         array_multisort($Resultado1);
@@ -105,13 +156,13 @@ class PasilloVistaController extends Controller
         $filtro = DB::table('pasillos as p')
         ->join('chcklt_secos as cs', 'p.id', '=' , 'cs.pasillo_id')
         ->join('users as u','p.user_id', '=', 'u.id')
-        ->select('cs.id', 'cs.bs1', 'cs.bs2', 'cs.bs3', 'cs.bs4', 'cs.bs5', 'cs.bs6', 'cs.bs7', 'cs.bs8', 'cs.bs9', 'cs.bs10')
+        ->select('cs.id', 'cs.bs1', 'cs.bs2', 'cs.bs3', 'cs.bs4', 'cs.bs5', 'cs.bs6', 'cs.bs7', 'cs.bs8', 'cs.bs9', 'cs.bs10', 'cs.bs11')
         ->where('cs.info_checklist_id', $id)
         ->whereIn('u.name', [$nombre])->get();
 
         foreach ($filtro as $total) {
-         $porcentaje = $total->bs1 + $total->bs2 + $total->bs3 + $total->bs4 + $total->bs5 + $total->bs6 + $total->bs7 + $total->bs8 + $total->bs9 + $total->bs10;
-         $Porcentaje_total += ($porcentaje*100/20);
+         $porcentaje = $total->bs1 + $total->bs2 + $total->bs3 + $total->bs4 + $total->bs5 + $total->bs6 + $total->bs7 + $total->bs8 + $total->bs9 + $total->bs10 + $total->bs11;
+         $Porcentaje_total += ($porcentaje*100/22);
         }
         if (count($filtro)>0) {
         $Porcentaje_total/= count($filtro);
@@ -147,7 +198,7 @@ class PasilloVistaController extends Controller
             foreach ($supervioresF as $superisore) {
                 $bodegafria[] = Bodega_fria($id, $superisore);
             }
-            //  dd($bodegafria);
+
      // Funcion de para calcular todo los valores de bodega reefer
         function Bodegareefer($id, $nombre):float{
             $Porcentaje_total = 0;
@@ -267,6 +318,100 @@ class PasilloVistaController extends Controller
                     $bodega_Perimetro[] = BodegaPerimetro($id, $superisa);
                 }
 
+            // el nuevo codigo
+            if (!is_null($supervisbc)) {
+                function CuartoBateria($id, $nombre):float{
+                    $Porcentaje_total = 0;
+                    $filtros = DB::table('pasillos as p')
+                    ->join('chcklt_cuartobaterias as cb', 'p.id', '=' , 'cb.pasillo_id')
+                    ->join('users as u','p.user_id', '=', 'u.id')
+                    ->select('cb.id', 'cb.cbbs1', 'cb.cbbs2', 'cb.cbbs3', 'cb.cbbs4', 'cb.cbbs5', 'cb.cbbs6', 'cb.cbbs7', 'cb.cbbs8', 'cb.cbbs9', 'cb.cbbs10', 'cb.cbbs11', 'cb.cbbs12', 'cb.cbbs13')
+                    ->where('cb.info_checklist_id', $id)
+                    ->whereIn('u.name', [$nombre])->get();
+
+                    foreach ($filtros as $total) {
+                     $porcentaje = $total->cbbs1 + $total->cbbs2 + $total->cbbs3 + $total->cbbs4 + $total->cbbs5 + $total->cbbs6 + $total->cbbs7 + $total->cbbs8 + $total->cbbs9 + $total->cbbs10 + $total->cbbs11 + $total->cbbs12 + $total->cbbs13;
+                     $Porcentaje_total += ($porcentaje*100/26);
+                    }
+                    if (count($filtros)>0) {
+                    $Porcentaje_total/= count($filtros);
+                    }
+                    return $Porcentaje_total;
+                    }
+                    foreach ($supervisbc as $superisaBateria ) {
+                        $Cuarto_Bateria[] = CuartoBateria($id, $superisaBateria);
+                    }
+
+                    function Zona_Maquila($id, $nombre):float{
+                        $Porcentaje_total = 0;
+                        $filtros = DB::table('pasillos as p')
+                        ->join('chcklt_areamaquilas as cm', 'p.id', '=' , 'cm.pasillo_id')
+                        ->join('users as u','p.user_id', '=', 'u.id')
+                        ->select('cm.id', 'cm.zmla1', 'cm.zmla2', 'cm.zmla3', 'cm.zmla4', 'cm.zmla5', 'cm.zmla6', 'cm.zmla7', 'cm.zmla8')
+                        ->where('cm.info_checklist_id', $id)
+                        ->whereIn('u.name', [$nombre])->get();
+
+                        foreach ($filtros as $total) {
+                         $porcentaje = $total->zmla1 + $total->zmla2 + $total->zmla3 + $total->zmla4 + $total->zmla5 + $total->zmla6 + $total->zmla7 + $total->zmla8;
+                         $Porcentaje_total += ($porcentaje*100/16);
+                        }
+                        if (count($filtros)>0) {
+                        $Porcentaje_total/= count($filtros);
+                        }
+                        return $Porcentaje_total;
+                        }
+                        foreach ($supervisMA as $superisaMaquila ) {
+                            $Zona_Maquila[] = Zona_Maquila($id, $superisaMaquila);
+                        }
+
+                        function Area_Roles($id, $nombre):float{
+                            $Porcentaje_total = 0;
+                            $filtros = DB::table('pasillos as p')
+                            ->join('chcklt_areayroles as car', 'p.id', '=' , 'car.pasillo_id')
+                            ->join('users as u','p.user_id', '=', 'u.id')
+                            ->select('car.id', 'car.arsuper1', 'car.arsuper2')
+                            ->where('car.info_checklist_id', $id)
+                            ->whereIn('u.name', [$nombre])->get();
+
+                            foreach ($filtros as $total) {
+                             $porcentaje = $total->arsuper1 + $total->arsuper2;
+                             $Porcentaje_total += ($porcentaje*100/4);
+                            }
+                            if (count($filtros)>0) {
+                            $Porcentaje_total/= count($filtros);
+                            }
+                            return $Porcentaje_total;
+                            }
+                            foreach ($superisorAR as $superisaRoles ) {
+                                $Area_Roles[] = Area_Roles($id, $superisaRoles);
+                            }
+
+                           function Area_Reciclaje($id, $nombre):float{
+                               $Porcentaje_total = 0;
+                               $filtros = DB::table('pasillos as p')
+                               ->join('chcklt_areayreciclajes as care', 'p.id', '=' , 'care.pasillo_id')
+                               ->join('users as u','p.user_id', '=', 'u.id')
+                               ->select('care.id', 'arcisuper1')
+                               ->where('care.info_checklist_id', $id)
+                               ->whereIn('u.name', [$nombre])->get();
+
+                               foreach ($filtros as $total) {
+                                $porcentaje = $total->arcisuper1;
+                                $Porcentaje_total += ($porcentaje*100/2);
+                               }
+                               if (count($filtros)>0) {
+                               $Porcentaje_total/= count($filtros);
+                               }
+                               return $Porcentaje_total;
+                               }
+                               foreach ($superisorAReci as $superisaReciclaje ) {
+                                   $Area_Reciclaje[] = Area_Reciclaje($id, $superisaReciclaje);
+                               }
+
+            } else {
+                # code...
+            }
+
 
             //   $Promedio = [BodegaSeca($id, $nombre), $bodegafria, $bodega_amplicion, $bodega_andenes, $bodega_Contenedor, $bodega_reefer, $bodega_Perimetro];
             //   $Promedios = Arr::flatten($Promedio);
@@ -304,16 +449,41 @@ class PasilloVistaController extends Controller
             $total2[]=[$bodega_reefer[$i], $supervioresR[$i]];
           }
 
-          for ($i=0; $i < count($bodega_amplicion) ; $i++) {
-            $total3[]=[$bodega_amplicion[$i], $superisoreamp[$i]];
-          }
+        for ($i=0; $i < count($bodega_amplicion) ; $i++) {
+          $total3[]=[$bodega_amplicion[$i], $superisoreamp[$i]];
+        }
+
+        if (!is_null($supervisbc)) {
+            for ($i=0; $i <count($Cuarto_Bateria) ; $i++) {
+                $total17[] = [$Cuarto_Bateria[$i], $supervisbc[$i]];
+               }
+
+               for ($i=0; $i <count($Zona_Maquila) ; $i++) {
+                 $total7[] = [$Zona_Maquila[$i], $supervisMA[$i]];
+                }
+
+               for ($i=0; $i <count($Area_Roles) ; $i++) {
+                $total8[] = [$Area_Roles[$i], $superisorAR[$i]];
+               }
+
+               for ($i=0; $i <count($Area_Reciclaje) ; $i++) {
+                   $total9[] = [$Area_Reciclaje[$i], $superisorAReci[$i]];
+                  }
+        } else {
+
+        }
+
 
       /*==============================================================================================================================
         Aqui agrupo todo los resultados por bodega y lo combino en una solo consulta y le damos valor a los nombre de los supervisores
         y hacemos en las dos variebles lo dividimos para obener el valor promedial de todo los supervisores.
         ==============================================================================================================================*/
-
-          $Totales = [$total, $total1, $total2, $total3, $total4, $total5, $total6];
+         if (!is_null($supervisbc)) {
+            $Totales = [$total, $total1, $total2, $total3, $total4, $total5, $total6, $total17, $total7, $total8, $total9];
+         } else {
+            $Totales = [$total, $total1, $total2, $total3, $total4, $total5, $total6];
+         }
+        // dd($Totales);
           $UNOSOLO = Arr::flatten($Totales);
           $Promedial = [];
            for ($i=0; $i <count($Resultado1) ; $i++) {
@@ -327,11 +497,18 @@ class PasilloVistaController extends Controller
                  }
              }
            }
+        //    dd($Promedial);
            for ($i=0; $i <count($Promedial) ; $i++) {
             $Promedial[$i] = [$Promedial[$i][0], $Promedial[$i][1] / $Promedial[$i][2]];
           }
-
+        //   dd($Promedial);
+    if (!is_null($supervisbc)) {
+        $pdfs = PDF::loadView('pdf.Informe_checklist', compact('pdf', 'total', 'total1', 'total2', 'total3', 'total4','total5', 'total6', 'total17', 'total7', 'total8', 'total9', 'Promedial'));
+    } else {
         $pdfs = PDF::loadView('pdf.Informe_checklist', compact('pdf', 'total', 'total1', 'total2', 'total3', 'total4','total5', 'total6', 'Promedial'));
+    }
+
+
 
     } else {
        //   $SupervisoreP[];
@@ -387,14 +564,22 @@ class PasilloVistaController extends Controller
    $filtro = DB::table('pasillos as p')
    ->join('chcklt_secos as cs', 'p.id', '=' , 'cs.pasillo_id')
    ->join('users as u','p.user_id', '=', 'u.id')
-   ->select('cs.id', 'cs.bs1', 'cs.bs2', 'cs.bs3', 'cs.bs4', 'cs.bs5', 'cs.bs6', 'cs.bs7', 'cs.bs8', 'cs.bs9', 'cs.bs10')
+   ->select('cs.id', 'cs.bs1', 'cs.bs2', 'cs.bs3', 'cs.bs4', 'cs.bs5', 'cs.bs6', 'cs.bs7', 'cs.bs8', 'cs.bs9', 'cs.bs10', 'cs.bs11')
    ->where('cs.info_checklist_id', $id)
    ->whereIn('u.name', [$nombre])->get();
-
-   foreach ($filtro as $total) {
-    $porcentaje = $total->bs1 + $total->bs2 + $total->bs3 + $total->bs4 + $total->bs5 + $total->bs6 + $total->bs7 + $total->bs8 + $total->bs9 + $total->bs10;
-    $Porcentaje_total += ($porcentaje*100/20);
+//    dd($filtro[0]->bs11);
+   if ($filtro[0]->bs11 == null) {
+    foreach ($filtro as $total) {
+        $porcentaje = $total->bs1 + $total->bs2 + $total->bs3 + $total->bs4 + $total->bs5 + $total->bs6 + $total->bs7 + $total->bs8 + $total->bs9 + $total->bs10;
+        $Porcentaje_total += ($porcentaje*100/20);
+       }
+   } else {
+    foreach ($filtro as $total) {
+        $porcentaje = $total->bs1 + $total->bs2 + $total->bs3 + $total->bs4 + $total->bs5 + $total->bs6 + $total->bs7 + $total->bs8 + $total->bs9 + $total->bs10+ $total->bs11;
+        $Porcentaje_total += ($porcentaje*100/22);
+       }
    }
+
    if (count($filtro)>0) {
    $Porcentaje_total/= count($filtro);
    }

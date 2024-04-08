@@ -111,7 +111,7 @@
     {{-- <h1 class="text-center">1. Datos Generales</h1>
     <hr class="grosor"/> --}}
 
-    <div class="text-center pt-1 m-2">
+    <div class="text-center pt-1">
     <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" >
         <tr class="cabecera " align="center">
             <td colspan="6" class="border border-dark" style="font-size:13px;"><strong>Datos Generales</strong></td>
@@ -228,9 +228,15 @@
         </td>
     </tr>
    <tr>
+    @if ($pdf->almacen == 'Bodega Gye')
     <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
         7. No existen objetos en desuso como cartones, madera, retazos de madera o stretch film adheridos al pallets.
     </td>
+    @else
+    <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+        7. No existen objetos en desuso como cartones, madera, pallets vacios, retazos de madera o stretch film adheridos al pallets.
+    </td>
+    @endif
    </tr>
    <tr>
     <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
@@ -242,15 +248,27 @@
         9. No existe stretch film colgando.
     </td>
    </tr>
+   <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+    10. El pallets se encuentra ubicado correctamente en el rack (cuadrado en la viga o en el piso).
+  </td>
+ </tr>
+
     <tr>
-        <td colspan="3" class="border-0" style="font-size:11px;">10. El pallets se encuentra ubicado correctamente en el rack (cuadrado en la viga o en el piso).</td>
+    @if ($pdf->almacen == 'Bodega Gye')
+    @isset($total7)
+    <td colspan="3" class="border-0" style="font-size:11px;">11. El POP se encuentra almacenado dentro de cajas y sin acumulación de polvo.</td>
+    @endisset
+    @else
+    <td colspan="3" class="border-0" style="font-size:11px;">11. No existen vigan en mal estado (golpeadas o deformadas).</td>
+    @endif
     </tr>
+
   </table>
   <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3">
     <thead>
     <tr class="cabecera" align="center">
         <td class="border border-dark"></td>
-        <td colspan="10" class="border border-dark" style="font-size:12px;"><strong>Puntuación por items evaluados</strong></td>
+        <td @if ($pdf->check_seco[0]['bs11'] == null) colspan="10"  @else colspan="11" @endif  class="border border-dark" style="font-size:12px;"><strong>Puntuación por items evaluados</strong></td>
         <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Responsable </strong></td>
         <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Puntaje obtenido</strong> </td>
         <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Porcentaje % </strong></td>
@@ -268,6 +286,11 @@
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 8 </strong></td>
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 9 </strong></td>
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 10 </strong></td>
+       @if ($pdf->check_seco[0]['bs11'] == null)
+
+       @else
+       <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 11 </strong></td>
+       @endif
     </tr>
  </thead>
  <tbody>
@@ -306,23 +329,40 @@
             <td align="center" class="border border-dark" style="font-size:12px;">
                 {{$Seco->bs10}}
             </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Seco->bs11}}
+            </td>
             <td align="center" class="border border-dark" style="font-size:10px;">
                 {{$Seco->Pasillos->responsables}}
             </td>
             <td align="center" class="border border-dark" style="font-size:12px;">
-               @php
+                @if ($Seco->bs11 == null)
+                @php
                 echo ($Seco->bs1 + $Seco->bs2 + $Seco->bs3 + $Seco->bs4 + $Seco->bs5 + $Seco->bs6 + $Seco->bs7 + $Seco->bs8 + $Seco->bs9 + $Seco->bs10)
                @endphp
+                @else
+                @php
+                echo ($Seco->bs1 + $Seco->bs2 + $Seco->bs3 + $Seco->bs4 + $Seco->bs5 + $Seco->bs6 + $Seco->bs7 + $Seco->bs8 + $Seco->bs9 + $Seco->bs10 + $Seco->bs11)
+               @endphp
+                @endif
+
             </td>
             <td align="center" class="border border-dark" style="font-size:12px;">
+                @if (!empty($total7))
+                @php
+                $Porcentaje = $Seco->bs1 + $Seco->bs2 + $Seco->bs3 + $Seco->bs4 + $Seco->bs5 + $Seco->bs6 + $Seco->bs7+ $Seco->bs8 + $Seco->bs9 + $Seco->bs10 + $Seco->bs11;
+                 echo (round($Porcentaje*100/22))
+                @endphp %
+                @else
                 @php
                 $Porcentaje = $Seco->bs1 + $Seco->bs2 + $Seco->bs3 + $Seco->bs4 + $Seco->bs5 + $Seco->bs6 + $Seco->bs7+ $Seco->bs8 + $Seco->bs9 + $Seco->bs10;
                  echo (round($Porcentaje*100/20))
                 @endphp %
+                @endif
              </td>
              <td align="center" class="border border-dark" style="font-size:12px;">
 
-                   {{$Seco->bso1}} {{$Seco->bso2}} {{$Seco->bso3}}  {{$Seco->bso4}} {{$Seco->bso5}} {{$Seco->bso6}} {{$Seco->bso7}} {{$Seco->bso8}} {{$Seco->bso9}} {{$Seco->bso10}}
+                   {{$Seco->bso1}} {{$Seco->bso2}} {{$Seco->bso3}}  {{$Seco->bso4}} {{$Seco->bso5}} {{$Seco->bso6}} {{$Seco->bso7}} {{$Seco->bso8}} {{$Seco->bso9}} {{$Seco->bso10}} {{$Seco->bso11}}
 
             </td>
         </tr>
@@ -332,6 +372,174 @@
 
   @switch($pdf->almacen)
       @case('Bodega Gye')
+
+      @isset($total17)
+      <table width="100%" class="pt-3 border border-dark" cellspacing="0" cellpadding="3">
+        <tr class="cabecera " align="center">
+            <td colspan="3" class="border border-dark" style="font-size:13px;"><strong>Bodega seca/ Cuarto de baterias</strong></td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                1. El piso del cuarto de baterias está limpio, no hay papeles, madera o astillas, cartones o trozos de madera, líquidos o lubricante derramado.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                2. Los cargadores y baterías se encuentra en condiciones óptimas, sin ningún daño externo o evidencias de golpes.
+
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                3.  La zona de mantenimiento está ordenada e identificada, las piezas estan guardadas y ubicadas correctamente en el lugar establecido.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                4.  No existe filas de pallets que obstaculicen el tránsito en el cuarto de baterias, los extintores y puertas de emergencia están despejadas.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                5.  Las ubicaciones de las baterias, cargadores, montacargas y traspaletas están identificadas, se respecta los rótulos de identificación de áreas y/o equipo.
+            </td>
+        </tr>
+           <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                6. El kit antiderrame de producto esta en la zona asignada,ordenada y señalizada.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                7. Las estaciones para monitoreo de roedores se encuentran despejadas (zona interna).
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                8. Los utensilios de limpieza y  tallos de basura,  están ubicados en la zona asignada, correctamente ordenados, rotulados y limpios.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                9. El armario esta ordenado y limpio.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                10. La puerta del cuarto de baterias se mantiene cerrada si la misma no está siendo usada para ingreso de equipos y/o pallets.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                11. La ducha de emergencia se encuentra limpia y sin residuos que causen obstruccion del flujo de agua.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+                12.Los  depositos de aceite usado se mantiene cerrados y no presenta riesgo de derrame.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="border-0" style="font-size:11px;">13. Los equipos se matienen alineados dentro del cuarto de baterias (permiten el transito).</td>
+        </tr>
+      </table>
+      <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3">
+        <thead>
+        <tr class="cabecera" align="center">
+            <td></td>
+            <td colspan="13" class="border border-dark" style="font-size:13px;"><strong>Puntuación por items evaluados</strong></td>
+            <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Responsable </strong></td>
+            <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Puntaje obtenido</strong> </td>
+            <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Porcentaje % </strong></td>
+            <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Ubicaciones observadas </strong></td>
+        </tr>
+        <tr>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> Pasillos </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 1 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 2 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 3 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 4 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 5 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 6 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 7 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 8 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 9 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 10 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 11 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 12 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 13 </strong></td>
+        </tr>
+     </thead>
+     <tbody>
+        @foreach ($pdf->check_cuartobateria as $CuartoBateria)
+            <tr>
+                <td class="border border-dark" style="font-size:12px;">
+                 {{$CuartoBateria->Pasillos->name}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs1}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs2}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs3}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs4}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs5}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs6}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs7}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs8}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs9}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs10}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs11}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs12}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    {{$CuartoBateria->cbbs13}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:10px;">
+                    {{$CuartoBateria->Pasillos->responsables}}
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                   @php
+                    echo ($CuartoBateria->cbbs1 + $CuartoBateria->cbbs2 + $CuartoBateria->cbbs3 + $CuartoBateria->cbbs4 + $CuartoBateria->cbbs5 + $CuartoBateria->cbbs6 + $CuartoBateria->cbbs7 + $CuartoBateria->cbbs8 + $CuartoBateria->cbbs9 + $CuartoBateria->cbbs10 + $CuartoBateria->cbbs11 + $CuartoBateria->cbbs12 + $CuartoBateria->cbbs13)
+                   @endphp
+                </td>
+                <td align="center" class="border border-dark" style="font-size:12px;">
+                    @php
+                    $Porcentaje = $CuartoBateria->cbbs1 + $CuartoBateria->cbbs2 + $CuartoBateria->cbbs3 + $CuartoBateria->cbbs4 + $CuartoBateria->cbbs5 + $CuartoBateria->cbbs6 + $CuartoBateria->cbbs7 + $CuartoBateria->cbbs8 + $CuartoBateria->cbbs9 + $CuartoBateria->cbbs10 + $CuartoBateria->cbbs11 + $CuartoBateria->cbbs12 + $CuartoBateria->cbbs13;
+                     echo (round($Porcentaje*100/26))
+                    @endphp %
+                 </td>
+                 <td align="center" class="border border-dark" style="font-size:12px;">
+
+                    {{$CuartoBateria->cbbso1}} {{$CuartoBateria->cbbso2}} {{$CuartoBateria->cbbso3}} {{$CuartoBateria->cbbso4}} {{$CuartoBateria->cbbso5}} {{$CuartoBateria->cbbso6}} {{$CuartoBateria->cbbso7}} {{$CuartoBateria->cbbso8}} {{$CuartoBateria->cbbso9}} {{$CuartoBateria->cbbso10}} {{$CuartoBateria->cbbso11}} {{$CuartoBateria->cbbso12}} {{$CuartoBateria->cbbso13}}
+
+                </td>
+            </tr>
+        @endforeach
+     </tbody>
+      </table>
+ @endisset
+
   <div class="page-break"></div>
 
   <table width="100%" class="pt-3 border border-dark" cellspacing="0" cellpadding="3">
@@ -504,6 +712,261 @@
     @endforeach
  </tbody>
   </table>
+
+  @isset($total17)
+  <table width="100%" class="pt-3 border border-dark" cellspacing="0" cellpadding="3">
+    <tr class="cabecera " align="center">
+        <td colspan="3" class="border border-dark" style="font-size:13px;"><strong>Areas de roles / Zona de supermecado</strong></td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            1. La zona de roles está ordenada e identificada, los roles están alineados, agrupados y correctamente ubicados.
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            2. No hay presencia de gabetas y/o cajas vacias en los roles.
+        </td>
+    </tr>
+  </table>
+  <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3">
+    <thead>
+    <tr class="cabecera" align="center">
+        <td></td>
+        <td colspan="2" class="border border-dark" style="font-size:13px;"><strong>Puntuación por items evaluados</strong></td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Responsable </strong></td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Puntaje obtenido</strong> </td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Porcentaje % </strong></td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Ubicaciones observadas </strong></td>
+    </tr>
+    <tr>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> Pasillos </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 1 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 2 </strong></td>
+
+    </tr>
+ </thead>
+ <tbody>
+    @foreach ($pdf->check_areyrole as $Roles)
+        <tr>
+            <td class="border border-dark" style="font-size:12px;">
+             {{$Roles->Pasillos->name}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Roles->arsuper1}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Roles->arsuper2}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:10px;">
+                {{$Roles->Pasillos->responsables}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+               @php
+                echo ($Roles->arsuper1 + $Roles->arsuper2)
+               @endphp
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                @php
+                $Porcentaje = $Roles->arsuper1 + $Roles->arsuper2;
+                 echo (round($Porcentaje*100/4))
+                @endphp %
+             </td>
+             <td align="center" class="border border-dark" style="font-size:12px;">
+
+                   {{$Roles->arsupero1}} {{$Roles->arsupero1}}
+
+            </td>
+        </tr>
+    @endforeach
+ </tbody>
+  </table>
+ @endisset
+
+ @isset($total17)
+  <table width="100%" class="pt-3 border border-dark" cellspacing="0" cellpadding="3">
+    <tr class="cabecera " align="center">
+        <td colspan="3" class="border border-dark" style="font-size:13px;"><strong>Area de Reciclaje / Zona de supermercado</strong></td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            1. El material de reciclaje está correctamente apilado y tienen una zona de acopio asignado y rotulado.
+        </td>
+    </tr>
+  </table>
+  <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3">
+    <thead>
+    <tr class="cabecera" align="center">
+        <td></td>
+        <td colspan="1" class="border border-dark" style="font-size:13px;"><strong>Puntuación por items evaluados</strong></td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Responsable </strong></td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Puntaje obtenido</strong> </td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Porcentaje % </strong></td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Ubicaciones observadas </strong></td>
+    </tr>
+    <tr>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> Pasillos </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 1 </strong></td>
+    </tr>
+ </thead>
+ <tbody>
+    @foreach ($pdf->check_areyreciclaje as $Reciclaje)
+        <tr>
+            <td class="border border-dark" style="font-size:12px;">
+             {{$Reciclaje->Pasillos->name}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Reciclaje->arcisuper1}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:10px;">
+                {{$Reciclaje->Pasillos->responsables}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+               @php
+                echo ($Reciclaje->arcisuper1)
+               @endphp
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                @php
+                $Porcentaje = $Reciclaje->arcisuper1;
+                 echo (round($Porcentaje*100/2))
+                @endphp %
+             </td>
+             <td align="center" class="border border-dark" style="font-size:12px;">
+
+                   {{$Reciclaje->arcisupero1}}
+
+            </td>
+        </tr>
+    @endforeach
+ </tbody>
+  </table>
+  @endisset
+
+  @isset($total17)
+  <div class="page-break"></div>
+
+  <table width="100%" class="pt-1 border border-dark" cellspacing="0" cellpadding="3">
+    <tr class="cabecera " align="center">
+        <td colspan="3" class="border border-dark" style="font-size:13px;"><strong>Zona de Maquila</strong></td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            1. El piso está limpio, no hay papeles, madera o astillas de ella, cartones o trozos, líquidos o producto derramado.
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            2. Las estaciones para monitoreo de roedores se encuentran despejadas (zona interna).
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            3. Los utensilios de limpieza están ubicados en la zona asignadas correctamente ordenados.
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            4. No existen objetos que obstaculicen el acceso a cajetines y/o extintores de la red contra incendio.
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            5. Los pallets utilizados están limpios, sin manchas, sin trozos o tacos de madera faltante, clavos expuestos, residuos de producto o evidencia de plaga o polilla.
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            6. Las líneas de proceso evitan contaminación cruzada de producto (ejemplo: no hay acondicionamiento de alimentos junto a detergente).
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            7. El producto se coloca ordenado sobre pallets, no hay producto en piso.
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            8. Se mantiene el orden y limpieza en el area.
+        </td>
+    </tr>
+  </table>
+  <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3">
+    <thead>
+    <tr class="cabecera" align="center">
+        <td></td>
+        <td colspan="8" class="border border-dark" style="font-size:13px;"><strong>Puntuación por items evaluados</strong></td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Responsable </strong></td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Puntaje obtenido</strong> </td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Porcentaje % </strong></td>
+        <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Ubicaciones observadas </strong></td>
+    </tr>
+    <tr>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> Pasillos </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 1 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 2 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 3 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 4 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 5 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 6 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 7 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 8 </strong></td>
+    </tr>
+ </thead>
+ <tbody>
+    @foreach ($pdf->check_areamaquila as $Maquila)
+        <tr>
+            <td class="border border-dark" style="font-size:12px;">
+             {{$Maquila->Pasillos->name}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Maquila->zmla1}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Maquila->zmla2}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Maquila->zmla3}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Maquila->zmla4}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Maquila->zmla5}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Maquila->zmla6}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Maquila->zmla7}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                {{$Maquila->zmla8}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:10px;">
+                {{$Maquila->Pasillos->responsables}}
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+               @php
+                echo ($Maquila->zmla1 + $Maquila->zmla2 + $Maquila->zmla3 + $Maquila->zmla4 + $Maquila->zmla5 + $Maquila->zmla6 + $Maquila->zmla7 + $Maquila->zmla8 )
+               @endphp
+            </td>
+            <td align="center" class="border border-dark" style="font-size:12px;">
+                @php
+                $Porcentaje = $Maquila->zmla1 + $Maquila->zmla2 + $Maquila->zmla3 + $Maquila->zmla4 + $Maquila->zmla5 + $Maquila->zmla6 + $Maquila->zmla7 + $Maquila->zmla8;
+                 echo (round($Porcentaje*100/16))
+                @endphp %
+             </td>
+             <td align="center" class="border border-dark" style="font-size:12px;">
+
+             {{$Maquila->zmlao1}} {{$Maquila->zmlao2}} {{$Maquila->zmlao3}} {{$Maquila->zmlao4}} {{$Maquila->zmlao5}} {{$Maquila->zmlao6}} {{$Maquila->zmlao7}} {{$Maquila->zmlao8}}
+
+            </td>
+        </tr>
+    @endforeach
+ </tbody>
+  </table>
+  @endisset
   @break
 
   @default
@@ -511,7 +974,7 @@
 @endswitch
 
 @if ($pdf->almacen == 'Bodega Gye')
-  <div class="page-break"></div>
+  {{--  <div class="page-break"></div>  --}}
 
   <table width="100%" class="pt-4 border border-dark" cellspacing="0" cellpadding="3">
     <tr class="cabecera " align="center">
@@ -1054,6 +1517,24 @@
 
 @switch($pdf->almacen)
     @case('Bodega Gye')
+@isset($total17)
+ <p class="text-center pt-3" style="font-size:16px;"><strong>Bodega seca/ Cuarto de baterias</strong></p>
+<table align="center" class="text-center border border-dark">
+        @foreach ($total17 as $totalB)
+       <tr>
+       <td class="border border-dark" style="font-size:11px; width: 230px">
+              {{$totalB[1]}}
+       </td>
+         <td class="border border-dark" style="width: 250px">
+            <div class="progress">
+               <div class="progress-bar progress-bar-striped" role="progressbar" style="width: {{round($totalB[0])}}%;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+                 {{round($totalB[0])}} %</div>
+             </div>
+       </td>
+   </tr>
+        @endforeach
+</table>
+@endisset
     <p class="text-center pt-3" style="font-size:16px;"><strong>Bodega Fria</strong></p>
 
   <table align="center" class="text-center border border-dark">
@@ -1072,8 +1553,64 @@
                  @endforeach
 </table>
 
-<p class="text-center pt-3" style="font-size:16px;"><strong>Bodega Reefer</strong></p>
+@isset($total8)
+<p class="text-center pt-3" style="font-size:16px;"><strong>Areas de roles / Zona de supermecado</strong></p>
+<table align="center" class="text-center border border-dark">
+    @foreach ($total8 as $totalAR)
+   <tr>
+   <td class="border border-dark" style="font-size:11px; width: 230px">
+          {{$totalAR[1]}}
+   </td>
+     <td class="border border-dark" style="width: 250px">
+        <div class="progress">
+           <div class="progress-bar progress-bar-striped" role="progressbar" style="width: {{round($totalAR[0])}}%;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+             {{round($totalAR[0])}} %</div>
+         </div>
+   </td>
+</tr>
+    @endforeach
+</table>
+@endisset
 
+@isset($total7)
+<p class="text-center pt-3" style="font-size:16px;"><strong>Zona de Maquila</strong></p>
+<table align="center" class="text-center border border-dark">
+    @foreach ($total7 as $totalM)
+   <tr>
+   <td class="border border-dark" style="font-size:11px; width: 230px">
+          {{$totalM[1]}}
+   </td>
+     <td class="border border-dark" style="width: 250px">
+        <div class="progress">
+           <div class="progress-bar progress-bar-striped" role="progressbar" style="width: {{round($totalM[0])}}%;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+             {{round($totalM[0])}} %</div>
+         </div>
+   </td>
+</tr>
+    @endforeach
+</table>
+@endisset
+
+@isset($total9)
+<p class="text-center pt-3" style="font-size:16px;"><strong>Area de Reciclaje / Zona de supermecado</strong></p>
+<table align="center" class="text-center border border-dark">
+    @foreach ($total9 as $totalRE)
+   <tr>
+   <td class="border border-dark" style="font-size:11px; width: 230px">
+          {{$totalRE[1]}}
+   </td>
+     <td class="border border-dark" style="width: 250px">
+        <div class="progress">
+           <div class="progress-bar progress-bar-striped" role="progressbar" style="width: {{round($totalRE[0])}}%;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+             {{round($totalRE[0])}} %</div>
+         </div>
+   </td>
+</tr>
+    @endforeach
+</table>
+@endisset
+
+<p class="text-center pt-3" style="font-size:16px;"><strong>Bodega Reefer</strong></p>
 
   <table align="center" class="text-center border border-dark">
                  @foreach ($total2 as $totals)
@@ -1229,7 +1766,24 @@
 
 
        <footer>
-        <p class="fw-bold">FCME-0036 Rev. 3</p>
+        @if ($pdf->almacen == 'Bodega Gye')
+        @if (!empty($total7))
+        <p class="fw-bold">
+        FCME-0036 Rev. 4 </p>
+        @else
+        <p class="fw-bold">
+           FCME-0036 Rev. 3 </p>
+        @endif
+        @else
+        @if ($pdf->check_seco[0]['bs11'] == null)
+        <p class="fw-bold">
+            FCME-0036 Rev. 3 </p>
+        @else
+        <p class="fw-bold">
+            FCME-0036 Rev. 4 </p>
+        @endif
+        @endif
+
        </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>

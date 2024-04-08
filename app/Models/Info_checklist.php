@@ -42,6 +42,26 @@ class Info_checklist extends Model
         return $this->hasMany(Chcklt_liri::class, 'info_checklist_id');
     }
 
+    function check_areyrole()
+    {
+        return $this->hasMany(Chcklt_areayrole::class, 'info_checklist_id');
+    }
+
+    function check_areyreciclaje()
+    {
+        return $this->hasMany(Chcklt_areayreciclaje::class, 'info_checklist_id');
+    }
+
+    function check_areamaquila()
+    {
+        return $this->hasMany(Chcklt_areamaquila::class, 'info_checklist_id');
+    }
+
+    function check_cuartobateria()
+    {
+        return $this->hasMany(Chcklt_cuartobateria::class, 'info_checklist_id');
+    }
+
     function check_andenes()
     {
        return $this->hasMany(Chcklt_andene::class, 'info_checklist_id');
