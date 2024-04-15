@@ -15,8 +15,17 @@ class Guia_Confirmacion_MaquilaController extends Controller
      */
     public function index()
     {
+
         if (auth()->user()->userable_type == "App\Models\Supplier") {
-         $Cabecera = Guia_remicion::whereIn('estado', [2])->wherehas('Cabecera', function($query){
+        //   if () {
+        //     $Cabecera = Guia_remicion::whereIn('estado_maquila', [1])->wherehas('Cabecera', function($query){
+        //         $query->where('supplier_id', Auth::user()->Supplier->id);
+        //        })->get();
+        //   } else {
+        //       # code...
+        //   }
+
+         $Cabecera = Guia_remicion::whereIn('estado', [2])->orWhere('estado_maquila', 1)->wherehas('Cabecera', function($query){
             $query->where('supplier_id', Auth::user()->Supplier->id);
            })->get();
         } else {

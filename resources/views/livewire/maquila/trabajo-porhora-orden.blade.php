@@ -1,3 +1,6 @@
+@push('styles')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@2.0.1/dist/css/multi-select-tag.css">
+@endpush
 <div>
         <div class="right_col" role="main">
             <div class="">
@@ -60,151 +63,28 @@
                                         {{-- <div  x-data = "{cliente:'null'}"> --}}
                                       <div class="row">
 
-
-
-                                {{--  @if (!is_null($GuardarCabecera))
                                 <div class="col-sm-12 col-md-2">
                                     <div class="mb-3">
-                                        <label for="floatingInput" class="text-lead-500">Orden de trabajo:</label>
-                                        <p style="color: black">{{ $GuardarCabecera->codigo }}</p>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-12 col-md-3">
-                                    <div class="mb-3">
-                                        <label for="floatingInput" class="text-lead-500">Cantidad:</label>
-                                       <p style="color: black">{{ $GuardarCabecera->cantidad }}</p>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-12 col-md-3">
-                                    <div class="mb-3">
-                                          <label for="floatingSelect" class="text-lead-900">Empaque</label>
-                                          <p style="color: black">{{ $GuardarCabecera->cj_un }}</p>
-                                    </div>
-                                </div>
-
-
-                                <div class="col-sm-12 col-md-3">
-                                    <div class="mb-3">
-                                        <label for="floatingInput" class="text-lead-500">Fecha</label>
-                                      <p style="color: black">{{ $GuardarCabecera->fecha }}</p>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-12 col-md-6">
-                                    <div class="mb-3">
-                                        <label for="floatingInput" class="text-lead-500">Ean13</label>
-                                         <p style="color: black">{{ $GuardarCabecera->ean13 }}</p>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-12 col-md-6">
-                                    <div class="mb-3">
-                                        <label for="floatingInput" class="text-lead-500">Ean14</label>
-                                        <p style="color: black">{{ $GuardarCabecera->ean14 }}</p>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-12 col-md-3">
-                                    <div class="mb-3" >
-                                          <label for="floatingSelect" class="text-lead-900">Cliente</label>
-                                         <p style="color: black"> {{ $GuardarCabecera->Clientes->social_reason }}</p>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-12 col-md-3">
-                                    <div class="mb-3">
-                                           <label for="floatingSelect" class="text-lead-500">Codigo</label>
-                                           <p style="color: black">{{ $GuardarCabecera->CodigoF->codigo }}</p>
-                                    </div>
-                                </div>
-
-
-                                <div class="col-sm-12 col-md-3">
-                                    <div class="mb-3">
-                                        <label for="descripcion" class="form-label fs-6 text-lead-500">Descripción:</label>
-                                         <p style="color: black">{{ $GuardarCabecera->CodigoF->descripcion }}</p>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-12 col-md-3">
-                                    <div class="mb-3">
-                                            <label for="floatingSelect" class="text-lead-900">Actividad:</label>
-                                            @foreach ($GuardarCabecera->Tarifarios as $Activid )
-                                            <li style="color: black">{{ $Activid->actividad }}</li>
-                                            @endforeach
-                                    </div>
-                                </div>
-
-                             @switch($GuardarCabecera->supplier_id)
-                                 @case(1)
-                                 <div class="col-sm-12 col-md-3">
-                                    <div class="mb-3">
-                                        <label for="descripcion" class="form-label fs-6 text-lead-500">Tarifa Dprissa:</label>
-                                        @foreach ($GuardarCabecera->Tarifarios as $Activid )
-                                        <li style="color: black">{{ $Activid->tarifa_dprissa }}</li>
-                                    @endforeach
-                                    </div>
-                                </div>
-                                     @break
-
-                            @case(2)
-                            <div class="col-sm-12 col-md-3">
-                                <div class="mb-3">
-                                    <label for="descripcion" class="form-label fs-6 text-lead-500">Tarifa Serypro:</label>
-                                    @foreach ($GuardarCabecera->Tarifarios as $Activid )
-                                        <li style="color: black">{{ $Activid->tarifa_serypro }}</li>
-                                    @endforeach
-                                </div>
-                            </div>
-                            @break
-
-                            @default
-
-                             @endswitch
-
-                                <div class="col-sm-12 col-md-3">
-                                    <div class="mb-3">
-
-                                            <label for="floatingSelect" class="text-lead-900">Proveedor</label>
-                                           <p style="color: black">{{ $GuardarCabecera->Proveedores->social_reason}}</p>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-12 col-md-3">
-                                    <div class="mb-3">
-                                        <label for="floatingInput" class="text-lead-500">Ot del cliente</label>
-                                        <p style="color: black">{{ $GuardarCabecera->otcliente }}</p>
-                                    </div>
-                                </div>
-
-                                @else
-      --}}
-
-                                <div class="col-sm-12 col-md-2" >
-                                    <div class="mb-3">
-                                    <div class="form-floating">
-                                        <input class="form-control rounded input @error('Ordent') is-invalid @enderror" placeholder="Orden de trabajo" type="text" id="floatingInput" disabled value="" wire:ignore>
-                                        <label for="floatingInput" class="text-lead-500">Orden de trabajo</label>
-                                         @error('Ordent')
-                                        <small id="OrdenthelpId"
+                                        <label for="floatingInput" class="text-lead-900">Orden de trabajo</label>
+                                        <input class="form-control rounded input @error('orden_trabajo') is-invalid @enderror" placeholder="Orden de trabajo" wire:model="orden_trabajo" type="text" value="">
+                                         @error('orden_trabajo')
+                                        <small id="orden_trabajohelpId"
                                             class="form-text text-muted invalid-feedback">{{ $message }}</small>
                                         @enderror
-                                      </div>
                                     </div>
                                 </div>
 
                                 <div class="col-sm-12 col-md-3">
                                     <div class="mb-3">
                                         <label for="floatingSelect" class="text-lead-900">Cliente</label>
-                                        <select class="form-select input @error('cjun') is-invalid @enderror" wire:model.defer='cjun'>
+                                        <select class="form-select input @error('cliente') is-invalid @enderror" wire:model.defer='cliente'>
                                             <option >Seleccionar</option>
-                                            <option value="Cajas">Cajas</option>
-                                            <option value="Unidades">Unidades</option>
+                                           @foreach ( $clientes as $clients )
+                                               <option value="{{ $clients->id }}">{{ $clients->social_reason }}</option>
+                                           @endforeach
                                           </select>
-                                         @error('cjun')
-                                        <small id="cjunhelpId"
+                                         @error('cliente')
+                                        <small id="clientehelpId"
                                             class="form-text text-muted invalid-feedback">{{ $message }}</small>
                                         @enderror
                                       </div>
@@ -213,7 +93,7 @@
 
                                 <div class="col-sm-12 col-md-3">
                                     <div class="mb-3">
-                                        <label for="" class="text-lead-500">Fecha</label>
+                                        <label for="" class="text-lead-900">Fecha</label>
                                         <input class="form-control rounded input @error('fecha') is-invalid @enderror" wire:model.defer='fecha' placeholder="Fecha" type="date" >
                                          @error('fecha')
                                         <small id="fechahelpId"
@@ -225,42 +105,50 @@
 
                                 <div class="col-sm-12 col-md-4">
                                     <div class="mb-3">
-                                        <label for="" class="text-lead-500"> N° Picking</label>
-                                            <select class="form-select input select2 @error('codigo') is-invalid @enderror" wire:model='codigo'>
+                                        <label for="" class="text-lead-900"> N° Picking</label>
+                                            <select class="form-select select2" wire:model='codigos'>
                                                 <option value="">Seleccionar</option>
-                                                {{--  @if (!is_null($cliente))
-                                                @foreach ( $Codigos as $Codi )
-                                                <option value="{{ $Codi->id }}">{{ $Codi->codigo }}</option>
-                                                @endforeach
-                                                @else
-
-                                                @endif  --}}
+                                                <option value="picking-125">picking-125</option>
+                                                <option value="picking-145">picking-145</option>
+                                                <option value="picking-135">picking-135</option>
                                             </select>
-                                         @error('codigo')
-                                        <small id="codigohelpId"
-                                            class="form-text text-muted invalid-feedback">{{ $message }}</small>
-                                        @enderror
                                       </div>
                                 </div>
 
-
-
-                                {{--  @if (!is_null($Actividad))  --}}
-
-                                {{--  @else
-
-                                @endif  --}}
-
                                 <div class="col-sm-12 col-md-3">
                                     <div class="mb-3">
-                                        <label for="" class="text-lead-500">Ot del cliente</label>
-                                        <input class="form-control rounded input @error('otcliente') is-invalid @enderror" wire:model.defer='otcliente' placeholder="Orden de trabajo" type="text">
+                                        <label for="" class="text-lead-900">Ot del cliente</label>
+                                        <input class="form-control rounded @error('otcliente') is-invalid @enderror" wire:model.defer='otcliente' placeholder="Orden de trabajo" type="text">
                                     </div>
                                 </div>
 
-                                <div class="col-sm-12 col-md-6">
+                                <div class="col-sm-12 col-md-3">
+                                    <div class="mb-3" wire:ignore>
+                                        <label for="" class="text-lead-900">Proveedor</label>
+                                        <select id="select" wire:model.defer='Proveedores' multiple>
+                                        <option value="4">Seleccionar</option>
+                                        @foreach ( $Proveedor as $Provee )
+                                        <option value="{{ $Provee->id }}">{{ $Provee->social_reason }}</option>
+                                        @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-3">
+                                    <div class="mb-3" wire:ignore>
+                                        <label for="" class="text-lead-900">Actividades</label>
+                                        <select id="select-multiple" wire:model='actividad' multiple>
+                                        <option value="3">Seleccionar</option>
+                                        @foreach ( $actividades as $actividad )
+                                        <option value="{{ $actividad->id }}">{{ $actividad->actividad }}</option>
+                                        @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-3">
                                     <div class="mb-3 mt-4">
-                                    <button class="btn btn-sm btn-green-500 text-white"> Empezar
+                                    <button class="btn btn-sm btn-green-500 text-white" wire:click.prevent='GuardarCabecera' wire:loading.attr='disabled' wire:target='GuardarCabecera' class="disabled:opacity-60"> Empezar
                                     </button>
                                   </div>
                                 </div>
@@ -294,7 +182,7 @@
                                             Cantidad
                                         </th>
                                         <th>
-                                            Actividad
+                                            Proveedores
                                         </th>
                                         <th>
                                             Acción
@@ -307,39 +195,51 @@
                                           <td>2334546</td>
                                           <td>skjbfkjbvjvfkbfjk</td>
                                           <td>400</td>
-                                          <td><select name="" id="" class="form-select" style="width: 250px">
+                                          <td><select name="" id="" wire:model="Asignacion.1" class="form-select" style="width: 250px">
                                             <option value="">Seleccionar</option>
+                                            @foreach ($Proveedor as $asigProveedor)
+                                            <option value="{{ $asigProveedor->id }}">{{ $asigProveedor->social_reason }}</option>
+                                            @endforeach
                                             </select></td>
                                           <td><button class="btn btn-sm btn-green-500 text-white">Guardar
                                         </button></td>
                                        </tr>
                                        <tr>
-                                        <td>1</td>
+                                        <td>2</td>
                                         <td>2334546</td>
                                         <td>skjbfkjbvjvfkbfjk</td>
                                         <td>400</td>
-                                        <td><select name="" id="" class="form-select" style="width: 250px">
+                                        <td><select name="" id="" class="form-select" wire:model="Asignacion.2" style="width: 250px">
                                             <option value="">Seleccionar</option>
+                                            @foreach ($Proveedor as $asigProveedor)
+                                            <option value="{{ $asigProveedor->id }}">{{ $asigProveedor->social_reason }}</option>
+                                            @endforeach
                                             </select></td>
                                         <td><button class="btn btn-sm btn-green-500 text-white">Guardar</button></td>
                                      </tr>
                                      <tr>
-                                        <td>1</td>
+                                        <td>3</td>
                                         <td>2334546</td>
                                         <td>skjbfkjbvjvfkbfjk</td>
                                         <td>400</td>
-                                        <td><select name="" id="" class="form-select" style="width: 250px">
+                                        <td><select name="" id="" class="form-select" wire:model="Asignacion.3" style="width: 250px">
                                             <option value="">Seleccionar</option>
+                                            @foreach ($Proveedor as $asigProveedor)
+                                                <option value="{{ $asigProveedor->id }}">{{ $asigProveedor->social_reason }}</option>
+                                            @endforeach
                                             </select></td>
                                         <td><button class="btn btn-sm btn-green-500 text-white">Guardar</button></td>
                                      </tr>
                                      <tr>
-                                        <td>1</td>
+                                        <td>4</td>
                                         <td>2334546</td>
                                         <td>skjbfkjbvjvfkbfjk</td>
                                         <td>400</td>
-                                        <td><select name="" id="" class="form-select" style="width: 250px">
+                                        <td><select name="" id="" class="form-select" wire:model="Asignacion.4" style="width: 250px">
                                             <option value="">Seleccionar</option>
+                                            @foreach ($Proveedor as $asigProveedor)
+                                            <option value="{{ $asigProveedor->id }}">{{ $asigProveedor->social_reason }}</option>
+                                            @endforeach
                                             </select></td>
                                         <td><button class="btn btn-sm btn-green-500 text-white">Guardar</button></td>
                                      </tr>
@@ -388,3 +288,56 @@
             </div>
         </div>
 </div>
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@2.0.1/dist/js/multi-select-tag.js"></script>
+<script>
+    new MultiSelectTag('select-multiple',{
+    onChange: function(values) {
+        // console.log(values.length);
+  var element = [];
+for (let index = 0; index < values.length; index++) {
+    element = element.concat(values[index].value);
+}
+ //console.log(element);
+@this.set('actividad', element);
+
+    }
+});
+</script>
+
+<script>
+    new MultiSelectTag('select',{
+    onChange: function(values) {
+        // console.log(values.length);
+  var elementos = [];
+for (let index = 0; index < values.length; index++) {
+    elementos = elementos.concat(values[index].value);
+}
+ //console.log(elementos);
+@this.set('Proveedores', elementos);
+
+    }
+});
+
+</script>
+<script>
+    document.addEventListener('initSelect1',  function() {
+    $('.select2').select2();
+    $('.select2').on('change', function(e){
+    @this.set('codigos', e.target.value);
+    console.log(e.target.value);
+    });
+    });
+</script>
+<script>
+    Livewire.on('mensaje', function(message){
+        Swal.fire({
+       position: "top-end",
+       icon: "success",
+       title: message,
+       showConfirmButton: false,
+       timer: 1200
+     });
+     });
+</script>
+@endpush

@@ -661,7 +661,7 @@
                              </div>  --}}
                                 </fieldset>
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click.prevent='EnviarYregistarguia' class="mt-4">Enviar Reportes
+                                    <x-jet-button id="confirmaction" wire:click.prevent='EnviarYregistarguia' wire:loading.attr='disabled' wire:target='EnviarYregistarguia' class="disabled:opacity-60" class="mt-4">Enviar Reportes
                                     </x-jet-button>
                                 </div>
                             </div>

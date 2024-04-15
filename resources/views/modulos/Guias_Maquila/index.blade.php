@@ -54,7 +54,18 @@
                                         <td>{{ $cabeceras->Cabecera->Proveedores->social_reason }}</td>
                                         <td>{{ $cabeceras->Cabecera->fecha }}</td>
                                         <td>
+                                       @if ($cabeceras->cabecera->client_id == 2)
+                                            @switch($cabeceras->estado_maquila)
+                                                @case(2)
+                                                <span class="bg-orange-500 p-1 rounded text-white">Abierta</span>
+                                                    @break
+                                                    @case(1)
+                                                 <span class="bg-orange-500 p-1 rounded text-white">Abierta</span>
+                                                    @break
+                                                @default
 
+                                            @endswitch
+                                            @else
                                             @switch($cabeceras->estado)
                                                 @case(2)
                                                 <span class="bg-lead-500 p-1 rounded text-white">En confirmación</span>
@@ -74,10 +85,34 @@
                                                 @default
 
                                             @endswitch
+                                            @endif
                                         </td>
                                         <td>
                                             <div class="btn-group btn-group-sm" role="group">
+                                                @if ($cabeceras->cabecera->client_id == 2)
+                                                @switch($cabeceras->estado_maquila == 2)
+                                                    @case(1)
+                                                    {{--  <a href="{{ route('adm.pdf.guia.operacion', encrypt($cabeceras->cabecera_id)) }}" target="_blank" class="btn btn-green-500 text-white border"><i class="fa fa-file-pdf"></i></a>  --}}
+                                                    <a href="{{ route('adm.Operacion.Maquila', encrypt($cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                        @break
+                                                        @case(2)
+                                                         @if ($cabeceras->cabecera->client_id == 2)
+                                                         <a href="{{ route('adm.Operacion.Maquila', encrypt($cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                         @else
 
+                                                         @endif
+                                                        @break
+                                                        @case(4)
+                                                        <a href="{{ route('adm.Confirmar.Operacion.Maquila', encrypt($cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                        @break
+                                                        @case(5)
+                                                        <a href="{{ route('adm.Guia.confirmacion.maquila', encrypt($cabeceras->id)) }}" target="_blank" class="btn btn-orange-500 text-white border"><i class="fa fa-file-pdf"></i></a>
+                                                        @break
+
+                                                    @default
+
+                                                @endswitch
+                                                @else
                                                 @switch($cabeceras->estado)
                                                     @case(1)
                                                     <a href="{{ route('adm.pdf.guia.operacion', encrypt($cabeceras->cabecera_id)) }}" target="_blank" class="btn btn-green-500 text-white border"><i class="fa fa-file-pdf"></i></a>
@@ -100,6 +135,7 @@
                                                     @default
 
                                                 @endswitch
+                                                @endif
                                             </div>
                                         </td>
                                        </tr>

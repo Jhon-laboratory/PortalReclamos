@@ -23,7 +23,7 @@ class Guia_MaquilaController extends Controller
         //   $client_id[] = $ids->id;
         // }
         // dd($client_id);
-       $Cabeceras = Guia_remicion::whereIn('estado', [1,2,4])->with('Cabecera', function($query){
+       $Cabeceras = Guia_remicion::whereIn('estado', [1,2,4])->orWhereIn('estado_maquila', [1,2])->with('Cabecera', function($query){
         foreach (auth()->user()->Employee->clients as $ids) {
             $client_id[] = $ids->id;
           }

@@ -240,14 +240,21 @@
                                 </fieldset>
                                 @if (!is_null($this->valor))
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click.prevent='ActualizacionCampos' class="mt-4">Actualizar acción
+                                    <x-jet-button id="confirmaction" wire:click.prevent='ActualizacionCampos' wire:loading.attr='disabled' wire:target='ActualizacionCampos' class="disabled:opacity-60" class="mt-4">Actualizar acción
+                                    </x-jet-button>
+                                </div>
+                                @else
+                                @if ($Inf->client_id == 2)
+                                <div class="text-center">
+                                    <x-jet-button id="confirmaction" wire:click='DatosActividadQuala' wire:loading.attr='disabled' wire:target='DatosActividadQuala' class="disabled:opacity-60" class="mt-4">Confirmar Quala
                                     </x-jet-button>
                                 </div>
                                 @else
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click='GuardarConfirmacion' class="mt-4">Confirmar Acciones
+                                    <x-jet-button id="confirmaction" wire:click='GuardarConfirmacion' wire:loading.attr='disabled' wire:target='GuardarConfirmacion' class="disabled:opacity-60" class="mt-4">Confirmar Acciones
                                     </x-jet-button>
                                 </div>
+                                @endif
                                 @endif
 
                             </div>

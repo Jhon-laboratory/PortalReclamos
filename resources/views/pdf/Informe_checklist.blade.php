@@ -587,6 +587,26 @@
 
         </td>
     </tr>
+    @if ($pdf->check_Ampliacion[0]['bam8'] == null)
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            8. Los productos frágiles (vidrio) se ubican de tal manera que no tienen un riesgo de caída.
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            9. No existen objetos en desuso como cartones, madera, retazos de madera, stretch film o papeles en ubicaciones.
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
+            10. Las ubicaciones están identificadas y no existen rótulos que no correspondan al producto almacenado.
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="border-0" style="font-size:11px;">11. No existe stretch film colgando.</td>
+    </tr>
+    @else
     <tr>
         <td colspan="3" class="border border-start-0 border-end-0" style="font-size:11px;">
             8. La zona de roles está ordenada e identificada, los roles están alineados, agrupados y correctamente ubicados.
@@ -615,12 +635,14 @@
     <tr>
         <td colspan="3" class="border-0" style="font-size:11px;">13. No existe stretch film colgando.</td>
     </tr>
+    @endif
+
   </table>
   <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3">
     <thead>
     <tr class="cabecera" align="center">
         <td></td>
-        <td colspan="13" class="border border-dark" style="font-size:13px;"><strong>Puntuación por items evaluados</strong></td>
+        <td @if ($pdf->check_Ampliacion[0]['bam8'] == null) colspan="11"   @else colspan="13"  @endif  class="border border-dark" style="font-size:13px;"><strong>Puntuación por items evaluados</strong></td>
         <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Responsable </strong></td>
         <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Puntaje obtenido</strong> </td>
         <td rowspan="2" class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Porcentaje % </strong></td>
@@ -635,13 +657,19 @@
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 5 </strong></td>
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 6 </strong></td>
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 7 </strong></td>
+        @if ($pdf->check_Ampliacion[0]['bam8'] == null)
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 8 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 9 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 10 </strong></td>
+        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 11 </strong></td>
+        @else
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 8 </strong></td>
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 9 </strong></td>
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 10 </strong></td>
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 11 </strong></td>
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 12 </strong></td>
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 13 </strong></td>
-
+        @endif
     </tr>
  </thead>
  <tbody>
@@ -671,12 +699,16 @@
             <td align="center" class="border border-dark" style="font-size:12px;">
                 {{$Ampliacion->bam7}}
             </td>
+            @if ($Ampliacion->bam8 == null)
+
+            @else
             <td align="center" class="border border-dark" style="font-size:12px;">
                 {{$Ampliacion->bam8}}
             </td>
             <td align="center" class="border border-dark" style="font-size:12px;">
                 {{$Ampliacion->bam9}}
             </td>
+            @endif
             <td align="center" class="border border-dark" style="font-size:12px;">
                 {{$Ampliacion->bam10}}
             </td>
@@ -693,15 +725,28 @@
                 {{$Ampliacion->Pasillos->responsables}}
             </td>
             <td align="center" class="border border-dark" style="font-size:12px;">
-               @php
+                @if ($Ampliacion->bam8 == null)
+                @php
+                echo ($Ampliacion->bam1 + $Ampliacion->bam2 + $Ampliacion->bam3 + $Ampliacion->bam4 + $Ampliacion->bam5 + $Ampliacion->bam6 + $Ampliacion->bam7 + $Ampliacion->bam10 + $Ampliacion->bam11 + $Ampliacion->bam12 + $Ampliacion->bam13)
+               @endphp
+                @else
+                @php
                 echo ($Ampliacion->bam1 + $Ampliacion->bam2 + $Ampliacion->bam3 + $Ampliacion->bam4 + $Ampliacion->bam5 + $Ampliacion->bam6 + $Ampliacion->bam7 + $Ampliacion->bam8 + $Ampliacion->bam9 + $Ampliacion->bam10 + $Ampliacion->bam11 + $Ampliacion->bam12 + $Ampliacion->bam13)
                @endphp
+                @endif
             </td>
             <td align="center" class="border border-dark" style="font-size:12px;">
-                @php
-                $Porcentaje = $Ampliacion->bam1 + $Ampliacion->bam2 + $Ampliacion->bam3 + $Ampliacion->bam4 + $Ampliacion->bam5 + $Ampliacion->bam6 + $Ampliacion->bam7 + $Ampliacion->bam8 + $Ampliacion->bam9 + $Ampliacion->bam10 + $Ampliacion->bam11 + $Ampliacion->bam12 + $Ampliacion->bam13;
-                 echo (round($Porcentaje*100/26))
-                @endphp %
+               @if ($Ampliacion->bam8 == null)
+               @php
+               $Porcentaje = $Ampliacion->bam1 + $Ampliacion->bam2 + $Ampliacion->bam3 + $Ampliacion->bam4 + $Ampliacion->bam5 + $Ampliacion->bam6 + $Ampliacion->bam7 + $Ampliacion->bam10 + $Ampliacion->bam11 + $Ampliacion->bam12 + $Ampliacion->bam13;
+               echo (round($Porcentaje*100/22))
+              @endphp %
+               @else
+               @php
+               $Porcentaje = $Ampliacion->bam1 + $Ampliacion->bam2 + $Ampliacion->bam3 + $Ampliacion->bam4 + $Ampliacion->bam5 + $Ampliacion->bam6 + $Ampliacion->bam7 + $Ampliacion->bam8 + $Ampliacion->bam9 + $Ampliacion->bam10 + $Ampliacion->bam11 + $Ampliacion->bam12 + $Ampliacion->bam13;
+               echo (round($Porcentaje*100/26))
+              @endphp %
+               @endif
              </td>
              <td align="center" class="border border-dark" style="font-size:12px;">
 

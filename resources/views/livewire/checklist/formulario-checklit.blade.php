@@ -1006,7 +1006,7 @@
                                 </td>
                                 </tr>
 
-                             <tr>
+                             {{--  <tr>
                                 <td class="border border-start-0">
                                     8. La zona de roles está ordenada e identificada, los roles están alineados, agrupados y correctamente ubicados.
                                 </td>
@@ -1022,9 +1022,9 @@
                                 <td>
                                     <textarea name="" id="bamo8" class="form-control rounded @error('bamo8') is-invalid @enderror" wire:model.defer="bamo8" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
                                 </td>
-                                </tr>
+                                </tr>  --}}
 
-                                <tr>
+                                {{--  <tr>
                                 <td class="border-end">
                                     9. El material de reciclaje está correctamente apilado y tienen una zona de acopio asignado y rotulado.
                                 </td>
@@ -1040,11 +1040,11 @@
                                 <td>
                                     <textarea name="" id="bamo9" class="form-control rounded @error('bamo9') is-invalid @enderror" wire:model="bamo9" cols="6" rows="1" placeholder="Ubicaciones y/o detalle de observaciones"></textarea>
                                 </td>
-                                </tr>
+                                </tr>  --}}
 
                                 <tr>
                                     <td class="border border-start-0">
-                                        10. Los productos frágiles (vidrio) se ubican de tal manera que no tienen un riesgo de caída.
+                                        8. Los productos frágiles (vidrio) se ubican de tal manera que no tienen un riesgo de caída.
                                     </td>
                                     <td>
                                         <select class="form-control rounded @error('bam10') is-invalid @enderror" wire:model="bam10" name="bam10" id="bam10">
@@ -1062,7 +1062,7 @@
 
                                     <tr>
                                         <td class="border border-start-0">
-                                            11. No existen objetos en desuso como cartones, madera, retazos de madera, stretch film o papeles en ubicaciones.
+                                            9. No existen objetos en desuso como cartones, madera, retazos de madera, stretch film o papeles en ubicaciones.
                                         </td>
                                         <td>
                                             <select class="form-control rounded @error('bam11') is-invalid @enderror" wire:model="bam11" name="bam11" id="bam11">
@@ -1080,7 +1080,7 @@
 
                                         <tr>
                                             <td class="border border-start-0">
-                                                12. Las ubicaciones están identificadas y no existen rótulos que no correspondan al producto almacenado.
+                                                10. Las ubicaciones están identificadas y no existen rótulos que no correspondan al producto almacenado.
                                             </td>
                                             <td>
                                                 <select class="form-control rounded @error('bam12') is-invalid @enderror" wire:model="bam12" name="bam12" id="bam12">
@@ -1098,7 +1098,7 @@
 
                                             <tr>
                                                 <td class="border-end">
-                                                    13. No existe stretch film colgando.
+                                                    11. No existe stretch film colgando.
                                                 </td>
                                                 <td>
                                                     <select class="form-control rounded @error('bam13') is-invalid @enderror" wire:model="bam13" name="bam13" id="bam13">

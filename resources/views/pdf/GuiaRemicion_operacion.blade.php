@@ -213,6 +213,9 @@
     <td class="border-2 border-dark text-center">{{ $Codigos->id }}</td>
     <td class="border-2 border-dark text-center">{{ $Codigos->Codigos->codigo }}</td>
     <td class="border-2 border-dark text-center">{{ $Codigos->Codigos->descripcion }}</td>
+    {{--  @php
+        dd($Codigos->Recibido);
+    @endphp  --}}
     <td class="border-2 border-dark text-center">{{ $Codigos->Recibido->cantidad_confirmada }}</td>
     <td class="border-2 border-dark text-center">{{ $Codigos->Recibido->empaque }}<</td>
     </tr>

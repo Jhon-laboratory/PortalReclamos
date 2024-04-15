@@ -94,13 +94,15 @@ class FormularioChecklit extends Component
      public $bamo5;
      public $bamo6;
      public $bamo7;
-     public $bamo8;
-     public $bamo9;
+    //  public $bamo8;
+    //  public $bamo9;
+    //  public $bam8;
+    //  public $bam9;
      public $bamo10;
      public $bamo11;
      public $bamo12;
      public $bamo13;
-     public $bam1, $bam2, $bam3, $bam4, $bam5, $bam6, $bam7, $bam8, $bam9, $bam10, $bam11, $bam12, $bam13 = null;
+     public $bam1, $bam2, $bam3, $bam4, $bam5, $bam6, $bam7 , $bam10, $bam11, $bam12, $bam13 = null;
 
      //Variable de Area y Roles / zona Supermercado
      public $arsuper1, $arsuper2 = null;
@@ -296,8 +298,8 @@ class FormularioChecklit extends Component
       $this->bam5=2;
       $this->bam6=2;
       $this->bam7=2;
-      $this->bam8=2;
-      $this->bam9=2;
+    //   $this->bam8=2;
+    //   $this->bam9=2;
       $this->bam10=2;
       $this->bam11=2;
       $this->bam12=2;
@@ -512,8 +514,8 @@ class FormularioChecklit extends Component
         'bam5'=>'required',
         'bam6'=>'required',
         'bam7'=>'required',
-        'bam8'=>'required',
-        'bam9'=>'required',
+        // 'bam8'=>'required',
+        // 'bam9'=>'required',
         'bam10'=>'required',
         'bam11'=> 'required',
         'bam12'=> 'required',
@@ -525,8 +527,8 @@ class FormularioChecklit extends Component
         'bamo5'=> 'required_if: bam5,1,0|nullable',
         'bamo6'=> 'required_if: bam6,1,0|nullable',
         'bamo7'=> 'required_if: bam7,1,0|nullable',
-        'bamo8'=> 'required_if: bam8,1,0|nullable',
-        'bamo9'=> 'required_if: bam9,1,0|nullable',
+        // 'bamo8'=> 'required_if: bam8,1,0|nullable',
+        // 'bamo9'=> 'required_if: bam9,1,0|nullable',
         'bamo10'=> 'required_if:bam10 ,1,0|nullable',
         'bamo11'=> 'required_if:bam11 ,1,0|nullable',
         'bamo12'=> 'required_if:bam12 ,1,0|nullable',
@@ -552,10 +554,10 @@ class FormularioChecklit extends Component
             'bamo6' => $validarAmpliacion['bamo6'],
             'bam7' => $validarAmpliacion['bam7'],
             'bamo7'=> $validarAmpliacion['bamo7'],
-            'bam8' => $validarAmpliacion['bam8'],
-            'bamo8'=> $validarAmpliacion['bamo8'],
-            'bam9' => $validarAmpliacion['bam9'],
-            'bamo9'=> $validarAmpliacion['bamo9'],
+            // 'bam8' => $validarAmpliacion['bam8'],
+            // 'bamo8'=> $validarAmpliacion['bamo8'],
+            // 'bam9' => $validarAmpliacion['bam9'],
+            // 'bamo9'=> $validarAmpliacion['bamo9'],
             'bam10' => $validarAmpliacion['bam10'],
             'bamo10'=> $validarAmpliacion['bamo10'],
             'bam11' => $validarAmpliacion['bam11'],
@@ -566,7 +568,7 @@ class FormularioChecklit extends Component
             'bamo13'=> $validarAmpliacion['bamo13'],
           ]);
 
-          $this->reset('pasillo', 'bam1', 'bam2', 'bam3', 'bam4', 'bam5', 'bam6', 'bam7', 'bam8', 'bam9', 'bam10', 'bam11', 'bam12', 'bam13', 'bamo1', 'bamo2', 'bamo3', 'bamo4', 'bamo5', 'bamo6', 'bamo7', 'bamo8', 'bamo9', 'bamo10', 'bamo11', 'bamo12');
+          $this->reset('pasillo', 'bam1', 'bam2', 'bam3', 'bam4', 'bam5', 'bam6', 'bam7', 'bam10', 'bam11', 'bam12', 'bam13', 'bamo1', 'bamo2', 'bamo3', 'bamo4', 'bamo5', 'bamo6', 'bamo7', 'bamo10', 'bamo11', 'bamo12');
         } catch (Exception $ampliacion) {
              $Mensaje = $ampliacion->getMessage();
              return $this->emit('alert', $Mensaje);

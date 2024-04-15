@@ -234,9 +234,16 @@ class PasilloVistaController extends Controller
             ->where('cl.info_checklist_id', $id)
             ->whereIn('u.name', [$nombre])->get();
 
+            if ($filtros[0]->bam8 == null) {
             foreach ($filtros as $total) {
-             $porcentaje = $total->bam1 + $total->bam2 + $total->bam3 + $total->bam4 + $total->bam5 + $total->bam6 + $total->bam7 + $total->bam8 + $total->bam9 + $total->bam10 + $total->bam11 + $total->bam12 + $total->bam13;
-             $Porcentaje_total += ($porcentaje*100/26);
+                $porcentaje = $total->bam1 + $total->bam2 + $total->bam3 + $total->bam4 + $total->bam5 + $total->bam6 + $total->bam7 + $total->bam10 + $total->bam11 + $total->bam12 + $total->bam13;
+                $Porcentaje_total += ($porcentaje*100/22);
+               }
+            } else {
+            foreach ($filtros as $total) {
+                $porcentaje = $total->bam1 + $total->bam2 + $total->bam3 + $total->bam4 + $total->bam5 + $total->bam6 + $total->bam7 + $total->bam8 + $total->bam9 + $total->bam10 + $total->bam11 + $total->bam12 + $total->bam13;
+                $Porcentaje_total += ($porcentaje*100/26);
+               }
             }
             if (count($filtros)>0) {
             $Porcentaje_total/= count($filtros);
@@ -272,7 +279,7 @@ class PasilloVistaController extends Controller
             }
 
 
-            // Funcion de para calcular todo los valores de bodega contenedor y tuberia
+        // Funcion de para calcular todo los valores de bodega contenedor y tuberia
         function BodegaContenedorTuberia($id, $nombre):float{
             $Porcentaje_total = 0;
             $filtros = DB::table('pasillos as p')

@@ -53,7 +53,7 @@
         <select class="form-control @error('sede') is-invalid @enderror " id="sede" wire:model="sede" :value="old('sede')" >
             <option>--Seleccionar--</option>
             @foreach ($sedes as $sede )
-            <option value="{{$sede->id}}" >{{$sede->name}}</option>
+            <option value="{{$sede->id}}" >{{$sede->sede}}</option>
             @endforeach
         </select>
         @error('sede')
@@ -117,7 +117,7 @@
         <small id="titulohelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
         @enderror
       </div>
-      
+
       <div class="mb-3">
         <label for="descripcion" class="form-label">Descripcion de lo sucedido*</label>
         <textarea class="form-control @error('descripcion') is-invalid @enderror" id="descripcion" wire:model="descripcion" :value="old('descripcion')" placeholder="Describir el problema">
@@ -129,7 +129,7 @@
     @if (session()->has('mensaje'))
      <div>
       {{session('mensaje')}}
-      </div>    
+      </div>
     @else
     <div class="mb-3">
       <label for="imagen" class="form-label">Por favor adjuntar evidencia si existe algun soporte de la novedad reportada.</label>
@@ -142,12 +142,12 @@
     <div class="card" style="width: 20rem;">
        @if($imagen)
       Preview Imagen:
-      <img src="{{ $imagen->temporaryUrl() }}" class="card-img-top"> 
+      <img src="{{ $imagen->temporaryUrl() }}" class="card-img-top">
       @else
       <p>No se acepto otro tipo de archivo que no sea extenciones imagenes como .jpeg,.png,.jpg</P>
-     @endif 
+     @endif
     </div>
-      
+
       {{-- <input type="text" name="codigo" value=""> --}}
       <div class="d-grid col-5 mx-auto mt-4">
         <x-jet-button  wire:loading.attr='disabled' wire:target='RegistarReclamo' class="disabled:opacity-60"> Enviar </x-jet-button>
@@ -166,6 +166,6 @@
       'success'
     )
   })
-</script> 
+</script>
 @endpush
 </div>

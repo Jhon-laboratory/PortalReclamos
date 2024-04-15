@@ -16,7 +16,7 @@ class Cabecera extends Model
         'supplier_id',
         'cantidad',
         'cj_un',
-        'tarifa',
+        'picking',
         'ean13',
         'ean14',
         'fecha',
@@ -50,6 +50,11 @@ class Cabecera extends Model
      public function Tarifarios()
      {
          return $this->belongsToMany(Tarifario::class);
+     }
+
+     public function Suppliers()
+     {
+        return $this->belongsToMany(Supplier::class);
      }
 
     function Pasoapaso()

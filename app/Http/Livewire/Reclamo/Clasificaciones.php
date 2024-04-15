@@ -64,7 +64,7 @@ class Clasificaciones extends Component
 
      public function mount($solicitude)
      {
-         $this->empleado = Employee::where('position_id', 3)->get();
+         $this->empleado = Employee::where('position_id', 1)->get();
           $this->Generals = Causal_general::all();
           $this->Cliente = Client::all();
         $this->solicitude = solicitude::find(decrypt($solicitude));

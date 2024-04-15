@@ -91,7 +91,7 @@ class Investigaciones extends Component
         //  $this->empleado = User::with('Employee')->whereHas('Employee', function($query){
         //     $query->Where('position_id', 3);
         //  })->get();
-        $this->Empleados = Employee::with('users')->whereIn('position_id', [3])->get();
+        $this->Empleados = Employee::with('users')->whereIn('position_id', [2])->get();
         if (!is_numeric($solicitud)) {
             $this->clasificacion = decrypt($solicitud);
             $this->solicitude = solicitude::find(decrypt($solicitud));

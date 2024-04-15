@@ -130,16 +130,22 @@
     }
 
     .cuerpo {
-        font-size: 11px;
-        font-weight: bold;
-        font: verdana;
+        font-size: 12px;
+       /*font-weight: bold;*/
+       font-family: verdana;
     }
 
     .cuerpos {
         font-size: 15px;
         font-weight: bold;
-        font: verdana;
+        font-family: verdana;
         text-align: center;
+    }
+
+    .color-encuesta{
+        font-family: verdana;
+        /*color: #009a3f;*/
+        font-size: 13px;
     }
 
     .nombre{
@@ -224,15 +230,20 @@ Plan de acciones
 </td>
 </tr>
 <tr>
-<td class="colir-lead">
+<td class="color-lead">
 Reafirmamos nuestro compromiso de mejorar tu experiencia de servicio y agradecemos la confianza depositada en nosotros.
-A continuación te invitamos a participar de nuestra encuesta de satisfacción en la atención a tu reclamo.
 </td>
+<br>
+<tr>
+<td class="color-encuesta">
+    A continuación te invitamos a participar de nuestra encuesta de satisfacción en la atención a tu reclamo.
+</td>
+</tr>
 </tr>
 <tr>
 <td align="center">
 <a href="{{url('Encuesta/cliente', [ 'solicitude' => encrypt($solicitud->id)])}}">
-<img width="250" src="{{asset('img/Encuesta.png')}}" alt="Foto de la encuesta">
+<img width="200" src="{{asset('img/Encuenta-Reclamo.jpg')}}" alt="Foto de la encuesta">
 </a>
 </td>
 </tr>
