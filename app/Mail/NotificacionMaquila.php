@@ -37,7 +37,11 @@ class NotificacionMaquila extends Mailable
     {
         $this->consultar = Cabecera::find($this->Maquila);
 
-          $email = $this->markdown('mail.notificacionMaquila')->subject('Solicitud de Ot '.$this->consultar->codigo.'- Guia # '.$this->consultar->GuiaMaquilas->n_guia);
+        if ($this->consultar->solicitud == 'Trabajo x hora') {
+            $email = $this->markdown('mail.notificacionTrabjoxhoraProveedor')->subject('Solicitud de Ot '.$this->consultar->codigo.'- Guia # '.$this->consultar->GuiaMaquilas->n_guia);
+        } else {
+            $email = $this->markdown('mail.notificacionMaquila')->subject('Solicitud de Ot '.$this->consultar->codigo.'- Guia # '.$this->consultar->GuiaMaquilas->n_guia);
+        }
 
         return $email;
     }

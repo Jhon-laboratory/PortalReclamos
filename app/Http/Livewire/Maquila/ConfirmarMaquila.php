@@ -90,7 +90,17 @@ class ConfirmarMaquila extends Component
         ->update(['estado' => 3]);
     }
 
-      Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionGuiasConfirmada($this->Inf->id));
+    switch ($this->Inf->solicitud == 'Trabajo x hora') {
+        case 'DPRISSA':
+            Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionGuiasConfirmada($this->Inf->id));
+            break;
+        case 'SERYPROC':
+            Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionGuiasConfirmada($this->Inf->id));
+            break;
+        default:
+            # code...
+            break;
+    }
 
      $this->emit('mensaje', 'Guardado exitosamente');
 

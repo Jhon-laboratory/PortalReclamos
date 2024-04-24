@@ -251,7 +251,7 @@ class OrdenesMaquila extends Component
 
     function Enviar()
     {
-        $this->guia = Guia_remicion::generate_unique_guia(5);
+        $this->guia = Guia_remicion::generateUniqueGuia(8);
         $datosguias = Guia_remicion::create([
         'cabecera_id' => $this->GuardarCabecera->id,
         'n_guia' => $this->guia,

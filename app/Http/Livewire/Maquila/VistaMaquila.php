@@ -125,7 +125,7 @@ class VistaMaquila extends Component
 
     public function GuardarAvance()
     {
-        $this->guias = Guia_remicion::generate_unique_guia(5);
+        $this->guias = Guia_remicion::generateUniqueGuia(8);
          $this->datosguias = Guia_remicion::create([
          'cabecera_id' => $this->Inf->id,
          'n_guia' => $this->guias,

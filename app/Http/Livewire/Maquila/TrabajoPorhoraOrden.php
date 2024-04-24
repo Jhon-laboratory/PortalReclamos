@@ -2,14 +2,26 @@
 
 namespace App\Http\Livewire\Maquila;
 
-use App\Models\Cabecera;
 use App\Models\Client;
+use Livewire\Component;
+use App\Models\Cabecera;
 use App\Models\Supplier;
 use App\Models\Tarifario;
-use Livewire\Component;
+use App\Models\Paso_a_paso;
+use App\Models\Guia_remicion;
+use Livewire\WithFileUploads;
+use App\Mail\NotificacionMaquila;
+use App\Models\Componente_picking;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NotificacionClienteMaquila;
+use App\Mail\NotificacionOperacionMaquila;
 
 class TrabajoPorhoraOrden extends Component
 {
+
+    use WithFileUploads;
+
     public $clientes;
     public $Proveedor;
     public $Proveedores;
@@ -17,38 +29,44 @@ class TrabajoPorhoraOrden extends Component
     public $actividades;
     public $Asignacion;
     public $orden_trabajo;
+    public $foreo;
     public $fecha;
     public $codigos;
     public $otcliente;
     public $cliente;
     public $cabezaTrabajoxhora;
+    public $Componentes;
+    public $guardarproceso;
+    public $descrip;
+    public $Imagenes;
+    public $guia;
 
     protected $rules = [
         'orden_trabajo' => 'required',
         'cliente' => 'required',
         'fecha' => 'required',
-        'codigos' => 'required',
         'otcliente' => 'nullable',
-        // 'Proveedores' => 'required',
+        'Proveedores' => 'required',
         'actividad' => 'required'
     ];
 
-    public function GuardarCabecera()
+     function GuardarCabecera()
     {
         $validacion = $this->validate();
 
         $this->cabezaTrabajoxhora = Cabecera::create([
         'codigo' => $validacion['orden_trabajo'],
-        'picking' => $validacion['codigos'],
         'client_id' => $validacion['cliente'],
         'fecha' => $validacion['fecha'],
+        'supplier_id' => $validacion['Proveedores'],
         'solicitud' => 'Trabajo x hora',
         'estado' => 1,
         'otcliente' => $validacion['otcliente']
     ]);
-    foreach ($this->Proveedores as $key => $value) {
-        $this->cabezaTrabajoxhora->Suppliers()->attach($value);
-      }
+
+    // foreach ($this->Proveedores as $key => $value) {
+    //     $this->cabezaTrabajoxhora->Suppliers()->attach($value);
+    //   }
 
       foreach ($this->actividad as $key => $values) {
         $this->cabezaTrabajoxhora->Tarifarios()->attach($values);
@@ -58,6 +76,46 @@ class TrabajoPorhoraOrden extends Component
 
     }
 
+     public function PickingComponente($id)
+     {
+         $value = array_values($this->Asignacion);
+        $datos = [
+            'componente_picking_id' => $id,
+            'supplier_id' => $value[0],
+            ];
+
+        $Componente_pickings = DB::table('componente_supplier')->insert($datos);
+
+        $this->emit('mensaje', 'Se a registrado exitosamente');
+
+     }
+
+     public function pasoapaso()
+     {
+        $validarCampo = $this->validate([
+            'descrip' => 'required',
+            'Imagenes' => ['nullable','max:3024','image','mimes:jpeg,png,jpg']
+        ]);
+
+        if (!is_null($this->Imagenes)) {
+            $Imagenes = $this->Imagenes->store('public/PasoapasoTrabajoxhora');
+            $validarCampo['Imagenes'] = str_replace('public/PasoapasoTrabajoxhora/',' ', $Imagenes);
+            }
+
+        $this->guardarproceso = Paso_a_paso::create([
+         'cabecera_id' => $this->cabezaTrabajoxhora->id,
+         'descripcion' => $validarCampo['descrip'],
+         'imagen' => $validarCampo['Imagenes']
+        ]);
+
+        $this->emit('mensaje', 'Se registro exitosamente');
+     }
+
+    public function updatedcabezaTrabajoxhora($id)
+    {
+    $this->Componentes = Componente_picking::where('cabecera_id', $id)->get();
+    }
+
     public function mount()
     {
       $this->clientes = Client::where('estado', 1)->get();
@@ -65,10 +123,62 @@ class TrabajoPorhoraOrden extends Component
       $this->actividades = Tarifario::where('servicio_maquila_id', 9)->where('estado', 1)->get();
     }
 
+    public function EnviarSolicitud()
+    {
+        $this->guia = Guia_remicion::generateUniqueGuia(8);
+        $datosguias = Guia_remicion::create([
+        'cabecera_id' => $this->cabezaTrabajoxhora->id,
+        'n_guia' => $this->guia,
+        'estado' => 1,
+       ]);
+
+        $hgs = DB::table('cabeceras')
+       ->where('id', $this->cabezaTrabajoxhora->id)
+       ->update(['estado' => 2]);
+
+       $consulta = Cabecera::find($this->cabezaTrabajoxhora->id);
+    //   foreach ($consulta->Suppliers as $Consultas) {
+    //     $valor[] = $Consultas->social_reason;
+    //   }
+
+    //   dd($consulta->Proveedores->social_reason);
+       switch ($consulta->Proveedores->social_reason) {
+        case 'DPRISSA':
+            Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionClienteMaquila($this->cabezaTrabajoxhora->id));
+            Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionOperacionMaquila($this->cabezaTrabajoxhora->id));
+            Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionMaquila($this->cabezaTrabajoxhora->id));
+            break;
+            case 'SERYPROC':
+            Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionClienteMaquila($this->cabezaTrabajoxhora->id));
+            Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionOperacionMaquila($this->cabezaTrabajoxhora->id));
+            Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionMaquila($this->cabezaTrabajoxhora->id));
+                break;
+        default:
+
+            break;
+       }
+
+
+
+       $this->emit('alert', 'Enviado Satisfactoriamente');
+
+        return redirect()->route('adm.orden.trabajoPorHora');
+    }
+
     public function render()
     {
-        return view('livewire.maquila.trabajo-porhora-orden');
+        if (isset($this->cabezaTrabajoxhora->id)) {
+        //   dd($this->cabezaTrabajoxhora->id);
+          $this->Componentes = Componente_picking::where('cabecera_id', $this->cabezaTrabajoxhora->id)->get();
+        //   dd($this->Componentes);
+        } else {
+          $this->foreo = Cabecera::where('estado', 1)->where('solicitud', 'Trabajo x hora')->get();
+          $this->cabezaTrabajoxhora = Cabecera::find($this->cabezaTrabajoxhora);
+        }
+
 
         $this->dispatchBrowserEvent('initSelect1');
+
+        return view('livewire.maquila.trabajo-porhora-orden');
     }
 }

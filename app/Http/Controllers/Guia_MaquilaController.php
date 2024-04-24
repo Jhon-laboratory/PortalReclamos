@@ -28,6 +28,10 @@ class Guia_MaquilaController extends Controller
             $client_id[] = $ids->id;
           }
         $query->whereIn('client_id', $client_id);})->get();
+    //   foreach ($Cabeceras as $Cabe) {
+    //     $ot[] = $Cabe->Cabecera;
+    //   }
+    //     dd($ot);
 
        return view('modulos.Guias_Maquila.index', compact('Cabeceras'));
     }

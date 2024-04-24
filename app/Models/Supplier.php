@@ -16,5 +16,11 @@ class Supplier extends Model
     public function users()
     {
         return $this->morphMany(User::class, 'userable');
-    }    
+    }
+
+
+    public function caebecera()
+    {
+        return $this->belongsToMany(Cabecera::class);
+    }
 }

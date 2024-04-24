@@ -55,16 +55,28 @@
                                             </div>
                                         </div>
                                     </div>
-
-                                    <div class="col-sm-12 col-md-3">
-                                        <div class="mb-3">
-                                            <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">Cantidad</label>
-                                            <div class="text-orange-500 fw-bold fs-6">
-                                               {{ $Inf->cantidad }} {{ $Inf->cj_un }}
-                                            </div>
+                                  @if ($Inf->solicitud = 'Trabajo x hora')
+                                  <div class="col-sm-12 col-md-3">
+                                    <div class="mb-3">
+                                        <label for="exampleFormControlInput1"
+                                            class="form-label text-lead-500">Trabajo</label>
+                                        <div class="text-orange-500 fw-bold fs-6">
+                                           {{ $Inf->solicitud }}
                                         </div>
                                     </div>
+                                </div>
+                                  @else
+                                  <div class="col-sm-12 col-md-3">
+                                    <div class="mb-3">
+                                        <label for="exampleFormControlInput1"
+                                            class="form-label text-lead-500">Cantidad</label>
+                                        <div class="text-orange-500 fw-bold fs-6">
+                                           {{ $Inf->cantidad }} {{ $Inf->cj_un }}
+                                        </div>
+                                    </div>
+                                </div>
+                                  @endif
+
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -74,6 +86,7 @@
                                             </div>
                                         </div>
                                     </div>
+
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -105,58 +118,80 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-sm-12 col-md-3">
-                                        <div class="mb-3">
-                                            <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">Codigo a crear</label>
-                                            <div class="text-orange-500 fw-bold fs-6">
-                                                {{ $Inf->CodigoF->codigo }}
-                                                </div>
+                                    @switch($Inf->solicitud)
+                                        @case('Producción')
+                                        <div class="col-sm-12 col-md-3">
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label text-lead-500">Codigo a crear</label>
+                                                <div class="text-orange-500 fw-bold fs-6">
+                                                    {{ $Inf->CodigoF->codigo }}
+                                                    </div>
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    @isset($Inf->otcliente)
-                                    <div class="col-sm-12 col-md-3">
-                                        <div class="mb-3">
-                                            <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">OT-Cliente</label>
-                                            <div class="text-orange-500 fw-bold fs-6">
-                                                {{ $Inf->otcliente }}
-                                                </div>
+                                        @isset($Inf->otcliente)
+                                        <div class="col-sm-12 col-md-3">
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label text-lead-500">OT-Cliente</label>
+                                                <div class="text-orange-500 fw-bold fs-6">
+                                                    {{ $Inf->otcliente }}
+                                                    </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    @endisset
+                                        @endisset
 
-                                    <div class="col-sm-12 col-md-3">
-                                        <div class="mb-3">
-                                            <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">Ean 13</label>
-                                            <div class="text-orange-500 fw-bold fs-6">
-                                                {{ $Inf->ean13 }}
-                                                </div>
+                                        <div class="col-sm-12 col-md-3">
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label text-lead-500">Ean 13</label>
+                                                <div class="text-orange-500 fw-bold fs-6">
+                                                    {{ $Inf->ean13 }}
+                                                    </div>
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    <div class="col-sm-12 col-md-3">
-                                        <div class="mb-3">
-                                            <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">Ean 14</label>
-                                            <div class="text-orange-500 fw-bold fs-6">
-                                                {{ $Inf->ean14 }}
-                                                </div>
+                                        <div class="col-sm-12 col-md-3">
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label text-lead-500">Ean 14</label>
+                                                <div class="text-orange-500 fw-bold fs-6">
+                                                    {{ $Inf->ean14 }}
+                                                    </div>
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    <div class="col-sm-12 col-md-3">
-                                        <div class="mb-3">
-                                            <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">Pvp</label>
-                                            <div class="text-orange-500 fw-bold fs-6">
-                                               $ {{ $Inf->pvp }}
-                                                </div>
+                                        <div class="col-sm-12 col-md-3">
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label text-lead-500">Pvp</label>
+                                                <div class="text-orange-500 fw-bold fs-6">
+                                                   $ {{ $Inf->pvp }}
+                                                    </div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+                                            @break
+                                        @case('Trabajo x hora')
+
+                                        @isset($Inf->otcliente)
+                                        <div class="col-sm-12 col-md-3">
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label text-lead-500">OT-Cliente</label>
+                                                <div class="text-orange-500 fw-bold fs-6">
+                                                    {{ $Inf->otcliente }}
+                                                    </div>
+                                            </div>
+                                        </div>
+                                        @endisset
+                                            @break
+
+                                        @default
+
+                                    @endswitch
+
                             </fieldset>
                                 <fieldset class="border border-2 mt-3">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Detalles de compomentes</legend>

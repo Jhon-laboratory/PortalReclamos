@@ -454,11 +454,6 @@ class FormularioChecklit extends Component
         'bso11' => 'required_if:selectedOptions11,1,0|nullable',
     ]);
 
-
-     $Infor_checklist = '';
-
-
-
         $this->seco_checklist = chcklt_seco::create([
         'info_checklist_id'=> $this->Infor_checklist->id,
         'seco_frio_id'=> $ValidarSeco['secofrio'],

@@ -53,6 +53,9 @@
                                         </div>
                                     </div>
 
+                                    @if ($Inf->solicitud == 'Trabajo x hora')
+
+                                    @else
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -62,6 +65,8 @@
                                             </div>
                                         </div>
                                     </div>
+                                    @endif
+
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -102,6 +107,17 @@
                                         </div>
                                     </div>
 
+                                    @if ($Inf->solicitud == 'Trabajo x hora')
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">Solicitud</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                                {{ $Inf->solicitud }}
+                                                </div>
+                                        </div>
+                                    </div>
+                                    @else
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -111,6 +127,7 @@
                                                 </div>
                                         </div>
                                     </div>
+                                    @endif
 
                                     @isset($Inf->otcliente)
                                     <div class="col-sm-12 col-md-3">
@@ -124,7 +141,10 @@
                                     </div>
                                     @endisset
 
-                                    <div class="col-sm-12 col-md-3">
+                                     @if ($Inf->solicitud == 'Trabajo x hora')
+
+                                     @else
+                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
                                                 class="form-label text-lead-500">Ean 13</label>
@@ -153,7 +173,9 @@
                                                 </div>
                                         </div>
                                     </div>
-                                </div>
+
+                                     @endif
+                                 </div>
                             </fieldset>
                                 <fieldset class="border border-2 mt-3">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Detalles de compomentes</legend>

@@ -383,7 +383,7 @@ class Muestreos extends Component
           $vidaUtilAjustada = $vidaUtilAjustada + (1);
         // Compara la suma de los días con la vida útil ajustada
       }
-       }if (($diasVencimiento - $diasElaboracion) == $vidaUtilAjustada) {
+       }if (($diasVencimiento - $diasElaboracion) == $vidaUtilAjustada || $articulo == '10001963') {
             $this->vida_logistica = "Si";
         } else {
           //dd($vidaUtilAjustada);

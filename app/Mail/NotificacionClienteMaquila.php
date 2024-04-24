@@ -36,7 +36,11 @@ class NotificacionClienteMaquila extends Mailable
     {
         $this->consulta = Cabecera::find($this->Cliente);
 
-        $email = $this->markdown('mail.notificacionClienteMaquila')->subject('Solicitud de la orden '.$this->consulta->codigo.'- Guia # '.$this->consulta->GuiaMaquilas->n_guia);
+        if ($this->consulta->solicitud == 'Trabajo x hora') {
+            $email = $this->markdown('mail.notificacionTrabajoxhoracliente')->subject('Solicitud de la orden '.$this->consulta->codigo.'- Guia # '.$this->consulta->GuiaMaquilas->n_guia);
+        } else {
+            $email = $this->markdown('mail.notificacionClienteMaquila')->subject('Solicitud de la orden '.$this->consulta->codigo.'- Guia # '.$this->consulta->GuiaMaquilas->n_guia);
+        }
 
         return $email;
     }

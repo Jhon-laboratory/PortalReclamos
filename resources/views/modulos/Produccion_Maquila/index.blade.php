@@ -39,7 +39,7 @@
                                         <th>Cantidad</th>
                                         <th data-priority="1">Proveedor</th>
                                         <th>Fecha de la Solicitud</th>
-                                        <th>Actividad</th>
+                                        <th style="font-size: large;">Actividad</th>
                                         <th>Cliente</th>
                                         <th data-priority="2">Codigo a crear</th>
                                         <th>Solicitud</th>
@@ -59,7 +59,11 @@
                                             {{ $activid->actividad }}
                                         @endforeach</td>
                                         <td>{{ $Cabecera->Clientes->social_reason }}</td>
+                                        @if ($Cabecera->solicitud == 'Trabajo x hora')
+                                         <td></td>
+                                        @else
                                         <td>{{ $Cabecera->CodigoF->codigo }}</td>
+                                        @endif
                                         <td>{{ $Cabecera->solicitud }}</td>
                                         <td>
                                             @switch($Cabecera->estado)

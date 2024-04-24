@@ -84,7 +84,17 @@ class GuiaMaquilas extends Component
 
        $this->emit('mensaje', 'Guardado Correctamente');
 
-       Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionConfirmacionMaquila($this->Inf->id));
+        switch ($this->Inf->Proveedores->social_reason) {
+            case 'DPRISSA':
+            Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionConfirmacionMaquila($this->Inf->id));
+                break;
+            case 'SERYPROC':
+            Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionConfirmacionMaquila($this->Inf->id));
+                break;
+            default:
+                # code...
+                break;
+        }
 
        return redirect()->route('adm.Guias.Maquila.index');
     }

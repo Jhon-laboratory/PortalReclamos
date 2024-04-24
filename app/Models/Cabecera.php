@@ -49,7 +49,7 @@ class Cabecera extends Model
 
      public function Tarifarios()
      {
-         return $this->belongsToMany(Tarifario::class);
+        return $this->belongsToMany(Tarifario::class);
      }
 
      public function Suppliers()
@@ -130,5 +130,15 @@ class Cabecera extends Model
     function Programacion()
     {
         return $this->hasMany(Programacione::class, 'cabecera_id');
+    }
+
+    function ComponentesPicking()
+    {
+      return $this->hasMany(Componente_picking::class, 'cabecera_id');
+    }
+
+    function Componente_supplier()
+    {
+      return $this->belongsToMany(Componente_supplier::class);
     }
 }

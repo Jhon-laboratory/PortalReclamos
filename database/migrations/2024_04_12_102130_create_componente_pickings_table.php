@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('componente_pickings', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('cabecera_id')->constrained()->onDelete('cascade');
             $table->string('sku');
             $table->text('descripcion');
             $table->string('cantidad');

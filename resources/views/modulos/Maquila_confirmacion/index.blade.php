@@ -47,7 +47,7 @@
                                    @foreach ($Cabecera as $Cabeceras )
                                        <tr>
                                         <td>{{ $Cabeceras->id }}</td>
-                                        <td> <strong>{{ $Cabeceras->Cabecera->codigo }}</strong></td>
+                                      <td> <strong>{{ $Cabeceras->Cabecera->codigo }}</strong></td>
                                         <td> <strong>{{ $Cabeceras->n_guia }}</strong></td>
                                         <td>{{ $Cabeceras->Cabecera->Proveedores->social_reason }}</td>
                                         <td>{{ $Cabeceras->Cabecera->fecha }}</td>

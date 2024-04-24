@@ -13,17 +13,21 @@
                         <div class=" form-group pull-right">
                             <div class="input-group">
                                 <div class="row">
+                                    @if (!is_null($cabezaTrabajoxhora))
+
+                                    @else
                                     <div class="col-md-12">
                                         <div class="form-floating">
-                                            <select class="form-select input " wire:model.enter='GuardarCabecera' id="floatingSelect" wire:ignore>
+                                            <select class="form-select input " wire:model.enter='cabezaTrabajoxhora' id="floatingSelect" wire:ignore>
                                               <option selected>Seleccionar una opcion</option>
-                                                {{--  @foreach ($foreot as $Guardar )
+                                                @foreach ($foreo as $Guardar )
                                                     <option value="{{ $Guardar->id }}">{{ $Guardar->codigo }}</option>
-                                                @endforeach  --}}
+                                                @endforeach
                                             </select>
                                             <label for="floatingSelect" class="text-lead-900">Codigo unico</label>
                                       </div>
                                     </div>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -102,7 +106,7 @@
                                       </div>
                                 </div>
 
-
+                               <!--
                                 <div class="col-sm-12 col-md-4">
                                     <div class="mb-3">
                                         <label for="" class="text-lead-900"> N° Picking</label>
@@ -113,7 +117,7 @@
                                                 <option value="picking-135">picking-135</option>
                                             </select>
                                       </div>
-                                </div>
+                                </div> -->
 
                                 <div class="col-sm-12 col-md-3">
                                     <div class="mb-3">
@@ -125,7 +129,7 @@
                                 <div class="col-sm-12 col-md-3">
                                     <div class="mb-3" wire:ignore>
                                         <label for="" class="text-lead-900">Proveedor</label>
-                                        <select id="select" wire:model.defer='Proveedores' multiple>
+                                        <select class="form-select" wire:model.defer='Proveedores'>
                                         <option value="4">Seleccionar</option>
                                         @foreach ( $Proveedor as $Provee )
                                         <option value="{{ $Provee->id }}">{{ $Provee->social_reason }}</option>
@@ -145,21 +149,23 @@
                                         </select>
                                     </div>
                                 </div>
+                               @if (!is_null($cabezaTrabajoxhora))
 
+                               @else
                                 <div class="col-sm-12 col-md-3">
                                     <div class="mb-3 mt-4">
                                     <button class="btn btn-sm btn-green-500 text-white" wire:click.prevent='GuardarCabecera' wire:loading.attr='disabled' wire:target='GuardarCabecera' class="disabled:opacity-60"> Empezar
                                     </button>
                                   </div>
                                 </div>
-                                {{--  @endif  --}}
+                                  @endif
                                 </div>
 
                                 {{-- </div> --}}
 
                                 </fieldset>
 
-                                <div class="clearfix border border-1 mt-3"></div>
+                                <!-- <div class="clearfix border border-1 mt-3"></div>
 
                                 <fieldset class="border border-0 mt-4">
                                 <legend class="rounded w-50 d-none d-sm-block float-none bg-green-500 text-white ps-5 ms-4">Datos del Picking</legend>
@@ -190,63 +196,40 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                       <tr>
-                                          <td>1</td>
-                                          <td>2334546</td>
-                                          <td>skjbfkjbvjvfkbfjk</td>
-                                          <td>400</td>
-                                          <td><select name="" id="" wire:model="Asignacion.1" class="form-select" style="width: 250px">
-                                            <option value="">Seleccionar</option>
-                                            @foreach ($Proveedor as $asigProveedor)
-                                            <option value="{{ $asigProveedor->id }}">{{ $asigProveedor->social_reason }}</option>
-                                            @endforeach
-                                            </select></td>
-                                          <td><button class="btn btn-sm btn-green-500 text-white">Guardar
-                                        </button></td>
-                                       </tr>
-                                       <tr>
-                                        <td>2</td>
-                                        <td>2334546</td>
-                                        <td>skjbfkjbvjvfkbfjk</td>
-                                        <td>400</td>
-                                        <td><select name="" id="" class="form-select" wire:model="Asignacion.2" style="width: 250px">
-                                            <option value="">Seleccionar</option>
-                                            @foreach ($Proveedor as $asigProveedor)
-                                            <option value="{{ $asigProveedor->id }}">{{ $asigProveedor->social_reason }}</option>
-                                            @endforeach
-                                            </select></td>
-                                        <td><button class="btn btn-sm btn-green-500 text-white">Guardar</button></td>
-                                     </tr>
-                                     <tr>
-                                        <td>3</td>
-                                        <td>2334546</td>
-                                        <td>skjbfkjbvjvfkbfjk</td>
-                                        <td>400</td>
-                                        <td><select name="" id="" class="form-select" wire:model="Asignacion.3" style="width: 250px">
-                                            <option value="">Seleccionar</option>
-                                            @foreach ($Proveedor as $asigProveedor)
+                                   @if (!is_null($cabezaTrabajoxhora))
+                                        @foreach ( $Componentes as $Componen )
+                                        <tr>
+                                            <td>
+                                                {{ $Componen->id }}
+                                            </td>
+                                            <td>
+                                                {{ $Componen->sku }}
+                                            </td>
+                                            <td>
+                                                {{ $Componen->descripcion }}
+                                            </td>
+                                            <td>
+                                                {{ $Componen->cantidad }}
+                                            </td>
+                                            <td>
+                                            <select name="" id="" wire:model="Asignacion.{{ $Componen->id }}" class="form-select" style="width: 250px">
+                                                <option value="">Seleccionar</option>
+                                                @foreach ($Proveedor as $asigProveedor)
                                                 <option value="{{ $asigProveedor->id }}">{{ $asigProveedor->social_reason }}</option>
-                                            @endforeach
-                                            </select></td>
-                                        <td><button class="btn btn-sm btn-green-500 text-white">Guardar</button></td>
-                                     </tr>
-                                     <tr>
-                                        <td>4</td>
-                                        <td>2334546</td>
-                                        <td>skjbfkjbvjvfkbfjk</td>
-                                        <td>400</td>
-                                        <td><select name="" id="" class="form-select" wire:model="Asignacion.4" style="width: 250px">
-                                            <option value="">Seleccionar</option>
-                                            @foreach ($Proveedor as $asigProveedor)
-                                            <option value="{{ $asigProveedor->id }}">{{ $asigProveedor->social_reason }}</option>
-                                            @endforeach
-                                            </select></td>
-                                        <td><button class="btn btn-sm btn-green-500 text-white">Guardar</button></td>
-                                     </tr>
+                                                @endforeach
+                                            </select>
+                                            </td>
+                                            <td><button class="btn btn-sm btn-green-500 text-white" wire:click="PickingComponente({{ $Componen->id }})">Guardar</button>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                        @else
+
+                                        @endif
                                     </tbody>
                                 </table>
                             </div>
-                                </fieldset>
+                                </fieldset> -->
 
                                 <div class="clearfix border border-1 mt-3"></div>
                             <fieldset class="border border-0 mt-4">
@@ -277,9 +260,16 @@
                                       </tr>
                                     </table>
                                    </div>
+                                   @if (!is_null($guardarproceso))
+
+                                   @else
+                                   <div class="mt-3 d-flex justify-content-end">
+                                       <button class="btn btn-sm bg-green-500 text-white" wire:click.prevent='pasoapaso' wire:loading.attr='disabled' wire:target='pasoapaso' class="disabled:opacity-60">Guardar</button>
+                                    </div>
+                                   @endif
                             </fieldset>
                             <div class="mt-3">
-                                <button class="btn btn-md bg-orange-500 text-white" wire:click='Enviar' wire:loading.attr='disabled' wire:target='Enviar' class="disabled:opacity-60"> Enviar </button>
+                                <button class="btn btn-md bg-orange-500 text-white" wire:click='EnviarSolicitud' wire:loading.attr='disabled' wire:target='EnviarSolicitud' class="disabled:opacity-60"> Enviar </button>
                             </div>
                     </div>
                  </div>
@@ -305,7 +295,7 @@ for (let index = 0; index < values.length; index++) {
 });
 </script>
 
-<script>
+<!-- <script>
     new MultiSelectTag('select',{
     onChange: function(values) {
         // console.log(values.length);
@@ -319,8 +309,8 @@ for (let index = 0; index < values.length; index++) {
     }
 });
 
-</script>
-<script>
+</script> -->
+<!-- <script>
     document.addEventListener('initSelect1',  function() {
     $('.select2').select2();
     $('.select2').on('change', function(e){
@@ -328,7 +318,7 @@ for (let index = 0; index < values.length; index++) {
     console.log(e.target.value);
     });
     });
-</script>
+</script> -->
 <script>
     Livewire.on('mensaje', function(message){
         Swal.fire({

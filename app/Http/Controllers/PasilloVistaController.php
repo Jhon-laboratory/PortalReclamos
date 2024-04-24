@@ -90,7 +90,8 @@ class PasilloVistaController extends Controller
          $supervist = array_unique($superisorp);
           array_multisort($supervist);
 
-           // checklist de cuartos de bateria verificamos si esta lleno o no si no q sea null.
+
+        // checklist de cuartos de bateria verificamos si esta lleno o no si no q sea null.
           foreach ($pdf->check_cuartobateria as $CuartoBateria) {
             $superisorcB[] = $CuartoBateria->Pasillos->supervisor->name;
         }
@@ -134,8 +135,6 @@ class PasilloVistaController extends Controller
             $superisorAReci = null;
          }
 
-
-
       /*===============================================================================================
         Aqui agrupo todo los nombre de los supervisores y lo combino en una solo consulta y lo organizo.
         ===============================================================================================*/
@@ -160,9 +159,16 @@ class PasilloVistaController extends Controller
         ->where('cs.info_checklist_id', $id)
         ->whereIn('u.name', [$nombre])->get();
 
+        if ($filtro[0]->bs11 == null) {
         foreach ($filtro as $total) {
-         $porcentaje = $total->bs1 + $total->bs2 + $total->bs3 + $total->bs4 + $total->bs5 + $total->bs6 + $total->bs7 + $total->bs8 + $total->bs9 + $total->bs10 + $total->bs11;
-         $Porcentaje_total += ($porcentaje*100/22);
+         $porcentaje = $total->bs1 + $total->bs2 + $total->bs3 + $total->bs4 + $total->bs5 + $total->bs6 + $total->bs7 + $total->bs8 + $total->bs9 + $total->bs10;
+         $Porcentaje_total += ($porcentaje*100/20);
+        }
+        }else{
+        foreach ($filtro as $total) {
+            $porcentaje = $total->bs1 + $total->bs2 + $total->bs3 + $total->bs4 + $total->bs5 + $total->bs6 + $total->bs7 + $total->bs8 + $total->bs9 + $total->bs10 + $total->bs11;
+            $Porcentaje_total += ($porcentaje*100/22);
+           }
         }
         if (count($filtro)>0) {
         $Porcentaje_total/= count($filtro);
@@ -189,6 +195,8 @@ class PasilloVistaController extends Controller
              $porcentaje = $total->bf1 + $total->bf2 + $total->bf3 + $total->bf4 + $total->bf5 + $total->bf6 + $total->bf7 + $total->bf8 + $total->bf9 + $total->bf10;
              $Porcentaje_total += ($porcentaje*100/20);
             }
+
+
             if (count($filtros)>0) {
             $Porcentaje_total/= count($filtros);
             }

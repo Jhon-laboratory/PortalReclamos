@@ -92,7 +92,7 @@
             </table>
     </header>
 
-<table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
+<table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 12px">
         <tr>
             <th class="border-2 border-dark text-center">
                 Fecha
@@ -133,11 +133,12 @@
         <td class="border-2 border-dark text-center">
             {{ $pdf->Clientes->social_reason }}
         </td>
-        <td class="border-2 border-dark text-center">
+        <td class="border-2 border-dark text-center" style="font-size: 11px;">
             {{--  style="white-space: pre-line;"  --}}
             @foreach ( $pdf->Tarifarios as $Activid )
-                {{ $Activid->ServiciosMaquila->name }}
+            <p class="text-break m-0"> {{ $Activid->actividad }} </p>
             @endforeach
+
         </td>
       </tr>
 </table>
