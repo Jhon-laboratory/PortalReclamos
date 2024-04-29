@@ -13,7 +13,7 @@
                         <div class=" form-group pull-right">
                             <div class="input-group">
                                 <div class="row">
-                                    @if (!is_null($cabezaTrabajoxhora))
+                                    {{-- @if (!is_null($cabezaTrabajoxhora))
 
                                     @else
                                     <div class="col-md-12">
@@ -27,7 +27,7 @@
                                             <label for="floatingSelect" class="text-lead-900">Codigo unico</label>
                                       </div>
                                     </div>
-                                    @endif
+                                    @endif --}}
                                 </div>
                             </div>
                         </div>
@@ -129,8 +129,8 @@
                                 <div class="col-sm-12 col-md-3">
                                     <div class="mb-3" wire:ignore>
                                         <label for="" class="text-lead-900">Proveedor</label>
-                                        <select class="form-select" wire:model.defer='Proveedores'>
-                                        <option value="4">Seleccionar</option>
+                                        <select id="select" class="form-select" wire:model.defer='Proveedores' multiple>
+                                        <option>Seleccionar</option>
                                         @foreach ( $Proveedor as $Provee )
                                         <option value="{{ $Provee->id }}">{{ $Provee->social_reason }}</option>
                                         @endforeach
@@ -142,30 +142,30 @@
                                     <div class="mb-3" wire:ignore>
                                         <label for="" class="text-lead-900">Actividades</label>
                                         <select id="select-multiple" wire:model='actividad' multiple>
-                                        <option value="3">Seleccionar</option>
+                                        <option >Seleccionar</option>
                                         @foreach ( $actividades as $actividad )
                                         <option value="{{ $actividad->id }}">{{ $actividad->actividad }}</option>
                                         @endforeach
                                         </select>
                                     </div>
                                 </div>
-                               @if (!is_null($cabezaTrabajoxhora))
+                               {{-- @if (!is_null($cabezaTrabajoxhora))
 
-                               @else
-                                <div class="col-sm-12 col-md-3">
+                               @else --}}
+                                {{-- <div class="col-sm-12 col-md-3">
                                     <div class="mb-3 mt-4">
                                     <button class="btn btn-sm btn-green-500 text-white" wire:click.prevent='GuardarCabecera' wire:loading.attr='disabled' wire:target='GuardarCabecera' class="disabled:opacity-60"> Empezar
                                     </button>
                                   </div>
-                                </div>
-                                  @endif
+                                </div> --}}
+                                  {{-- @endif --}}
                                 </div>
 
                                 {{-- </div> --}}
 
                                 </fieldset>
 
-                                <!-- <div class="clearfix border border-1 mt-3"></div>
+                                {{-- <div class="clearfix border border-1 mt-3"></div>
 
                                 <fieldset class="border border-0 mt-4">
                                 <legend class="rounded w-50 d-none d-sm-block float-none bg-green-500 text-white ps-5 ms-4">Datos del Picking</legend>
@@ -229,7 +229,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                                </fieldset> -->
+                                </fieldset> --}}
 
                                 <div class="clearfix border border-1 mt-3"></div>
                             <fieldset class="border border-0 mt-4">
@@ -260,17 +260,17 @@
                                       </tr>
                                     </table>
                                    </div>
-                                   @if (!is_null($guardarproceso))
+                                   {{-- @if (!is_null($guardarproceso))
 
-                                   @else
+                                   @else --}}
                                    <div class="mt-3 d-flex justify-content-end">
-                                       <button class="btn btn-sm bg-green-500 text-white" wire:click.prevent='pasoapaso' wire:loading.attr='disabled' wire:target='pasoapaso' class="disabled:opacity-60">Guardar</button>
+                                       <button class="btn btn-sm bg-green-500 text-white" wire:click.prevent='GuardarCabecera' wire:loading.attr='disabled' wire:target='GuardarCabecera' class="disabled:opacity-60">Guardar</button>
                                     </div>
-                                   @endif
+                                   {{-- @endif --}}
                             </fieldset>
-                            <div class="mt-3">
+                            {{-- <div class="mt-3">
                                 <button class="btn btn-md bg-orange-500 text-white" wire:click='EnviarSolicitud' wire:loading.attr='disabled' wire:target='EnviarSolicitud' class="disabled:opacity-60"> Enviar </button>
-                            </div>
+                            </div> --}}
                     </div>
                  </div>
              </div>
@@ -295,7 +295,7 @@ for (let index = 0; index < values.length; index++) {
 });
 </script>
 
-<!-- <script>
+<script>
     new MultiSelectTag('select',{
     onChange: function(values) {
         // console.log(values.length);
@@ -309,7 +309,7 @@ for (let index = 0; index < values.length; index++) {
     }
 });
 
-</script> -->
+</script>
 <!-- <script>
     document.addEventListener('initSelect1',  function() {
     $('.select2').select2();

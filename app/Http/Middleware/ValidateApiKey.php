@@ -18,7 +18,7 @@ class ValidateApiKey
     public function handle(Request $request, Closure $next)
     {
       $Key = env('API_KEY_AUTH');
-      $autentificarHeder = $request->header('Authorization');
+      $autentificarHeder = $request->header('API_KEY_AUTH');
 
        if (!$autentificarHeder) {
         return Response::json(['error' => 'Falta la autentificación'], 401);

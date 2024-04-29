@@ -54,25 +54,151 @@ class TrabajoPorhoraOrden extends Component
     {
         $validacion = $this->validate();
 
+    if (count($this->Proveedores) > 1) {
+   for ($i=0; $i < count($this->Proveedores) ; $i++) {
+    // dd($this->Proveedores);
+        $proveedo = $this->Proveedores[$i];
+
         $this->cabezaTrabajoxhora = Cabecera::create([
+        'codigo' => $this->orden_trabajo,
+        'client_id' => $this->cliente,
+        'fecha' => $this->fecha,
+        'supplier_id' => $proveedo,
+        'solicitud' => 'Trabajo x hora',
+        'estado' => 1,
+        'otcliente' => $this->otcliente
+    ]);
+
+    foreach ($this->actividad as $key => $values) {
+        $this->cabezaTrabajoxhora->Tarifarios()->attach($values);
+      }
+
+    $validarCampo = $this->validate([
+        'descrip' => 'required',
+        'Imagenes' => ['nullable','max:3024','image','mimes:jpeg,png,jpg']
+    ]);
+
+    if (!is_null($this->Imagenes)) {
+        $Imagenes = $this->Imagenes->store('public/PasoapasoTrabajoxhora');
+        $validarCampo['Imagenes'] = str_replace('public/PasoapasoTrabajoxhora/',' ', $Imagenes);
+        }
+
+    $this->guardarproceso = Paso_a_paso::create([
+     'cabecera_id' => $this->cabezaTrabajoxhora->id,
+     'descripcion' => $validarCampo['descrip'],
+     'imagen' => $validarCampo['Imagenes']
+    ]);
+
+    $this->guia = Guia_remicion::generateUniqueGuia(8);
+    $datosguias = Guia_remicion::create([
+    'cabecera_id' => $this->cabezaTrabajoxhora->id,
+    'n_guia' => $this->guia,
+    'estado' => 1,
+   ]);
+
+    $hgs = DB::table('cabeceras')
+   ->where('id', $this->cabezaTrabajoxhora->id)
+   ->update(['estado' => 2]);
+
+   $consulta = Cabecera::find($this->cabezaTrabajoxhora->id);
+   //   foreach ($consulta->Suppliers as $Consultas) {
+   //     $valor[] = $Consultas->social_reason;
+   //   }
+
+   //   dd($consulta->Proveedores->social_reason);
+      switch ($consulta->Proveedores->social_reason) {
+       case 'DPRISSA':
+           Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionClienteMaquila($this->cabezaTrabajoxhora->id));
+           Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionOperacionMaquila($this->cabezaTrabajoxhora->id));
+           Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionMaquila($this->cabezaTrabajoxhora->id));
+           break;
+           case 'SERYPROC':
+           Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionClienteMaquila($this->cabezaTrabajoxhora->id));
+           Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionOperacionMaquila($this->cabezaTrabajoxhora->id));
+           Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionMaquila($this->cabezaTrabajoxhora->id));
+               break;
+       default:
+
+           break;
+      }
+
+
+
+      $this->emit('alert', 'Enviado Satisfactoriamente');
+
+  }
+} else {
+    $this->cabezaTrabajoxhora = Cabecera::create([
         'codigo' => $validacion['orden_trabajo'],
         'client_id' => $validacion['cliente'],
         'fecha' => $validacion['fecha'],
-        'supplier_id' => $validacion['Proveedores'],
+        'supplier_id' => $validacion['Proveedores'][0],
         'solicitud' => 'Trabajo x hora',
         'estado' => 1,
         'otcliente' => $validacion['otcliente']
     ]);
 
+    foreach ($this->actividad as $key => $values) {
+        $this->cabezaTrabajoxhora->Tarifarios()->attach($values);
+      }
+
+
+    $validarCampo = $this->validate([
+        'descrip' => 'required',
+        'Imagenes' => ['nullable','max:3024','image','mimes:jpeg,png,jpg']
+    ]);
+
+    if (!is_null($this->Imagenes)) {
+        $Imagenes = $this->Imagenes->store('public/PasoapasoTrabajoxhora');
+        $validarCampo['Imagenes'] = str_replace('public/PasoapasoTrabajoxhora/',' ', $Imagenes);
+        }
+
+    $this->guardarproceso = Paso_a_paso::create([
+     'cabecera_id' => $this->cabezaTrabajoxhora->id,
+     'descripcion' => $validarCampo['descrip'],
+     'imagen' => $validarCampo['Imagenes']
+    ]);
+
+    $this->guia = Guia_remicion::generateUniqueGuia(8);
+    $datosguias = Guia_remicion::create([
+    'cabecera_id' => $this->cabezaTrabajoxhora->id,
+    'n_guia' => $this->guia,
+    'estado' => 1,
+   ]);
+
+    $hgs = DB::table('cabeceras')
+   ->where('id', $this->cabezaTrabajoxhora->id)
+   ->update(['estado' => 2]);
+
+   $consulta = Cabecera::find($this->cabezaTrabajoxhora->id);
+
+      switch ($consulta->Proveedores->social_reason) {
+       case 'DPRISSA':
+           Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionClienteMaquila($this->cabezaTrabajoxhora->id));
+           Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionOperacionMaquila($this->cabezaTrabajoxhora->id));
+           Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionMaquila($this->cabezaTrabajoxhora->id));
+           break;
+           case 'SERYPROC':
+           Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionClienteMaquila($this->cabezaTrabajoxhora->id));
+           Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionOperacionMaquila($this->cabezaTrabajoxhora->id));
+           Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionMaquila($this->cabezaTrabajoxhora->id));
+               break;
+       default:
+
+           break;
+      }
+
+      $this->emit('alert', 'Enviado Satisfactoriamente');
+}
+
+
+
     // foreach ($this->Proveedores as $key => $value) {
     //     $this->cabezaTrabajoxhora->Suppliers()->attach($value);
     //   }
 
-      foreach ($this->actividad as $key => $values) {
-        $this->cabezaTrabajoxhora->Tarifarios()->attach($values);
-      }
-
-      $this->emit('mensaje', 'Se a registrado exitosamente');
+    return redirect()->route('adm.orden.trabajoPorHora');
+    //   $this->emit('mensaje', 'Se a registrado exitosamente');
 
     }
 
@@ -92,6 +218,9 @@ class TrabajoPorhoraOrden extends Component
 
      public function pasoapaso()
      {
+
+        dd($this->cabezaTrabajoxhora);
+
         $validarCampo = $this->validate([
             'descrip' => 'required',
             'Imagenes' => ['nullable','max:3024','image','mimes:jpeg,png,jpg']
@@ -125,6 +254,8 @@ class TrabajoPorhoraOrden extends Component
 
     public function EnviarSolicitud()
     {
+        dd($this->cabezaTrabajoxhora);
+
         $this->guia = Guia_remicion::generateUniqueGuia(8);
         $datosguias = Guia_remicion::create([
         'cabecera_id' => $this->cabezaTrabajoxhora->id,
