@@ -30,6 +30,7 @@ class Clasificaciones extends Component
      public $Cliente;
      public $clientes;
      public $mostrarSelect = false;
+     public $empleados;
 
      protected $rules = [
       'Investigador' => 'required',
@@ -64,10 +65,18 @@ class Clasificaciones extends Component
 
      public function mount($solicitude)
      {
-         $this->empleado = Employee::where('position_id', 1)->get();
-          $this->Generals = Causal_general::all();
-          $this->Cliente = Client::all();
-        $this->solicitude = solicitude::find(decrypt($solicitude));
+        // DB::table('employees as e')
+
+        // $this->empleado = Employee::select('employees.id','employees.name','employees.lastname')
+        // ->join('warehouses as w', 'employees.warehouse_id', '=', 'w.id')
+        // ->join('cities as c', 'w.city_id', '=', 'c.id')
+        // ->join('countries as cu', 'c.country_id', '=', 'c.id')
+        // ->where('employees.position_id', 1)
+        // ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)->get();
+
+          $this->Generals = Causal_general::where('country_id', auth()->user()->Employee->warehouse->city->country->id)->get();
+          $this->Cliente = Client::where('country_id', auth()->user()->Employee->warehouse->city->country->id)->get();
+          $this->solicitude = solicitude::find(decrypt($solicitude));
      }
 
       public function updatedcausalgeneral($causal_general_id)

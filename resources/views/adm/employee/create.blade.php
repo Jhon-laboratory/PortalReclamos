@@ -181,8 +181,8 @@
                                                 un
                                                 grupo?</label>
                                             <select class="form-control select2" name="leader" id="leader">
-                                                <option value="true">Si</option>
-                                                <option value="false">No</option>
+                                                <option value="1">Si</option>
+                                                <option value="0">No</option>
                                             </select>
                                             @if ($errors->any())
                                                 @error('leader')

@@ -16,7 +16,7 @@ class Causal_generalController extends Controller
     public function index()
     {
         //
-        $generals = Causal_general::all();
+        $generals = Causal_general::where('country_id', auth()->user()->Employee->warehouse->city->country->id)->get();
 
         return view('adm.Causal_general.index', compact('generals'));
     }
@@ -47,6 +47,7 @@ class Causal_generalController extends Controller
 
          $detalle_causal = Causal_general::create([
              'name' => $request->name,
+             'country_id' => auth()->user()->Employee->warehouse->city->country->id,
          ]);
 
         return redirect()->route('adm.General.index');

@@ -60,7 +60,7 @@ class UserController extends Controller
             'employee_id' => Rule::requiredIf($request->tipo_user == 0),
             'client_id' => Rule::requiredIf($request->tipo_user == 1),
             'supplier_id' => Rule::requiredIf($request->tipo_user == 2)
-        ])->validate(); 
+        ])->validate();
 
         if ($request->tipo_user == 0) {
             $class = Employee::find($request->employee_id);
@@ -75,7 +75,7 @@ class UserController extends Controller
             'email' => $request->email,
             'password' => bcrypt($request->password),
         ])->assignRole($request->role_id);
-        
+
         return redirect()->route('adm.users.index');
     }
 
@@ -126,7 +126,13 @@ class UserController extends Controller
 
     public function getData()
     {
-        $users = User::all();
+        $users = User::select('users.id', 'users.name', 'users.email', 'users.created_at', 'users.updated_at')
+        ->join('employees as e', 'users.userable_id', '=', 'e.id')
+        ->join('clients as cl', 'users.userable_id', '=', 'cl.id')
+        ->join('warehouses as w', 'e.warehouse_id', '=', 'w.id')
+        ->join('cities as c', 'w.city_id', '=', 'c.id')
+        ->join('countries as cu', 'c.country_id', '=', 'cu.id')
+        ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)->get();
         return DataTables::of($users)->make(true);
     }
 }

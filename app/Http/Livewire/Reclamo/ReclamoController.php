@@ -25,11 +25,13 @@ class ReclamoController extends Component
 
       public function mount()
       {
-          $this->solicitudes = solicitude::all();
 
-        //   $this->date = Carbon::parse($this->solicitudes->fecha_registro);
-        //   dd($this->date);
-        //   return today()->diffInDays($this->date);
+       $this->solicitudes = solicitude::select('solicitudes.*')
+       ->join('sedes as s', 'solicitudes.sede_id', '=', 's.id')
+       ->join('cities as c', 's.city_id', '=', 'c.id')
+       ->join('countries as cu', 'c.country_id', '=', 'cu.id')
+       ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)->get();
+    //    dd($this->solicitudes);
       }
 
 

@@ -41,7 +41,10 @@ class ClientController extends Controller
             'ruc' => 'required|numeric|digits:13|ends_with:001|unique:App\Models\Client,ruc'
         ]);
 
-        $client = Client::create($request->all());
+        $client = Client::create(['social_reason' => $request['social_reason'],
+         'ruc' => $request['ruc'],
+         'estado' => 1,
+        'country_id' => auth()->user()->Employee->warehouse->city->country->id ]);
 
         return redirect()->route('adm.clients.index');
     }
@@ -102,7 +105,7 @@ class ClientController extends Controller
 
     public function getData()
     {
-        $clients = Client::select(['id', 'social_reason','ruc']);
+        $clients = Client::select(['id', 'social_reason','ruc'])->where('country_id', auth()->user()->Employee->warehouse->city->country->id);
         return DataTables::eloquent($clients)
             ->addColumn('action', function ($client) {
                 return '<div class="btn-group btn-group-sm " role="group" aria-label="Basic mixed styles example">

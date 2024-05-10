@@ -10,6 +10,7 @@ use Livewire\WithFileUploads;
 use App\Models\servicio_ransa;
 use App\Mail\notificacionregistro;
 use App\Models\Adicional;
+use App\Models\Country;
 use Illuminate\Support\Facades\Mail;
 
 class ReclamoCliente extends Component
@@ -32,7 +33,11 @@ class ReclamoCliente extends Component
     public $titulo;
     public $adicionals = null;
     public $tipos;
+    public $paises;
     public $servicios;
+    public $cuontries;
+    public $sedes;
+    public $notificacionregistro;
 
     protected $rules = [
     'Nombres' => ['required', 'max:60', 'regex:/^[\pL\s]+$/u'],
@@ -43,6 +48,7 @@ class ReclamoCliente extends Component
     'tipo' => 'required',
     'sub_servicio' => 'required',
     'servicio' => 'required',
+    'cuontries' => 'required',
     'fecha' => 'required',
     'descripcion' => ['required', 'regex:/^(?=.*[a-zA-Z])(?=[^{}[\]+*]+$)/'],
     'titulo' => 'required',
@@ -56,8 +62,19 @@ class ReclamoCliente extends Component
 
     public function mount()
     {
-          $this->servicios = servicio_ransa::all();
+        //   $this->servicios = servicio_ransa::all();
           $this->tipos = tipo_reclamo::all();
+          $this->paises = Country::all();
+        //   $this->sedes = sede::all();
+    }
+
+    public function updatedcuontries($country_id)
+    {
+        $this->sedes = sede::with('cuidad')->whereHas('cuidad', function($query){
+        $query->where('country_id', $this->cuontries);
+        })->get();
+
+        $this->servicios = servicio_ransa::where('country_id', $country_id)->get();
     }
 
     public function updatedservicio($servicio_ransa_id)
@@ -79,7 +96,7 @@ class ReclamoCliente extends Component
          $codigo = '0123456789aqwertyuiopsdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM';
          $input_length = strlen($codigo);
          $random_string = 'Rq';
-        for ($i=0; $i < $strengt ; $i++) { 
+        for ($i=0; $i < $strengt ; $i++) {
               $random_character = $codigo[mt_rand(0, $input_length - 1)];
               $random_string .= $random_character;
         }
@@ -88,7 +105,7 @@ class ReclamoCliente extends Component
 
         $codigo = codigos();
 
-      $notificacionregistro = solicitude::create([
+      $this->notificacionregistro = solicitude::create([
             'nombre' => $datos['Nombres'],
             'correo' => $datos['email'],
             'celular' => $datos['celular'],
@@ -97,6 +114,7 @@ class ReclamoCliente extends Component
             'tipo_reclamo_id' => $datos['tipo'],
             'servicio_ransa_id' => $datos['servicio'],
             'adicional_id' => $datos['sub_servicio'],
+            'country_id' => $datos['cuontries'],
             'codigo_generado' => $codigo,
             'Descripcion' => $datos['descripcion'],
             'titulo' => $datos['titulo'],
@@ -105,7 +123,19 @@ class ReclamoCliente extends Component
             'imagen' => $datos['imagen'],
         ]);
 
-        Mail::to([$this->email ,"stevemontenegro_9@hotmail.com"])->send(new notificacionregistro($notificacionregistro));
+        switch ($this->notificacionregistro->sede->cuidad->country->id) {
+            case '1':
+                Mail::to([$this->email])->cc("stevemontenegro_9@hotmail.com")->send(new notificacionregistro($this->notificacionregistro));
+                break;
+                case '2':
+                    Mail::to([$this->email])->cc("stevenmontorres96@gmail.com")->send(new notificacionregistro($this->notificacionregistro));
+                    break;
+
+            default:
+                # code...
+                break;
+        }
+
 
         $this->reset(['Nombres','email','celular','Empresa','sede','tipo','servicio','sub_servicio','descripcion','titulo','fecha','imagen']);
 
@@ -116,13 +146,10 @@ class ReclamoCliente extends Component
         session()->flash('mensaje','');
 
          redirect()->back();
-    } 
+    }
 
     public function render()
     {
-       
-        $sedes = sede::all();
-       
-        return view('livewire.guest.reclamo-cliente', compact('sedes'))->layout('layouts.guest2');
+        return view('livewire.guest.reclamo-cliente')->layout('layouts.guest2');
     }
 }

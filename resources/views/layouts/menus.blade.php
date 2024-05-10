@@ -53,7 +53,7 @@
                             {{--  @can('adm.warehouses.index')  --}}
                                 <li><a href="{{ route('adm.warehouses.index') }}">Almacenes</a></li>
                             {{--  @endcan  --}}
-                            {{-- @can('adm.dissatisfaction_services.index') --}}
+                            @can('adm.dissatisfaction_services.index')
                                 <li><a>M. Servicio No Conforme<span class="fa fa-chevron-down"></span></a>
                                     <ul class="nav child_menu">
                                         <li class="sub_menu"><a
@@ -64,13 +64,13 @@
                                         </li>
                                     </ul>
                                 </li>
-                            {{-- @endcan --}}
+                            @endcan
                             @can('adm.departaments.index')
                                 <li><a href="{{ route('adm.departaments.index') }}">Departamentos</a></li>
                            @endcan
-                            @can('adm.clients.index')
+                            {{-- @can('adm.clients.index') --}}
                                 <li><a href="{{ route('adm.clients.index') }}">Clientes</a></li>
-                            @endcan
+                            {{-- @endcan --}}
                             {{-- @can('adm.suppliers.index') --}}
                                 <li><a href="{{ route('adm.suppliers.index') }}">Proveedores</a></li>
                             {{-- @endcan --}}

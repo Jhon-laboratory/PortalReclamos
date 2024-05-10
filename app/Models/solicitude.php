@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Symfony\Component\HttpFoundation\AcceptHeader;
 
 class solicitude extends Model
-{  
+{
     use HasFactory;
     protected $fillable =[
     'nombre',
@@ -20,16 +20,22 @@ class solicitude extends Model
     'servicio_ransa_id',
     'adicional_id',
     'codigo_generado',
+    'country_id',
     'titulo',
     'Descripcion',
     'estado',
     'fecha_registro',
     'imagen',
     ];
-    
+
     public function sede()
     {
         return $this->hasOne(sede::class, 'id', 'sede_id');
+    }
+
+    public function Pais()
+    {
+        return $this->sede()->cuidad()->country();
     }
 
     public function servicio_ransa()

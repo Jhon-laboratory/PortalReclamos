@@ -7,19 +7,27 @@
                 <div class="title_left">
                     <h3>Listado de Reclamos</h3>
                 </div>
+                @if (auth()->user()->Employee->warehouse->city->country->id == 1)
                 <div class="title_right">
+
                     <div class="col-md-4 col-sm-5 form-group pull-right top_search">
                         <div class="input-group">
                             {{-- <input type="text" class="form-control" placeholder="Search for...">
                             <span class="input-group-btn">
                                 <button class="btn btn-default" type="button">Go!</button>
                             </span> --}}
+
                             <button class="btn bg-green-500 text-white" wire:click.prevent='DescargarReclamo'>
                                 Descargar Excel
                              </button>
+
                         </div>
                     </div>
+
                 </div>
+                @else
+
+                            @endif
             </div>
 
             {{-- <div id="cuadroItem" class="cuadroItem">
@@ -108,7 +116,7 @@
                         <td>{{$solicitud->correo}}</td>
                         <td>{{$solicitud->celular}}</td>
                         <td>{{$solicitud->cliente}}</td>
-                        <td>{{$solicitud->sede->name}}</td>
+                        <td>{{$solicitud->sede->sede}}</td>
                         <td>{{$solicitud->tipo_reclamo->name}}</td>
                         <td>{{$solicitud->servicio_ransa->name}}</td>
                         <td>{{$solicitud->fecha_registro}} {{$solicitud->created_at->diffForHumans()}}</td>

@@ -8,4 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class sede extends Model
 {
     use HasFactory;
+
+
+    function cuidad()
+    {
+       return $this->belongsTo(City::class,'city_id');
+    }
 }

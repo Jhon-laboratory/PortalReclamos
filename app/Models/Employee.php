@@ -51,6 +51,12 @@ class Employee extends Model
     {
         return $this->belongsTo(Warehouse::class);
     }
+
+    function Paises()
+    {
+        return $this->warehouse->city->country;
+    }
+
     /**
      * Get the departament that owns the Employee
      *
@@ -73,7 +79,7 @@ class Employee extends Model
      */
     public function position()
     {
-        return $this->belongsTo(Position::class, 'id', 'position_id');
+        return $this->belongsTo(Position::class, 'position_id');
     }
 
 

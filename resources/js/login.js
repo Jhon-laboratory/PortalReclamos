@@ -59,7 +59,7 @@ $('#table_users').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/datausers',
         type: 'POST',
     },
@@ -96,7 +96,7 @@ $('#table_cities').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/datacities',
         type: 'POST',
     },
@@ -163,7 +163,7 @@ $('#table_warehouses').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/datawarehouses',
         type: 'POST',
     },
@@ -198,7 +198,7 @@ $('#table_departaments').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/datadepartaments',
         type: 'POST',
     },
@@ -229,7 +229,7 @@ $('#table_employees').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/dataemployees',
         type: 'POST',
     },
@@ -288,7 +288,7 @@ $('#table_clients').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/dataclients',
         type: 'POST',
     },
@@ -324,7 +324,7 @@ $('#table_roles').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/dataroles',
         type: 'POST',
     },
@@ -358,7 +358,7 @@ $('#table_permissions').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/datapermissions',
         type: 'POST',
     },
@@ -392,7 +392,7 @@ $('#table_suppliers').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/datasuppliers',
         type: 'POST',
     },
@@ -428,7 +428,7 @@ $('#table_activities').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/dataactivities',
         type: 'POST',
     },
@@ -464,7 +464,7 @@ $('#table_positions').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/dataposiciones',
         type: 'POST',
     },
@@ -496,7 +496,7 @@ $('#table_actions').DataTable({
     ajax: {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },        
+        },
         url: 'http://127.0.0.1:8000/dataacciones',
         type: 'POST',
     },

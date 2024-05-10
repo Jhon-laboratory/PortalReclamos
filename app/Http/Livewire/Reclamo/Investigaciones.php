@@ -87,11 +87,22 @@ class Investigaciones extends Component
          if (!empty($Investigacion->investigacion->solicitude_id)) {
              abort(401);
          } else {
-         $this->empleado = Employee::whereIn('position_id', [3,2])->get();
+         $this->empleado = Employee::select('employees.id','employees.name','employees.lastname')
+         ->join('warehouses as w', 'employees.warehouse_id', '=', 'w.id')
+         ->join('cities as c', 'w.city_id', '=', 'c.id')
+         ->join('countries as cu', 'c.country_id', '=', 'cu.id')
+         ->whereIn('employees.position_id', [3,2])
+         ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)->get();
         //  $this->empleado = User::with('Employee')->whereHas('Employee', function($query){
         //     $query->Where('position_id', 3);
         //  })->get();
-        $this->Empleados = Employee::with('users')->whereIn('position_id', [2])->get();
+        $this->Empleados = Employee::select('employees.id','employees.name','employees.lastname')
+        ->join('warehouses as w', 'employees.warehouse_id', '=', 'w.id')
+        ->join('cities as c', 'w.city_id', '=', 'c.id')
+        ->join('countries as cu', 'c.country_id', '=', 'cu.id')
+        ->whereIn('employees.position_id', [1])
+        ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)->get();
+
         if (!is_numeric($solicitud)) {
             $this->clasificacion = decrypt($solicitud);
             $this->solicitude = solicitude::find(decrypt($solicitud));

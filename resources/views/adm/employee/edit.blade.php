@@ -210,18 +210,23 @@
                                     </div>
                                     <div class="col-sm-12 col-md-4">
                                         <div class="mb-2">
-                                            
-                                            
+
+
                                             <label for="" class="form-label fs-6 text-lead-500">Escoger el
                                                 lider</label>
                                             <select class="form-control select2"
                                                 data-placeholder="Selecciona el lider del empleado" name="employee_id"
                                                 id="employee_id">
                                                 <option value="">Selecciona un lider</option>
-                                                @foreach ($employees as $employeet)
+                                                @if (!is_null($employee->parent))
+                                                  @foreach ($employees as $employeet)
                                                     <option @selected($employee->parent->id == $employeet->id)  value="{{ $employeet->id }}">
-                                                        {{ $employeet->name . ' - ' . $employeet->lastname }} </option>
+                                                    {{ $employeet->name . ' - ' . $employeet->lastname }} </option>
                                                 @endforeach
+                                                @else
+
+                                                @endif
+
                                             </select>
                                             @if ($errors->any())
                                                 @error('employee_id')
@@ -230,7 +235,7 @@
                                                 @enderror
                                             @endif
                                         </div>
-                                    </div>                                                                        
+                                    </div>
                                 </div>
                                 <x-jet-button type="submit">Modificar</x-jet-button>
                             </form>

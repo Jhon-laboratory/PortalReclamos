@@ -10,6 +10,7 @@ class Causal_general extends Model
     use HasFactory;
     protected $fillable =[
         'name',
+        'country_id'
     ];
 
     public function detalle_causal()

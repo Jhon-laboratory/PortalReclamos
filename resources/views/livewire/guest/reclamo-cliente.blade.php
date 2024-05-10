@@ -49,12 +49,27 @@
       </div>
 
       <div class="mb-3">
+        <label for="cuontries" class="form-label">Elija el Pais*</label>
+        <select class="form-select @error('cuontries') is-invalid @enderror" id="cuontries" wire:model="cuontries" :value="old('cuontries')" >
+          <option>-- seleccionar --</option>
+          @foreach ( $paises as $pais)
+              <option value="{{$pais->id}}">{{$pais->name}}</option>
+          @endforeach
+        </select>
+        @error('cuontries')
+        <small id="cuontrieshelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
+        @enderror
+      </div>
+
+      <div class="mb-3">
         <label for="sede" class="form-label">Sede del servicio afectado*</label>
-        <select class="form-control @error('sede') is-invalid @enderror " id="sede" wire:model="sede" :value="old('sede')" >
+        <select class="form-select @error('sede') is-invalid @enderror " id="sede" wire:model="sede" :value="old('sede')" >
             <option>--Seleccionar--</option>
+            @if(!is_null($sedes))
             @foreach ($sedes as $sede )
             <option value="{{$sede->id}}" >{{$sede->sede}}</option>
             @endforeach
+            @endif
         </select>
         @error('sede')
         <small id="sedehelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
@@ -63,11 +78,13 @@
 
       <div class="mb-3">
         <label for="servicio" class="form-label">Servicio contratado*</label>
-        <select class="form-control @error('servicio') is-invalid @enderror" id="servicio" wire:model="servicio" :value="old('servicio')">
+        <select class="form-select @error('servicio') is-invalid @enderror" id="servicio" wire:model="servicio" :value="old('servicio')">
             <option>--Seleccionar--</option>
+            @if(!is_null($servicios))
             @foreach ($servicios as $servicio )
             <option value="{{$servicio->id}}" >{{$servicio->name}}</option>
             @endforeach
+            @endif
         </select>
         @error('servicio')
         <small id="serviciohelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
@@ -76,7 +93,7 @@
 
       <div class="mb-3">
         <label for="servicio" class="form-label">Sub-Servicio afectado*</label>
-        <select class="form-control @error('sub_servicio') is-invalid @enderror" id="servicio" wire:model="sub_servicio" :value="old('sub_servicio')">
+        <select class="form-select @error('sub_servicio') is-invalid @enderror" id="servicio" wire:model="sub_servicio" :value="old('sub_servicio')">
             <option>--Seleccionar--</option>
             @if(!is_null($adicionals))
             @foreach ($adicionals as $adicional )
@@ -91,7 +108,7 @@
 
       <div class="mb-3">
         <label for="tipo" class="form-label">Tipo de caso*</label>
-        <select class="form-control @error('tipo') is-invalid @enderror" id="tipo" wire:model="tipo" :value="old('tipo')" >
+        <select class="form-select @error('tipo') is-invalid @enderror" id="tipo" wire:model="tipo" :value="old('tipo')" >
             <option>--Seleccionar--</option>
             @foreach ($tipos as $tipo )
             <option value="{{$tipo->id}}" >{{$tipo->name}}</option>
