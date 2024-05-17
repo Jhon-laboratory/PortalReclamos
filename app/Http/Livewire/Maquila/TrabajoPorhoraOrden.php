@@ -286,7 +286,7 @@ class TrabajoPorhoraOrden extends Component
     {
       $this->clientes = Client::where('estado', 1)->get();
       $this->Proveedor = Supplier::all();
-      $this->actividades = Tarifario::where('servicio_maquila_id', 2)->where('estado', 1)->get();
+      $this->actividades = Tarifario::where('servicio_maquila_id', 9)->where('estado', 1)->get();
     }
 
     public function EnviarSolicitud()
