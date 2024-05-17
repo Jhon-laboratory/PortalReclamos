@@ -15,7 +15,7 @@ class Matriz_defectoController extends Controller
     public function index()
     {
         //
-       $Matrices = Matriz_defecto::all();
+        $Matrices = Matriz_defecto::all();
 
         return view('adm.Matriz_defecto.index', compact('Matrices'));
     }
@@ -40,6 +40,7 @@ class Matriz_defectoController extends Controller
     public function store(Request $request)
     {
         //
+
         $validar = $request->validate([
             'name' => 'required',
             'marca' => 'required'

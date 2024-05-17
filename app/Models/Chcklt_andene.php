@@ -34,4 +34,3 @@ class Chcklt_andene extends Model
         return $this->belongsTo(Pasillo::class, 'pasillo_id');
     }
 }
-

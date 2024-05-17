@@ -58,7 +58,7 @@
                                         {{$Pasillo_V->fecha}}
                                      </td>
                                      <td>
-                                        <a href="{{route('adm.Checklist.pdf', $Pasillo_V->id)}}" rel="noreferrer noopener" target="_blank"  class="border btn btn-orange-500 text-white"
+                                        <a href="{{route('adm.Checklist.pdf', encrypt($Pasillo_V->id))}}" rel="noreferrer noopener" target="_blank"  class="border btn btn-orange-500 text-white"
                                             >
                                             <i class="fa-solid fa-file-pdf"></i>
                                         </a>

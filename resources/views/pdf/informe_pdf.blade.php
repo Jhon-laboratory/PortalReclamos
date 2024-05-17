@@ -78,7 +78,7 @@
         }
     </style>
 
-    <title>Informe Muestreo</title>
+    <title>Informe Reclamo Cliente</title>
   </head>
   <body>
     <header>
@@ -208,13 +208,13 @@
                 <td align="left" class="border-bottom border-dark">
                     <label style="font-size:12px;">
                     <strong>
-                    Coordinador Responsable:
+                Responsable:
                     </strong>
                 </label>
                 </td>
                 <td colspan="5" class="border-bottom border-dark text-center">
                  <label style="font-size:12px;">
-                 {{$Solicitudes->investigacion->Empleados->name.' '.$Solicitudes->investigacion->Empleados->lastname}}
+                 {{$Solicitudes->clasificacion->users->name}}
                  </label>
                 </td>
             </tr>
@@ -384,7 +384,7 @@
             <td class="border-bottom border-dark">
                 <label style="font-size:12px;">
                 <ul>
-                <li class="list-group">{{$solicitude->Empleado->name.' '.$solicitude->Empleado->lastname}}</li>
+                <li class="list-group">{{$solicitude->userse->name}}</li>
                 </ul>
                 </label> 
             </td>
@@ -433,7 +433,7 @@
 
             <td class="border-bottom border-dark text-center">
                 <label style="font-size:12px;">
-            {{$Solicitudes->investigacion->Empleados->name.' '.$Solicitudes->investigacion->Empleados->lastname}}
+            {{$Solicitudes->investigacion->user->name}}
                 </label>
                 </td>
 
@@ -446,7 +446,7 @@
        </table>
        <legend class="rounded w-50 d-none d-sm-block float-none gris text-white ps-5 ms-4">Resultado de Eficacia</legend>
        <legend class="rounded float-none d-sm-none gris text-white fs-6 p-1">Resultado de Eficacia</legend>
-       <table width="100%" >
+       <table width="100%">
         <tr>
             <td align="center" class="grisclaro">
                 <label style="font-size:12px;">
@@ -757,6 +757,7 @@
     </div>
 </fieldset>
 @endisset 
+
     {{-- <div class="page-break"></div>
     <h1 class="text-center pt-3">3. Registro Fotográfico</h1>
        <hr class="grosor"/>

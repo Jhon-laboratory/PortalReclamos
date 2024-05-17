@@ -62,7 +62,7 @@
                                         </tr>
                                     </table>
 
-                                    <form action="{{route('adm.Tareas.Ransas',$resultado1)}}" method="post" id="confirmaction">
+                                    <form action="{{route('adm.Tareas.Ransas',[$resultado1,$ids])}}" method="post" id="confirmaction">
                                         {{-- @php
                                             echo $resultado;
                                         @endphp --}}
@@ -101,7 +101,7 @@
                                         @foreach ($consulta as $tasks)
                                        <tr>
                                         <td class="text-center border border-dark" style="font-size: 10px;">
-                                            {{$tasks->Supervisor->name}}
+                                            {{$tasks->Supervisores->name}}
                                         </td>
                                         <td class="text-center border border-dark" style="font-size: 10px;">
                                             {{$tasks->Personal->name}} {{$tasks->Personal->lastname}}

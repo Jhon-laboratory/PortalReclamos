@@ -12,20 +12,18 @@ use App\Mail\NotificacionInforme;
 use App\Models\Aql_defecto;
 use App\Models\Check_muestreo;
 use App\Models\Defecto;
-use App\Models\Defecto_transporte;
 use App\Models\Evidencia_muestreo;
-use App\Models\file_transporte;
 use App\Models\Matriz_defecto;
+use App\Models\Defecto_transporte;
+use App\Models\File_transporte;
 use App\Models\Niveles_estandar;
 use App\Models\Tamano_muestra;
-use PDF;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 
 class Muestreos extends Component
 {
-   use WithFileUploads;
-
+    use WithFileUploads;
 
     public $datas;
     public $tamaño_muestreo;
@@ -75,11 +73,12 @@ class Muestreos extends Component
     public $Aceptaciones;
     public $cantidad_caja;
     public $caja_un;
-    public $sku_defectos;
-    public $skuchecklits;
-    public $Check;
-    public $transportista;
+    public $Amper_defectos;
+    public $Ricompleto_defectos;
     public $Abrir = false;
+    public $skuchecklits;
+    public $sku_defectos;
+    public $imagen_defectos;
     public $vr1;
     public $vr2;
     public $vr3;
@@ -104,8 +103,11 @@ class Muestreos extends Component
     public $sello;
     public $observacion;
     public $comentario;
-    public $imagen_defectos;
+    public $transportista;
+    public $Check;
     public $dato_transporte;
+    public $repeid;
+
 
 
 
@@ -116,7 +118,7 @@ class Muestreos extends Component
         'Guia' => ['required' , 'numeric'],
         'fecha_recepcion' => ['required', 'date'],
         'hora_recepcion' => ['required', 'date_format:H:i'],
-        'pedido' => ['nullable','numeric'],
+        // 'pedido' => ['nullable','numeric'],
         'responsable' => ['required', 'regex:/^[\pL\s]+$/u'],
         'vr1'=> 'required',
         'vr2' => 'required',
@@ -136,7 +138,9 @@ class Muestreos extends Component
         'vd9'=> 'required',
         'transportista'=> 'required',
         'sello' => 'required'
+
     ];
+
 
 
       public function RegistrarInfor()
@@ -150,71 +154,39 @@ class Muestreos extends Component
          'guias' => $dataInfor['Guia'],
          'fecha_recepcion' => $dataInfor['fecha_recepcion'],
          'hora_recepcion' => $dataInfor['hora_recepcion'] ,
-         'n_pedido' => $dataInfor['pedido'],
-         'responsable' => $dataInfor['responsable'],
+        //  'n_pedido' => $dataInfor['pedido'],
+         'responsable' => $dataInfor['responsable'] ,
          'transportista' => $dataInfor['transportista'],
+         'codigo_unico' =>'MP'.$dataInfor['fecha_recepcion'].strtoupper($dataInfor['contenedor']),
          'sello' => $dataInfor['sello'],
          'observacion' => $this->comentario,
          'estado' => 1,
+
     ]);
 
-         $this->Check = Check_muestreo::create([
-         'muestreo_id' => $this->Muestreos->id,
-         'vr1' => $dataInfor['vr1'],
-         'vr2' => $dataInfor['vr2'],
-          'vr3'=> $dataInfor['vr3'],
-          'vr4'=> $dataInfor['vr4'],
-          'vr5'=> $dataInfor['vr5'],
-          'vr6'=> $dataInfor['vr6'],
-          'vr7'=> $dataInfor['vr7'],
-          'vd1'=> $dataInfor['vd1'],
-          'vd2'=> $dataInfor['vd2'],
-          'vd3'=> $dataInfor['vd3'],
-          'vd4'=> $dataInfor['vd4'],
-          'vd5'=> $dataInfor['vd5'],
-          'vd6'=> $dataInfor['vd6'],
-          'vd7'=> $dataInfor['vd7'],
-          // 'vd8'=> $dataInfor['vd8'],
-          'vd9'=> $dataInfor['vd9'],
-        ]);
+    $this->Check = Check_muestreo::create([
+      'muestreo_id' => $this->Muestreos->id,
+      'vr1' => $dataInfor['vr1'],
+      'vr2' => $dataInfor['vr2'],
+       'vr3'=> $dataInfor['vr3'],
+       'vr4'=> $dataInfor['vr4'],
+       'vr5'=> $dataInfor['vr5'],
+       'vr6'=> $dataInfor['vr6'],
+       'vr7'=> $dataInfor['vr7'],
+       'vd1'=> $dataInfor['vd1'],
+       'vd2'=> $dataInfor['vd2'],
+       'vd3'=> $dataInfor['vd3'],
+       'vd4'=> $dataInfor['vd4'],
+       'vd5'=> $dataInfor['vd5'],
+       'vd6'=> $dataInfor['vd6'],
+       'vd7'=> $dataInfor['vd7'],
+      //  'vd8'=> $dataInfor['vd8'],
+       'vd9'=> $dataInfor['vd9'],
+     ]);
 
     }
 
-    public function Defectos()
-    {
-      $defectos = $this->validate([
-       'skuchecklits' => 'required',
-       'estado' => 'required',
-       'cantidades' => 'required',
-       'caja_uni' => 'required',
-       'lotes' => 'required',
-       'observacion' => 'required',
-      ]);
 
-      $this->Transporte_defecto = Defecto_transporte::create([
-        'muestreo_id' => $this->Muestreos->id,
-        'data_logistica_id' => $defectos['skuchecklits'],
-        'estado' => $defectos['estado'],
-        'cantidades' => $defectos['cantidades'],
-        'caja_uni' => $defectos['caja_uni'],
-        'lotes' => $defectos['lotes'],
-        'observacion' => $defectos['observacion'],
-      ]);
-
-      if (!is_null($this->imagen_defectos)) {
-        foreach ($this->imagen_defectos as $imagen) {
-            $url =  $imagen->store('public/evidencia_defectos');
-            $files_transporte = file_transporte::create([
-                'muestreo_id' => $this->Muestreos->id,
-                'defecto_transporte_id' => $this->Transporte_defecto->id,
-                'name' => $imagen->hashName(),
-            ]);
-        }
-    }
-
-
-      $this->reset('skuchecklits', 'estado', 'cantidades', 'caja_uni', 'lotes', 'observacion', 'Abrir', 'imagen_defectos');
-    }
 
     public function validarCampos()
     {
@@ -226,6 +198,10 @@ class Muestreos extends Component
         'vida_logistica' => 'required',
         'pvp' => 'required',
         'lote' => 'required',
+        'caja_un'=>'required',
+        'cantidad_caja'=>'required',
+        'acrec' => 'required',
+        'obsrva'=>'required',
         'etiqueta' => 'required',
         'registro_sanitario' =>'required',
         'estatus'=>'required', ]);
@@ -245,13 +221,13 @@ class Muestreos extends Component
             'etiqueta_producto' => $dato['etiqueta'],
             'matriz_defecto_id'=> $this->defectoProducto,
             'defecto_id' => $this->matrizdefecto,
-            'aql_defecto_id' =>$this->acrec,
-            'cantidad_caja' => $this->cantidad_caja,
-            'caja_un' => $this->caja_un,
+            'aql_defecto_id' =>$dato['acrec'],
+            'cantidad_caja' => $dato['cantidad_caja'],
+            'caja_un' => $dato['caja_un'],
             'pvp' => $dato['pvp'],
             'estado' => 1,
             'estatu_producto' => $dato['estatus'],
-            'observacion' => $this->obsrva,
+            'observacion' => $dato['obsrva'],
         ]);
 
            if (!is_null($this->imagen_muestreo)) {
@@ -266,8 +242,45 @@ class Muestreos extends Component
              }
          }
 
-        $this->reset(['sku','letratamano','nivelesestandars','cantidad','vida_logistica','lote','etiqueta','pvp', 'fecha_elaboracion', 'fecha_vencimiento', 'open', 'defectoProducto', 'matrizdefecto','registro_sanitario', 'imagen_muestreo', 'cantidad_caja', 'caja_un', 'acrec', 'estatus']);
+        $this->reset(['sku','letratamano','nivelesestandars','cantidad','vida_logistica','lote','etiqueta','pvp', 'fecha_elaboracion', 'fecha_vencimiento', 'open', 'defectoProducto', 'matrizdefecto','registro_sanitario', 'imagen_muestreo', 'cantidad_caja', 'obsrva','caja_un', 'acrec', 'estatus']);
 
+    }
+
+
+
+    public function Defectos()
+    {
+      $defectos = $this->validate([
+       'skuchecklits' => 'required',
+       'estado' => 'required',
+       'cantidades' => 'required',
+       'caja_uni' => 'required',
+      //  'lotes' => 'required',
+       'observacion' => 'required',
+      ]);
+
+      $this->Transporte_defecto = Defecto_transporte::create([
+        'muestreo_id' => $this->Muestreos->id,
+        'evidencia_muestreo_id' => $this->Evidencias->id,
+        'data_logistica_id' => $defectos['skuchecklits'],
+        'estado' => $defectos['estado'],
+        'cantidades' => $defectos['cantidades'],
+        'caja_uni' => $defectos['caja_uni'],
+        // 'lotes' => $defectos['lotes'],
+        'observacion' => $defectos['observacion'],
+      ]);
+
+      if (!is_null($this->imagen_defectos)) {
+        foreach ($this->imagen_defectos as $imagen) {
+            $url =  $imagen->store('public/evidencia_defectos');
+            $files_transporte = File_transporte::create([
+                'muestreo_id' => $this->Muestreos->id,
+                'defecto_transporte_id' => $this->Transporte_defecto->id,
+                'name' => $imagen->hashName(),
+            ]);
+        }
+    }
+      $this->reset('skuchecklits', 'estado', 'cantidades', 'caja_uni', 'lotes', 'observacion', 'Abrir', 'imagen_defectos');
     }
 
     public function EnviosCorreo()
@@ -281,12 +294,12 @@ class Muestreos extends Component
             ->update(['estado' => 2]);
 
          switch ($this->Muestreos->client_id) {
-             case '1':
-                 Mail::to(['smontenegrot@ransa.net'])->cc(['stevenmontorres96@gmail.com', 'stevemontenegro_9@hotmail.com'])->send(new NotificacionInforme($this->Muestreos));
+             case '27':
+                 Mail::to(['stevemontenegro_9@hotmail.com'])->cc(['smontenegrot@ransa.net','CBozadaP@ransa.net','etenes@ransa.net','ksinalina@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionInforme($this->Muestreos));
                  break;
 
              default:
-             Mail::to(['stevenmontorres96@gmail.com'])->cc(['smontenegrot@ransa.net', 'stevemontenegro_9@hotmail.com'])->send(new NotificacionInforme($this->Muestreos));
+             Mail::to(['vflores@quala.com.ec', 'mverduga@quala.com.ec'])->cc(['smontenegrot@ransa.net','CBozadaP@ransa.net','etenes@ransa.net','ksinalina@ransa.net', 'EGananR@ransa.net','azapatac@ransa.net', 'litazc@ransa.net'])->send(new NotificacionInforme($this->Muestreos));
                  break;
          }
            return redirect()->route('muestreo.cliente');
@@ -294,7 +307,7 @@ class Muestreos extends Component
 
     public function mount()
     {
-        $this->cliente = Client::whereIn('id',[1,2])->get();
+        $this->cliente = Client::whereIn('id',[23])->get();
         $this->data_logis = Data_logistica::all();
         $this->Niveles = Niveles_estandar::all();
 
@@ -302,6 +315,8 @@ class Muestreos extends Component
         $this->Unilever_defectos = Matriz_defecto::where('Marca', 'UNILEVER')->get();
         $this->Quipitos_defectos = Matriz_defecto::where('Marca', 'QUIPITOS')->get();
         $this->Nutribela_defectos = Matriz_defecto::where('Marca', 'NUTRIBELA')->get();
+        $this->Amper_defectos = Matriz_defecto::where('Marca', 'AMPER')->get();
+        $this->Ricompleto_defectos = Matriz_defecto::where('Marca', 'RICOMPLETO')->get();
     }
 
     public function updatedskuchecklits($id)
@@ -335,67 +350,68 @@ class Muestreos extends Component
         $this->descrip = Defecto::where('id', $id)->get();
        }
 
-        // public function updateddefectoProducto($matriz_defecto_id)
-        // {
-        //   //dd($matriz_defecto_id);
-        //   $this->Matrices = Aql_defecto::where('id', $matriz_defecto_id)->get();
-        //   // dd($this->Matrices);
-        // }
 
     public function render()
     {
 
-       if (empty($this->Muestreos->id)) {
-      //  $this->dato_transporte = Evidencia_muestreo::where('muestreo_id', $this->Muestreos->id)->get();
-       }else {
-        $this->dato_transporte = Evidencia_muestreo::where('muestreo_id', $this->Muestreos->id)->get();
-        // dd($this->dato_transporte);
-       }
+      if (empty($this->Muestreos->id)) {
+        $this->repeid = Muestreo::where('estado', 1)->where('fecha_recepcion', now()->format('Y-m-d'))->get();
+         }else {
+          $this->dato_transporte = Evidencia_muestreo::where('muestreo_id', $this->Muestreos->id)->get();
+         };
+
+         if (isset($this->Muestreos->id)) {
+
+         } else {
+            $this->Muestreos = Muestreo::find($this->Muestreos);
+         }
 
         if (empty($this->sku)) {
             $this->datas = Data_logistica::where('id', $this->sku)->get();
        }else{
           $this->datas = Data_logistica::where('id', $this->sku)->get();
-          //   $this->datas = Data_logistica::where('id', 'like', '%'.$this->sku.'%')->get();
        };
 
-       if (empty($this->sku)) {
-        $this->logis = Data_logistica::find($this->sku);
-     } if ($this->sku) {
-        $this->logis = Data_logistica::find($this->sku);
 
-        $diasElaboracion = (strtotime($this->fecha_elaboracion)/(60*60*24));
-        $diasVencimiento = (strtotime($this->fecha_vencimiento)/(60*60*24));
-        $vidaUtilAjustada = $this->logis->vida_util;
-        $articulo = $this->logis->sku_quala;
-         //dd($articulo);
-        $skuar = ['19780305','19780107','5762300','21340000','13750000'];
-         if (!in_array($articulo, $skuar, true)) {
-         if ($diasElaboracion <= 19782 && $diasVencimiento >=19782){
-           $vidaUtilAjustada = $vidaUtilAjustada + (1);
-        }if ($diasElaboracion <= 21243 && $diasVencimiento >=21243){
-          $vidaUtilAjustada = $vidaUtilAjustada + (1);
-        }if ($diasElaboracion <= 22704 && $diasVencimiento >=22704){
-          $vidaUtilAjustada = $vidaUtilAjustada + (1);
-        }if ($diasElaboracion <= 25626 && $diasVencimiento >=25626){
-          $vidaUtilAjustada = $vidaUtilAjustada + (1);
-        }if ($diasElaboracion <= 24165 && $diasVencimiento >=24165){
-          $vidaUtilAjustada = $vidaUtilAjustada + (1);
-        // Compara la suma de los días con la vida útil ajustada
-      }
-       }if (($diasVencimiento - $diasElaboracion) == $vidaUtilAjustada || $articulo == '10001963') {
-            $this->vida_logistica = "Si";
-        } else {
-          //dd($vidaUtilAjustada);
-            $this->vida_logistica = "No";
-        }
+//aqui se hace la consulta a la tabla de la data_logistica pero proceder con la validacion con la vida ultil del porducto.
+  if (empty($this->sku)) {
+    $this->logis = Data_logistica::find($this->sku);
+ } if ($this->sku) {
+    $this->logis = Data_logistica::find($this->sku);
+
+    $diasElaboracion = (strtotime($this->fecha_elaboracion)/(60*60*24));
+    $diasVencimiento = (strtotime($this->fecha_vencimiento)/(60*60*24));
+    $vidaUtilAjustada = $this->logis->vida_util;
+    $articulo = trim($this->logis->sku_quala);
+    $skuar = ['19780305','19780107','5762300','21340000','13750000'];
+    // dd($articulo);
+    if (!in_array($articulo, $skuar, true)) {
+    if ($diasElaboracion <= 19782 && $diasVencimiento >=19782){
+    $vidaUtilAjustada = $vidaUtilAjustada + (1);
+    }if ($diasElaboracion <= 21243 && $diasVencimiento >=21243){
+      $vidaUtilAjustada = $vidaUtilAjustada + (1);
+    }if ($diasElaboracion <= 22704 && $diasVencimiento >=22704){
+      $vidaUtilAjustada = $vidaUtilAjustada + (1);
+    }if ($diasElaboracion <= 25626 && $diasVencimiento >=25626){
+      $vidaUtilAjustada = $vidaUtilAjustada + (1);
+    }if ($diasElaboracion <= 24165 && $diasVencimiento >=24165){
+      $vidaUtilAjustada = $vidaUtilAjustada + (1);
+    // Compara la suma de los días con la vida útil ajustada
+  }
+  }if (($diasVencimiento - $diasElaboracion) == $vidaUtilAjustada || $articulo == '10001963') {
+        $this->vida_logistica = "Si";
+    } else {
+        $this->vida_logistica = "No";
     }
+
+}
+
+
   if (empty($this->Muestreos->id)) {
     # code...
   }else{
     $this->Evidencia_muestreos = Evidencia_muestreo::where('muestreo_id', $this->Muestreos->id)->where('estado', 1)->get();
   }
-
         return view('livewire.guest.muestreos')->layout('layouts.guest2');
     }
 }

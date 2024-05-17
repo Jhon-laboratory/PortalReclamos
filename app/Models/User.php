@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -26,7 +25,7 @@ class User extends Authenticatable
      *
      * @var string[]
      */
-    protected $fillable = ['name', 'email', 'password','userable_id', 'firma'];
+    protected $fillable = ['name', 'email', 'password','userable_id',];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -66,25 +65,28 @@ class User extends Authenticatable
         return $this->hasMany(Notification_service::class);
     }
 
+   // Aqui se manda a llamar al empleado model para que traiga el id asociado con el Almacen.
+
     public function warehouse()
     {
-        return Employee::where('id', $this->userable_id)->first()->warehouse_id;
+     return Employee::where('id', $this->userable_id)->first()->warehouse_id;
     }
 
+    // Esta relacion nos ayuda a filtrar los empleador por cargo con la relacion de polimorfa que tiene con la tabla de users.
     public function Employee()
     {
-        // return Employee::where('id', $this->userable_id);
         return $this->belongsTo(Employee::class, 'userable_id', 'id');
     }
 
+    // Esta relación es para cuando el cliente se auntetifique lo indentifique con que id esta ingresando y nos permite filtrar con id del cliente
     public function client()
     {
         return Client::where('id', $this->userable_id)->first()->id;
     }
 
-    public function Supplier(){
+    public function Supplier()
+      {
+        return $this->belongsTo(Supplier::class,'userable_id','id');
 
-     return $this->belongsTo(Supplier::class,'userable_id','id');
-
-    }
+       }
 }

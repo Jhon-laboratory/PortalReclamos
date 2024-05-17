@@ -106,19 +106,6 @@
                                       </div>
                                 </div>
 
-                               <!--
-                                <div class="col-sm-12 col-md-4">
-                                    <div class="mb-3">
-                                        <label for="" class="text-lead-900"> N° Picking</label>
-                                            <select class="form-select select2" wire:model='codigos'>
-                                                <option value="">Seleccionar</option>
-                                                <option value="picking-125">picking-125</option>
-                                                <option value="picking-145">picking-145</option>
-                                                <option value="picking-135">picking-135</option>
-                                            </select>
-                                      </div>
-                                </div> -->
-
                                 <div class="col-sm-12 col-md-3">
                                     <div class="mb-3">
                                         <label for="" class="text-lead-900">Ot del cliente</label>
@@ -129,8 +116,8 @@
                                 <div class="col-sm-12 col-md-3">
                                     <div class="mb-3" wire:ignore>
                                         <label for="" class="text-lead-900">Proveedor</label>
-                                        <select id="select" class="form-select" wire:model.defer='Proveedores' multiple>
-                                        <option>Seleccionar</option>
+                                        <select id="select" wire:model.defer='Proveedores' multiple>
+                                        <option value="4">Seleccionar</option>
                                         @foreach ( $Proveedor as $Provee )
                                         <option value="{{ $Provee->id }}">{{ $Provee->social_reason }}</option>
                                         @endforeach
@@ -142,7 +129,7 @@
                                     <div class="mb-3" wire:ignore>
                                         <label for="" class="text-lead-900">Actividades</label>
                                         <select id="select-multiple" wire:model='actividad' multiple>
-                                        <option >Seleccionar</option>
+                                        <option value="3">Seleccionar</option>
                                         @foreach ( $actividades as $actividad )
                                         <option value="{{ $actividad->id }}">{{ $actividad->actividad }}</option>
                                         @endforeach
@@ -152,12 +139,12 @@
                                {{-- @if (!is_null($cabezaTrabajoxhora))
 
                                @else --}}
-                                {{-- <div class="col-sm-12 col-md-3">
+                                <!-- <div class="col-sm-12 col-md-3">
                                     <div class="mb-3 mt-4">
                                     <button class="btn btn-sm btn-green-500 text-white" wire:click.prevent='GuardarCabecera' wire:loading.attr='disabled' wire:target='GuardarCabecera' class="disabled:opacity-60"> Empezar
                                     </button>
                                   </div>
-                                </div> --}}
+                                </div> -->
                                   {{-- @endif --}}
                                 </div>
 
@@ -268,9 +255,9 @@
                                     </div>
                                    {{-- @endif --}}
                             </fieldset>
-                            {{-- <div class="mt-3">
+                            <!-- <div class="mt-3">
                                 <button class="btn btn-md bg-orange-500 text-white" wire:click='EnviarSolicitud' wire:loading.attr='disabled' wire:target='EnviarSolicitud' class="disabled:opacity-60"> Enviar </button>
-                            </div> --}}
+                            </div> -->
                     </div>
                  </div>
              </div>
@@ -310,15 +297,7 @@ for (let index = 0; index < values.length; index++) {
 });
 
 </script>
-<!-- <script>
-    document.addEventListener('initSelect1',  function() {
-    $('.select2').select2();
-    $('.select2').on('change', function(e){
-    @this.set('codigos', e.target.value);
-    console.log(e.target.value);
-    });
-    });
-</script> -->
+
 <script>
     Livewire.on('mensaje', function(message){
         Swal.fire({

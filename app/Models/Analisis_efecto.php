@@ -10,12 +10,12 @@ class Analisis_efecto extends Model
     use HasFactory;
 
     protected $fillable =[
-    'solicitude_id',
-    'porque1',
-    'porque2',
-    'porque3',
-    'porque4',
-    'porque5',
-    
-    ];
+        'solicitude_id',
+        'porque1',
+        'porque2',
+        'porque3',
+        'porque4',
+        'porque5',
+        
+        ];
 }

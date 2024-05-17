@@ -92,7 +92,7 @@
             </table>
     </header>
 
-<table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 12px">
+<table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
         <tr>
             <th class="border-2 border-dark text-center">
                 Fecha
@@ -133,21 +133,52 @@
         <td class="border-2 border-dark text-center">
             {{ $pdf->Clientes->social_reason }}
         </td>
-        <td class="border-2 border-dark text-center" style="font-size: 11px;">
+        <td class="border-2 border-dark text-center">
             {{--  style="white-space: pre-line;"  --}}
             @foreach ( $pdf->Tarifarios as $Activid )
-            <p class="text-break m-0"> {{ $Activid->actividad }} </p>
+                {{ $Activid->ServiciosMaquila->name }}
             @endforeach
-
         </td>
       </tr>
 </table>
 
 
-    <h2 class="text-center mt-5"><strong> Compomentes </strong></h2></td>
+    <h2 class="text-center mt-5"><strong> Componentes </strong></h2></td>
 
 
 <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
+@if ($pdf->solicitud == 'Trabajo x hora')
+<tr>
+    <th class="border-2 border-dark text-center">
+     Sku
+    </th>
+    <th class="border-2 border-dark text-center">
+     Descripcion
+    </th>
+    <th class="border-2 border-dark text-center">
+     Cantidad
+    </th>
+    <th class="border-2 border-dark text-center">
+    Fecha de vencimiento
+    </th>
+</tr>
+@foreach ( $pdf->Componente_infor as $Infor )
+    <tr>
+     <td class="border-2 border-dark text-center">
+     {{$Infor->sku}}
+     </td>
+     <td class="border-2 border-dark text-center">
+     {{$Infor->descripcion}}
+     </td>
+     <td class="border-2 border-dark text-center">
+     {{$Infor->cantidad}}
+     </td>
+     <td class="border-2 border-dark text-center">
+     {{$Infor->fecha_vencimiento}}
+     </td>
+    </tr>
+@endforeach
+@else
 <tr>
     <th class="border-2 border-dark text-center">
         ID
@@ -184,6 +215,7 @@
 
     </tr>
 @endforeach
+@endif
 </table>
 
 @isset($pdf->GuiaMaquilas->confirmafirma->name)
@@ -192,6 +224,32 @@
 
 
 <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
+@if ($pdf->solicitud == 'Trabajo x hora')
+<tr>
+    <th class="border-2 border-dark text-center">
+        Sku
+    </th>
+    <th class="border-2 border-dark text-center">
+        Descripción
+    </th>
+    <th class="border-2 border-dark text-center">
+        Cantidad Recibido
+    </th>
+</tr>
+@foreach ( $pdf->Componente_infor as $Comoponentes )
+<tr>
+ <td class="border-2 border-dark text-center">
+    {{$Comoponentes->sku}}
+ </td>
+ <td class="border-2 border-dark text-center">
+    {{$Comoponentes->descripcion}}
+ </td>
+ <td class="border-2 border-dark text-center">
+    {{$Comoponentes->cantidad}}
+ </td>
+</tr>
+@endforeach
+@else
 <tr>
     <th class="border-2 border-dark text-center">
         ID
@@ -214,13 +272,11 @@
     <td class="border-2 border-dark text-center">{{ $Codigos->id }}</td>
     <td class="border-2 border-dark text-center">{{ $Codigos->Codigos->codigo }}</td>
     <td class="border-2 border-dark text-center">{{ $Codigos->Codigos->descripcion }}</td>
-    {{--  @php
-        dd($Codigos->Recibido);
-    @endphp  --}}
     <td class="border-2 border-dark text-center">{{ $Codigos->Recibido->cantidad_confirmada }}</td>
     <td class="border-2 border-dark text-center">{{ $Codigos->Recibido->empaque }}<</td>
     </tr>
 @endforeach
+@endif
 @isset($pdf->GuiaMaquilas->observacion)
         <tr>
             <th class="border-2 border-dark text-center">

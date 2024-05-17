@@ -2,34 +2,36 @@
 
 namespace App\Http\Livewire\Reclamo;
 
-use App\Mail\notificacionactividades;
-use App\Mail\notificacioninvestigacion;
-use App\Mail\notificacionresponsableacciones;
 use App\Models\User;
 use App\Models\Accion;
-use App\Models\Analisis_efecto;
-use App\Models\Causa_ishikawa;
 use Livewire\Component;
-use App\Models\solicitude;
-use App\Models\Employee;
+use App\Models\Solicitude;
+use Illuminate\Support\Str;
+use App\Models\Clasificacion;
 use App\Models\Investigacion;
 use Livewire\WithFileUploads;
+use App\Models\Causa_ishikawa;
+use App\Models\Analisis_efecto;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use App\Mail\notificacionactividades;
+use Illuminate\Support\Facades\Crypt;
+use App\Mail\notificacioninvestigacion;
+use App\Mail\notificacionresponsableacciones;
+
 class Investigaciones extends Component
 {
-
+    // Este metodo sirve para guardar las images y crear la carpetas en la ruta definida.
     use WithFileUploads;
 
-    public $inputs =[
+    public $campo =[
         [
-        'acciones' => '',
-         'responsable' => '',
-         'fecha_programada' => '',
-         ]
-    ];
+          'categoria' => '',
+          'causa' => '',
+        ]
+      ];
 
-    public $campos =[
+      public $campos =[
         [
             'porqueone' => '',
             'porquetwo' => '',
@@ -39,12 +41,16 @@ class Investigaciones extends Component
          ]
     ];
 
-    public $campo =[
-      [
-        'categoria' => '',
-        'causa' => '',
-      ]
+    public $inputs =[
+        [
+        'acciones' => '',
+         'responsable' => '',
+         'fecha_programada' => '',
+         ]
     ];
+
+    // Se define la variables que se va usar por eso se la pone publica.
+    public $fieldsCount = 1;
     public $users;
     public $correccion;
     public $causa_raiz;
@@ -52,68 +58,48 @@ class Investigaciones extends Component
     public $evaluacion;
     public $Responsable;
     public $fechaprog;
-    public $archivo;
+    // public $archivo;
     public $solicitude;
-    public $empleado;
-    public $Empleados;
+    public $supervisores;
 
-
+     // Aqui se hace la validacion de los campos declarado.
     protected $rules = [
      'correccion'=> 'required',
      'causa_raiz' => 'required',
      'evaluacion' => 'required',
      'Responsable' => 'required',
      'fechaprog' => 'required',
-    //  'acciones' => 'required',
-    //  'responsable' => 'required',
-    //  'fecha_programada' => 'required',
-
     ];
-
-
-
+ // Aqui donde se una consulta y se montrara un sola vez y se valida si el id ya se lleno para que no haiga duplicado.
     public function mount($solicitud)
     {
 
-        $isEncrypted = preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/', $solicitud);
-        // dd(decrypt($solicitud));
-        if (!is_numeric($solicitud)) {
-            // dd(decrypt($solicitud));
-            $Investigacion = solicitude::find(decrypt($solicitud));
-            // dd($Investigacion);
-        } else {
-            $Investigacion = solicitude::find($solicitud);
-        }
-         if (!empty($Investigacion->investigacion->solicitude_id)) {
-             abort(401);
+          $Investigacion = Solicitude::find($solicitud);
+          if (!empty($Investigacion->investigacion->solicitude_id)) {
+              abort(401);
          } else {
-         $this->empleado = Employee::select('employees.id','employees.name','employees.lastname')
-         ->join('warehouses as w', 'employees.warehouse_id', '=', 'w.id')
-         ->join('cities as c', 'w.city_id', '=', 'c.id')
-         ->join('countries as cu', 'c.country_id', '=', 'cu.id')
-         ->whereIn('employees.position_id', [3,2])
-         ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)->get();
-        //  $this->empleado = User::with('Employee')->whereHas('Employee', function($query){
-        //     $query->Where('position_id', 3);
-        //  })->get();
-        $this->Empleados = Employee::select('employees.id','employees.name','employees.lastname')
-        ->join('warehouses as w', 'employees.warehouse_id', '=', 'w.id')
+        $this->users = User::select('users.*')
+        ->join('employees as e', 'users.userable_id', '=', 'e.id')
+        ->join('positions as p', 'e.position_id', '=', 'p.id')
+        ->join('warehouses as w', 'e.warehouse_id', '=', 'w.id')
         ->join('cities as c', 'w.city_id', '=', 'c.id')
-        ->join('countries as cu', 'c.country_id', '=', 'cu.id')
-        ->whereIn('employees.position_id', [1])
-        ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)->get();
-
-        if (!is_numeric($solicitud)) {
-            $this->clasificacion = decrypt($solicitud);
-            $this->solicitude = solicitude::find(decrypt($solicitud));
-            // dd($this->solicitude);
-        } else {
-            $this->clasificacion = $solicitud;
-            $this->solicitude = solicitude::find($solicitud);
-        }
-
-        }
+        ->join('countries as cu', 'c.country_id', '=','cu.id')
+        ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)
+        ->WhereIn('e.position_id', [4,5,14,15,16,17,18,19,24])->get(); //Una consulta a la tabla de users y se asocia con el employee para hacer el filtro por cargo.
+        $this->supervisores = User::select('users.*')
+        ->join('employees as e', 'users.userable_id', '=', 'e.id')
+        ->join('positions as p', 'e.position_id', '=', 'p.id')
+        ->join('warehouses as w', 'e.warehouse_id', '=', 'w.id')
+        ->join('cities as c', 'w.city_id', '=', 'c.id')
+        ->join('countries as cu', 'c.country_id', '=','cu.id')
+        ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)
+        ->WhereIn('e.position_id', [4,5,14,15,16,17,18,19,24])->get();
+ //Una consulta a la tabla de users y se asocia con el employee para hacer el filtro por cargo.
+        $this->clasificacion = $solicitud;
+        $this->solicitude = Solicitude::find($solicitud);
+          }
     }
+    // para agregar mas campos para los planes acciones.
     public function addField()
     {
 
@@ -124,6 +110,30 @@ class Investigaciones extends Component
              'fecha_programada' => '',
         ];
     }
+
+    //Es para remover los campos agregado.
+    public function removeField($index)
+    {
+        unset($this->inputs[$index]);
+
+    }
+
+    // para agregar campos para los analsis ishikawa.
+    public function Añadircampos()
+    {
+        $this->campo[] =
+        [
+            'categoria' => '',
+            'causa' => '',
+        ];
+    }
+   //Es para remover los campos agregado.
+    public function Deshasercampo($inicio)
+    {
+        unset($this->campo[$inicio]);
+    }
+
+     // para agregar campos para los analsis del 5 porques.
     public function agregarcampos()
     {
         $this->campos[] =
@@ -135,71 +145,50 @@ class Investigaciones extends Component
             'porquefive' => '',
         ];
     }
-    public function Añadircampos()
-    {
-        $this->campo[] =
-        [
-            'categoria' => '',
-            'causa' => '',
-        ];
-    }
-
-    public function Deshasercampo($inicio)
-    {
-        unset($this->campo[$inicio]);
-    }
-
+    //Es para remover los campos agregado.
     public function QuitarCampos($indexs)
     {
         unset($this->campos[$indexs]);
 
     }
 
-    public function removeField($index)
-    {
-        unset($this->inputs[$index]);
-
-    }
-
+    //Esta es la funcion para registar la clasificacion hace la validacion despues de guardar los datos se hace un update para cambiar de estado se envia el correo al cliente del registro y al responsable asignado.
     public function ResgistroAnalisis()
     {
         $datos = $this->validate();
 
-        //  $archivo = $this->archivo->store('public/Reclamos/Analisis');
-        //  $datos['archivo'] = str_replace('public/Reclamos/Analisis/', ' ', $archivo);
-
          $notificacionInvestigacion = Investigacion::create([
          'solicitude_id' => $this->clasificacion,
-         'employee_id'=> $datos['Responsable'],
+         'user_id'=> $datos['Responsable'],
          'correccion'=> $datos['correccion'],
          'causa_raiz' =>$datos['causa_raiz'],
          'evaluacion_eficacia' => $datos['evaluacion'],
          'fecha_programada' => $datos['fechaprog'],
         //  'archivo' => $datos['archivo'],
-
-        //  'codigo_generado' => $this->clasificacion->codigo_generado,
+         'codigo_generado' => $this->solicitude->codigo_generado,
         ]);
+
           foreach ($this->inputs as $input) {
          $notificacionAcciones = Accion::create([
           'solicitude_id' => $this->clasificacion,
           'name' => $input['acciones'],
-          'employee_id' => $input['responsable'],
+          'user_id' => $input['responsable'],
           'fecha_programacion' => $input['fecha_programada'],
          ]);
          }
 
          foreach ($this->campos as $campo) {
-           $guardarefecto = Analisis_efecto::create([
-            'solicitude_id' => $this->clasificacion,
-            'porque1' => $campo['porqueone'],
-            'porque2' => $campo['porquetwo'],
-            'porque3' => $campo['porquethree'],
-            'porque4' => $campo['porquefour'],
-            'porque5' => $campo['porquefive'],
-           ]);
-         }
+            $guardarefecto = Analisis_efecto::create([
+             'solicitude_id' => $this->clasificacion,
+             'porque1' => $campo['porqueone'],
+             'porque2' => $campo['porquetwo'],
+             'porque3' => $campo['porquethree'],
+             'porque4' => $campo['porquefour'],
+             'porque5' => $campo['porquefive'],
+            ]);
+          }
 
-         foreach ($this->campo as $camp) {
+          foreach ($this->campo as $camp) {
             $guardarcausa = Causa_ishikawa::create([
                 'solicitude_id' => $this->clasificacion,
                 'categoria' => $camp['categoria'],
@@ -207,17 +196,33 @@ class Investigaciones extends Component
                ]);
          }
 
+         // se actualiza al siguente estado.
          $affected = DB::table('solicitudes')
          ->where('id', $this->clasificacion)
          ->update(['estado' => 3]);
-        //  $this->solicitude->investigacion->Empleados->users[0]->email ,
-        // $accion->Empleado->users[0]->email ,
-        //$this->solicitude->correo,
-         Mail::to(["smontenegrot@ransa.net"])->send(New notificacioninvestigacion($this->solicitude));
-         Mail::to(["stevemontenegro_9@hotmail.com"])->send(new notificacionresponsableacciones($this->solicitude));
-        //  foreach ($this->solicitude->acciones as  $accion ) {
-         Mail::to(["stevemontenegro_9@hotmail.com"])->send(new notificacionactividades($this->solicitude));
-        //  }
+
+         switch ($this->solicitude->sede->cuidad->country->id) {
+            case '1':
+                // aqui se procede con los envio de correos asociado como cliente personal encargado y supervior encargado en las acciones
+          Mail::to([$this->solicitude->correo])->cc(["EGananR@ransa.net", "smontenegrot@ransa.net"])->send(New notificacioninvestigacion($this->solicitude));
+          Mail::to([$this->solicitude->investigacion->user->email])->cc(["smontenegrot@ransa.net", "EGananR@ransa.net"])->send(new notificacionresponsableacciones($this->solicitude));
+          foreach ($this->solicitude->acciones as $accion ) {
+             Mail::to([$accion->userse->email])->cc(["smontenegrot@ransa.net"])->send(new notificacionactividades($this->solicitude));
+          }
+                break;
+            case '2':
+                // aqui se procede con los envio de correos asociado como cliente personal encargado y supervior encargado en las acciones
+          Mail::to([$this->solicitude->correo])->cc(["smontenegrot@ransa.net"])->send(New notificacioninvestigacion($this->solicitude));
+          Mail::to([$this->solicitude->investigacion->user->email])->cc(["smontenegrot@ransa.net"])->send(new notificacionresponsableacciones($this->solicitude));
+          foreach ($this->solicitude->acciones as $accion ) {
+             Mail::to([$accion->userse->email])->cc(["smontenegrot@ransa.net"])->send(new notificacionactividades($this->solicitude));
+          }
+                break;
+
+            default:
+                # code...
+                break;
+         }
 
          redirect()->route('adm.dashboard');
 
@@ -225,6 +230,6 @@ class Investigaciones extends Component
 
     public function render()
     {
-        return view('livewire.reclamo.investigacion');
+        return view('livewire.reclamo.investigaciones');
     }
 }

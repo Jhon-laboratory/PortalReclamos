@@ -43,7 +43,7 @@
                                 <li><a href="{{ route('adm.users.index') }}">Usuarios</a></li>
                             {{-- @endcan --}}
                                 <li><a href="{{ route('adm.crear.firma') }}">Firma Electronica</a></li>
-                                <li><a href="{{route('adm.usuario_clientes.index')}}">Usuarios Clientes</a></li>
+                                {{-- <li><a href="{{route('adm.usuario_clientes.index')}}">Usuarios Clientes</a></li> --}}
                             {{--  @can('adm.countries.index')  --}}
                                 <li><a href="{{ route('adm.countries.index') }}">Paises</a></li>
                             {{--  @endcan  --}}

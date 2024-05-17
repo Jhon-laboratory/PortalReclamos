@@ -10,7 +10,7 @@ class Matriz_defecto extends Model
     use HasFactory;
 
     protected $fillable =[
-     'name',
-     'marca'
-    ];
+        'name',
+        'marca'
+       ];
 }

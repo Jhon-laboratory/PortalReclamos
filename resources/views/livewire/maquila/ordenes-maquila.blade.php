@@ -370,7 +370,7 @@
                             </div>
                             <div class="col-sm-12 col-md-6">
                                 <div class="mb-3 mt-3">
-                                <button class="btm" wire:click.prevent='Encabezado'> Empezar
+                                <button class="btn btn-sm bg-green-500 text-white" wire:click.prevent='Encabezado' wire:loading.attr='disabled' wire:target='Encabezado' class="disabled:opacity-60"> Empezar
                                 </button>
                               </div>
                             </div>
@@ -620,7 +620,7 @@
                             </fieldset>
                             @if (!is_null($GuardarProgramcion) || !is_null($GuardarCabecera))
                             <div class="mt-3">
-                                <button class="btm" wire:click='Enviar' wire:loading.attr='disabled' wire:target='Enviar' class="disabled:opacity-60"> Enviar </button>
+                                <button class="btn btn-sm bg-green-500 text-white" wire:click='Enviar' wire:loading.attr='disabled' wire:target='Enviar' class="disabled:opacity-60"> Enviar </button>
                             </div>
                             @else
 
@@ -667,7 +667,7 @@ for (let index = 0; index < values.length; index++) {
     }
 });
 
-document.addEventListener('initSelect1',  function() {
+document.addEventListener('initSelect1', function() {
 $('.select2').select2();
 $('.select2').on('change', function(e){
 @this.set('codigo', e.target.value);

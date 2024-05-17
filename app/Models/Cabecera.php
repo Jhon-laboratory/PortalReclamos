@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Http\Livewire\Maquila\GuiaMaquilas;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use PhpParser\Node\Expr\Cast;
 
 class Cabecera extends Model
 {
@@ -16,7 +17,7 @@ class Cabecera extends Model
         'supplier_id',
         'cantidad',
         'cj_un',
-        'picking',
+        'tarifa',
         'ean13',
         'ean14',
         'fecha',
@@ -49,12 +50,7 @@ class Cabecera extends Model
 
      public function Tarifarios()
      {
-        return $this->belongsToMany(Tarifario::class);
-     }
-
-     public function Suppliers()
-     {
-        return $this->belongsToMany(Supplier::class);
+         return $this->belongsToMany(Tarifario::class);
      }
 
     function Pasoapaso()
@@ -117,10 +113,10 @@ class Cabecera extends Model
         return $this->hasMany(Avance_produccione::class, 'cabecera_id');
     }
 
-    // function MaquilaAvance()
-    // {
-    //     return $this->hasMany(Avance_produccione::class, 'cabecera_id')->where('created_at', );
-    // }
+     function MaquilaAvance()
+     {
+         return $this->hasOne(Avance_produccione::class, 'cabecera_id')->whereDate('created_at',  '=' , now()->toDateString());
+     }
 
     function MaquilaProductividad()
     {
@@ -132,13 +128,8 @@ class Cabecera extends Model
         return $this->hasMany(Programacione::class, 'cabecera_id');
     }
 
-    function ComponentesPicking()
+    function Componente_infor()
     {
-      return $this->hasMany(Componente_picking::class, 'cabecera_id');
-    }
-
-    function Componente_supplier()
-    {
-      return $this->belongsToMany(Componente_supplier::class);
+       return $this->hasMany(Compomente_picking::class, 'cabecera_id');
     }
 }

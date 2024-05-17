@@ -45,7 +45,7 @@
                                     <label for="Evaluador" class="form-label fs-6 text-lead-500">Evaluador:</label>
                                     <select class="form-control rounded @error('Evaluador') is-invalid @enderror" wire:model.defer="Evaluador" name="Evaluador" id="Evaluador" required>
                                        <option value="">Seleccionar una opción </option>
-                                       <option value="Walter Fuentes">Walter Fuentes</option>
+                                       {{--  <option value="Walter Fuentes">Walter Fuentes</option>  --}}
                                        <option value="Kevin Siñalin">Kevin Siñalin</option>
                                        <option value="Evelyn Ganan">Evelyn Ganan</option>
                                     </select>
@@ -72,7 +72,7 @@
                                 </div>
                             </div>
 
-                               @if (!is_null($this->Infor_ph))
+                              @if (!is_null($this->Infor_ph))
                               <div x-data="{provedoruio:'null'}">
                                 <div class="col-sm-12 col-md-4" x-show="textselect == 'Bodega Uio'">
                                     <div class="mb-3">
@@ -89,14 +89,11 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="col-sm-12 col-md-4" x-show="textselect == 'Bodega Uio' && provedoruio == 'Estibadores A.B' || provedoruio == 'Logiktel'">
+                                <div class="col-sm-12 col-md-4" x-show="textselect == 'Bodega Uio'&& provedoruio == 'Estibadores A.B' || provedoruio == 'Logiktel'">
                                     <div class="mb-3">
                                     <label for="Supervisores" class="form-label fs-6 text-lead-500">Supervisor:</label>
                                     <select class="form-control rounded @error('Supervisores') is-invalid @enderror" wire:model.defer="Supervisores" name="Supervisores" id="Supervisores" required>
                                         <option value="">Seleccionar una opción</option>
-                                        {{-- @foreach ($supervisores as $supervisor )
-                                           <option value="{{$supervisor->id}}">{{$supervisor->name}} {{$supervisor->lastname}}</option>
-                                       @endforeach --}}
                                        <option value="Lenin Jeison Itaz Chango">Lenin Jeison Itaz Chango</option>
                                     </select>
                                         @error('Supervisores')
@@ -111,11 +108,9 @@
                                     <label for="Supervisores" class="form-label fs-6 text-lead-500">Supervisor:</label>
                                     <select class="form-control rounded @error('Supervisores') is-invalid @enderror" wire:model.defer="Supervisores" name="Supervisores" id="Supervisores" required>
                                         <option value="">Seleccionar una opción</option>
-                                        {{-- @foreach ($supervisores as $supervisor )
-                                           <option value="{{$supervisor->id}}">{{$supervisor->name}} {{$supervisor->lastname}}</option>
-                                       @endforeach --}}
+                                        
                                        <option value="Byron Villacreces">Byron Villacreces</option>
-                                       {{-- <option value="Abel Montes">Abel Montes</option> --}}
+                                       
                                     </select>
                                         @error('Supervisores')
                                             <small id="SupervisoreshelpId"
@@ -195,7 +190,7 @@
 
                             </div>
                         </div>
-                            @else
+                             @else
 
                             <div class="col-sm-12 col-md-4 pb-3">
                                 <div class="pt-4">
@@ -218,13 +213,11 @@
                                 <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Puntos a Evaluar</legend>
                         <div class="row pt-4">
 
-                            {{-- <div x-data="{
-                                textselect:'null'
-                                }"> --}}
+                            
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
 
-                                <label for="" class="form-label text-dark">Uniforme completo y limpio (ambiente seco, refrigerado o congelado).</label>
+                                <label for="" class="form-label text-dark">Uniforme completo y limpio.</label>
                             </div>
                                </div>
 
@@ -257,20 +250,7 @@
                                     </div>
                                     </div>
 
-                                    {{-- <div class="col-sm-12 col-md-2 "  x-show="textselect== 1 || textselect == 0">
-                                        <div class="mb-3">
-                                            <input type="date" class="form-control rounded @error('uc2') is-invalid @enderror" wire:model.defer="uc3">
-                                            @error('uc3')
-                                            <small id="uc3helpId"
-                                                class="form-text text-muted invalid-feedback">{{ $message }}</small>
-                                            @enderror
-                                       </div>
-                                        </div> --}}
-                               {{-- </div>
-
-                               <div x-data="{
-                                textselect: 'null'
-                                }"> --}}
+                                   
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
                                 <label for="almacen" class="form-label text-dark">Botas limpias, en buen estado y cordones atados.</label>
@@ -306,20 +286,7 @@
                                    </div>
                                     </div>
 
-                                    {{-- <div class="col-sm-12 col-md-2"  x-show="textselect== 1 || textselect == 0">
-                                        <div class="mb-3">
-                                            <input type="date" class="form-control rounded @error('bl3') is-invalid @enderror" wire:model.defer="bl3">
-                                            @error('bl3')
-                                           <small id="bl3helpId"
-                                           class="form-text text-muted invalid-feedback">{{ $message }}</small>
-                                           @enderror
-                                       </div>
-                                        </div> --}}
-                               {{-- </div>
-
-                               <div x-data="{
-                                textselect: 'null'
-                                }"> --}}
+                                    
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
                                 <label for="almacen" class="form-label text-dark">Casco limpio, en buen estado y con nombre y apellido.</label>
@@ -353,16 +320,7 @@
                                    </div>
                                     </div>
 
-                                    {{-- <div class="col-sm-12 col-md-2" x-show="textselect == 1 || textselect == 0">
-                                        <div class="mb-3">
-                                            <input type="date" class="form-control rounded" wire:model.defer="cl3">
-                                       </div>
-                                        </div> --}}
-                               {{-- </div>
-
-                               <div x-data="{
-                                textselect: 'null'
-                                }"> --}}
+                                 
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
                                 <label for="almacen" class="form-label text-dark">No usa accesorios (reloj, cadena, anillo, pulsera, etc.).</label>
@@ -371,7 +329,7 @@
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('pna') is-invalid @enderror" wire:model.defer="pna" name="" id="pna" required>
+                                    <select class="form-control @error('pna') is-invalid @enderror" wire:model.defer="pna" name="pna" id="pna" required>
                                         <option value="null">Seleccionar una opción</option>
                                          @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -397,16 +355,7 @@
                                    </div>
                                     </div>
 
-                                    {{-- <div class="col-sm-12 col-md-2"  x-show="textselect == 1 || textselect == 0">
-                                        <div class="mb-3">
-                                            <input type="date" class="form-control rounded" wire:model.defer="na3">
-                                       </div>
-                                        </div> --}}
-                               {{-- </div>
-
-                               <div x-data="{
-                                textselect: 'null'
-                                }"> --}}
+                                    
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
                                 <label for="almacen" class="form-label text-dark">Cabello Correctamente peinado (mantiene buen aspecto).</label>
@@ -579,8 +528,6 @@
                     </div>
                   </div>
                 <div class="modal-footer">
-                    {{-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> --}}
-                    {{-- <button type="button" class="btn btn-primary">Save changes</button> --}}
                 </div>
             </div>
         </div>

@@ -35,7 +35,7 @@
                                     <table width="100%" class="pt-3 border border-dark" cellspacing="0" cellpadding="3">
                                         <tr>
                                             <td class="border border-start-0" style="font-size:12px; color:black;">
-                                                1. Uniforme completo y limpio (ambiente seco, refrigerado o congelado).
+                                                1. Uniforme completo y limpio.
                                             </td>
                                             <td class="border border-start-0" style="font-size:12px; color:black;">
                                                 4. No usa accesorios (reloj, cadena, anillo, pulsera, etc.).
@@ -57,7 +57,7 @@
                                         </tr>
                                     </table>
 
-                                    <form action="{{ route('adm.Tasks.Proveedor', [$resultado,$ids]) }}" method="post" id="confirmaction">
+                                    <form action="{{ route('adm.Tasks.Proveedor', [$resultado, $ids]) }}" method="post" id="confirmaction">
                                         {{-- @php
                                             echo $resultado;
                                         @endphp --}}
@@ -134,15 +134,11 @@
                             </div>
                             </div>
                             </form>
-                                {{-- <fieldset class="border border-2">
-                                    <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Asignar Responsable</legend>
-                                        <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Asignar Responsable</legend> --}}
-
-            </div>
-    </div>
-  </div>
-</div>
-</div>
+                     </div>
+                </div>
+             </div>
+         </div>
+      </div>
 </x-app-layout>
 {{-- @push('scripts')
 <script>

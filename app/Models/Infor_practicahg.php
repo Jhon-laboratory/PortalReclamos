@@ -9,6 +9,7 @@ class Infor_practicahg extends Model
 {
     use HasFactory;
 
+
     protected $fillable =[
         'fecha',
         'almacen',
@@ -22,16 +23,25 @@ class Infor_practicahg extends Model
     {
         return $this->hasMany(Practicahg::class,'infor_practicahg_id');
     }
+    public function Practicashgst()
+    {
+        return $this->hasOne(Practicahg::class,'infor_practicahg_id');
+    }
 
     public function PersonalRansa()
     {
         return $this->hasMany(Practicahg::class,'infor_practicahg_id')->orderBy('infor_practicahg_id', 'desc')->limit(1);
     }
 
-    public function Proveedor()
+    public function Proveedores()
     {
         return $this->hasMany(Practica_proveedore::class,'infor_practicahg_id');
     }
+
+     public function Provee()
+     {
+         return $this->hasOne(Practica_proveedore::class, 'infor_practicahg_id');
+     }
 
     public function NombreProveedor()
     {
@@ -42,5 +52,4 @@ class Infor_practicahg extends Model
     {
         return $this->hasMany(Practica_maquila::class, 'infor_practicahg_id');
     }
-
 }

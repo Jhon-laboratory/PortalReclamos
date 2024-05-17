@@ -21,12 +21,12 @@ class Produccione extends Model
 
     function Recibido()
     {
-      return $this->hasOne(Confirmacion_maquila::class,'produccione_id');
+        return $this->hasOne(Confirmacion_maquila::class, 'produccione_id');
     }
 
     function validarCampos()
     {
-       return $this->hasMany(Confirmacion_maquila::class, 'cabecera_id');
+      return $this->hasMany(Confirmacion_maquila::class, 'cabecera_id');
     }
 
     function Codigos()

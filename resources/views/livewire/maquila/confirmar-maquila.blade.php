@@ -54,7 +54,15 @@
                                     </div>
 
                                     @if ($Inf->solicitud == 'Trabajo x hora')
-
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">Picking</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                               {{ $Inf->Picking }}
+                                            </div>
+                                        </div>
+                                    </div>
                                     @else
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
@@ -107,11 +115,23 @@
                                         </div>
                                     </div>
 
+                                    @isset($Inf->otcliente)
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">OT-Cliente</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                                {{ $Inf->otcliente }}
+                                                </div>
+                                        </div>
+                                    </div>
+                                    @endisset
+
                                     @if ($Inf->solicitud == 'Trabajo x hora')
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">Solicitud</label>
+                                                class="form-label text-lead-500">Codigo a crear</label>
                                             <div class="text-orange-500 fw-bold fs-6">
                                                 {{ $Inf->solicitud }}
                                                 </div>
@@ -127,24 +147,8 @@
                                                 </div>
                                         </div>
                                     </div>
-                                    @endif
 
-                                    @isset($Inf->otcliente)
                                     <div class="col-sm-12 col-md-3">
-                                        <div class="mb-3">
-                                            <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">OT-Cliente</label>
-                                            <div class="text-orange-500 fw-bold fs-6">
-                                                {{ $Inf->otcliente }}
-                                                </div>
-                                        </div>
-                                    </div>
-                                    @endisset
-
-                                     @if ($Inf->solicitud == 'Trabajo x hora')
-
-                                     @else
-                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
                                                 class="form-label text-lead-500">Ean 13</label>
@@ -174,8 +178,8 @@
                                         </div>
                                     </div>
 
-                                     @endif
-                                 </div>
+                                    @endif
+                                </div>
                             </fieldset>
                                 <fieldset class="border border-2 mt-3">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Detalles de compomentes</legend>
@@ -213,18 +217,40 @@
                                             @endforeach
                                         </tbody>
                                         </table>
-
                                         @else
-
                                         <table class="table w-100 text-green-400">
                                             <thead>
                                                 <th>Sku</th>
                                                 <th>Descripción</th>
                                                 <th>Cantidad</th>
+                                                @if ($Inf->solicitud == 'Trabajo x hora')
+
+                                                @else
                                                 <th>Cantidad Recibida</th>
                                                 <th>Empaque</th>
+                                                @endif
                                             </thead>
                                             <tbody>
+                                            @if ($Inf->solicitud == 'Trabajo x hora')
+                                              @foreach ($Inf->Componente_infor as $Componente)
+                                                <tr>
+                                                    <td style="color: black">
+                                                     {{ $Componente->sku }}
+                                                    </td>
+                                                    <td style="color: black">
+                                                        {{ $Componente->descripcion }}
+                                                       </td>
+                                                     {{-- @if ($Componente->cantidad <> $Componente->Recibido->cantidad_confirmada) --}}
+                                                     <td style="color: black">
+                                                        {{ $Componente->cantidad }}
+                                                    </td>
+                                                     {{-- @endif --}}
+
+                                                </tr>
+                                            @endforeach
+
+                                                @else
+
                                              @foreach ($Inf->Componentes as $Component)
                                                 <tr>
                                                     <td style="color: black">
@@ -249,6 +275,7 @@
                                                     </td>
                                                 </tr>
                                             @endforeach
+                                            @endif
                                         </tbody>
                                         </table>
                                         <div class="col-sm-12 col-md-12 pb-2">
@@ -262,18 +289,18 @@
                                 </fieldset>
                                 @if (!is_null($this->valor))
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click.prevent='ActualizacionCampos' wire:loading.attr='disabled' wire:target='ActualizacionCampos' class="disabled:opacity-60" class="mt-4">Actualizar acción
+                                    <x-jet-button id="confirmaction" wire:click.prevent='ActualizacionCampos' class="mt-4">Actualizar acción
                                     </x-jet-button>
                                 </div>
                                 @else
-                                @if ($Inf->client_id == 2)
+                                @if ($Inf->solicitud == 'Trabajo x hora')
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click='DatosActividadQuala' wire:loading.attr='disabled' wire:target='DatosActividadQuala' class="disabled:opacity-60" class="mt-4">Confirmar Quala
+                                    <x-jet-button id="confirmaction" wire:click='GuardarTrabajoxhora' class="mt-4">Confirmar Acción
                                     </x-jet-button>
                                 </div>
                                 @else
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click='GuardarConfirmacion' wire:loading.attr='disabled' wire:target='GuardarConfirmacion' class="disabled:opacity-60" class="mt-4">Confirmar Acciones
+                                    <x-jet-button id="confirmaction" wire:click='GuardarConfirmacion' class="mt-4">Confirmar Acciones
                                     </x-jet-button>
                                 </div>
                                 @endif

@@ -2,15 +2,14 @@
 
 namespace App\Http\Livewire\Higiene;
 
-use App\Mail\notificarRansa;
-use App\Models\Employee;
-use App\Models\Infor_practicahg;
-use App\Models\Practicahg;
 use App\Models\User;
-use Illuminate\Validation\Rule;
+use Livewire\Component;
+use App\Models\Employee;
+use App\Models\Practicahg;
+use App\Mail\notificarRansa;
+use App\Models\Infor_practicahg;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
-use Livewire\Component;
 
 class FormularioHigiene extends Component
 {
@@ -72,39 +71,19 @@ class FormularioHigiene extends Component
 
     function Enviar()
     {
-          $hgs = DB::table('infor_practicahgs')
-         ->where('id', $this->Infor_ph->id)
-         ->update(['estado' => 2]);
-
-    //    $correosuper = Practicahg::where('infor_practicahg_id', $this->Infor_ph->id)->get();
-    //      foreach ($correosuper as $supervis) {
-    //         $this->correos[] = $supervis->Supervisor->email;
-    //          }
-        //dd(array_unique($this->correos));
-
-        // Mail::to(array_unique($this->correos))->send(New notificarRansa);
+        $hgs = DB::table('infor_practicahgs')
+       ->where('id', $this->Infor_ph->id)
+       ->update(['estado' => 2]);
 
        $this->emit('alert','Muchas gracias, el correo te llegara en cual quiere momento.');
 
+           $correosuper = Practicahg::where('infor_practicahg_id', $this->Infor_ph->id)->get();
+           foreach ($correosuper as $supervis) {
+               $this->correos[] = $supervis->Supervisores->email;
+           }
+           Mail::to(array_unique($this->correos))->cc(['egananr@ransa.net','RguerreroL@ransa.net','smontenegrot@ransa.net', 'ksinalina@ransa.net'])->send(new notificarRansa($this->Infor_ph));
 
-       switch ($this->Infor_ph->almacen) {
-          case 'Bodega Uio':
-             $correosuper = Practicahg::where('infor_practicahg_id', $this->Infor_ph->id)->get();
-             foreach ($correosuper as $supervis) {
-                 $this->correos[] = $supervis->Supervisor->email;
-             }
-             Mail::to(array_unique($this->correos))->cc(['smontenegrot@ransa.net'])->send(new notificarRansa($this->Infor_ph));
-              break;
-          default:
-         $correosuper = Practicahg::where('infor_practicahg_id', $this->Infor_ph->id)->get();
-         foreach ($correosuper as $supervis) {
-            $this->correos[] = $supervis->Supervisor->email;
-             }
-         // dd(array_unique($this->correos));
-
-        Mail::to(array_unique($this->correos))->cc(['smontenegrot@ransa.net'])->send(new notificarRansa($this->Infor_ph));
-              break;
-       }
+       // dd(array_unique($this->correos));
 
        return redirect()->route('adm.practica.higiene');
     }
@@ -173,22 +152,20 @@ class FormularioHigiene extends Component
 
     function mount()
     {
-
             $this->supervisoresUio = User::with('Employee')->whereHas('Employee', function($query){
-                $query->WhereIn('position_id', [3])->where('warehouse_id', 2)->where('departament_id', 1);
+                $query->WhereIn('position_id', [4])->where('warehouse_id', 2)->where('departament_id', 1);
                  })->get();
-            $this->personalUIO = Employee::where('warehouse_id', 2)->whereIn('position_id', [4])->get();
+            $this->personalUIO = Employee::where('warehouse_id', 2)->where('departament_id', 1)->whereIn('position_id', [2,3,4])->get();
 
             $this->supervisores = User::with('Employee')->whereHas('Employee', function($query){
-                $query->WhereIn('position_id', [3,1])->where('warehouse_id', 1)->where('departament_id', 1);
+                $query->WhereIn('position_id', [4])->where('warehouse_id', 1)->where('departament_id', 1);
                 })->get();
-            $this->personal = Employee::where('warehouse_id', 1)->whereIn('position_id', [3,4])->get();
-
+            $this->personal = Employee::where('warehouse_id', 1)->where('departament_id', 1)->whereIn('position_id', [2,3,4])->get();
     }
+
 
     public function render()
     {
-
         if (isset($this->Practicashg->id)){
             if ($this->Infor_ph->almacen == "Bodega Gye") {
                 $excepto = Practicahg::where('infor_practicahg_id', $this->Infor_ph->id)->get();
@@ -198,18 +175,18 @@ class FormularioHigiene extends Component
 
            $consulta = $consultas;
 
-           $this->personal = DB::table('employees')->where('warehouse_id', 1)->whereNotIn('id', $consulta)->where(function ($query){$query->whereIn('position_id', [3,4]);})->get();
+           $this->personal = DB::table('employees')->where('warehouse_id', 1)->WhereNotIn('id', $consulta)->where(function($query){ $query->whereIn('position_id', [2,3,4])->where('departament_id', 1);})->get();
 
             }if($this->Infor_ph->almacen == "Bodega Uio"){
 
             $exceptoUio = Practicahg::where('infor_practicahg_id', $this->Infor_ph->id)->get();
-            foreach ($exceptoUio as $exceptos) {
-              $consultas[] = $exceptos->employee_id;
+            foreach ($exceptoUio as $exceptosuio) {
+              $consultasuio[] = $exceptosuio->employee_id;
              }
 
-            $consultar = $consultas;
+            $consultar = $consultasuio;
 
-            $this->personalUIO = DB::table('employees')->where('warehouse_id', 2)->whereIn('position_id', [4])->whereNotIn('id', $consultar)->get();
+            $this->personalUIO = DB::table('employees')->where('warehouse_id', 2)->WhereNotIn('id', $consultar)->where(function($query){ $query->whereIn('position_id', [2,3,4])->where('departament_id', 1);})->get();
 
          }
         }
@@ -217,6 +194,4 @@ class FormularioHigiene extends Component
 
         return view('livewire.higiene.formulario-higiene');
     }
-
-
 }

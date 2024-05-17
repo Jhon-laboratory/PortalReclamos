@@ -39,14 +39,9 @@ class Practicahg extends Model
         'ul3',
     ];
 
-   public function Supervisor()
+   public function Supervisores()
     {
-        return $this->hasOne(User::class,'id','user_id');
-    }
-
-    public function Supervisores()
-    {
-        return $this->belongsTo(User::class,'user_id');
+        return $this->hasOne(User::class, 'id','user_id');
     }
 
    public function Personal()
@@ -54,8 +49,8 @@ class Practicahg extends Model
        return $this->hasOne(Employee::class,'id','employee_id');
     }
 
-    public function Personales()
+    public function Supervisor()
     {
-        return $this->hasMany(Employee::class, 'employee_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

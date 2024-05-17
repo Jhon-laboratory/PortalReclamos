@@ -14,6 +14,7 @@ class Data_logisticaController extends Controller
      */
     public function index()
     {
+        //
         $Datas = Data_logistica::all();
 
         return view('adm.data_logistica.index', compact('Datas'));
@@ -38,6 +39,7 @@ class Data_logisticaController extends Controller
      */
     public function store(Request $request)
     {
+        //
         $validated = $request->validate([
             'sku_quala' => 'required|unique:App\Models\Data_logistica,sku_quala',
             'sku_unilever' => 'required',
@@ -88,7 +90,7 @@ class Data_logisticaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Data_logistica $data_logistica)
+    public function show($id)
     {
         //
     }
@@ -100,7 +102,7 @@ class Data_logisticaController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function edit(Data_logistica $data_logistica)
-    {
+    { 
         //
         return view('adm.data_logistica.edit', compact('data_logistica'));
     }
@@ -114,6 +116,7 @@ class Data_logisticaController extends Controller
      */
     public function update(Request $request, Data_logistica $data_logistica)
     {
+        //
         $validated = $request->validate([
             'sku_quala' => 'required',
             'sku_unilever' => 'required',
@@ -131,7 +134,7 @@ class Data_logisticaController extends Controller
             'cajas_estibas' => 'required',
             'fecha_actualizacion' => 'required',
             'origen' => 'required',
-            'observacion' => 'required',
+            'observacion' => '',
 
         ]);
 

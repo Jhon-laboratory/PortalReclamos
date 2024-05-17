@@ -2,14 +2,17 @@
 <div class="row">
 <div class="container pt-5 d-flex justify-content-center mb-5">
   <div class="border rounded shadow p-3 col-md-6">
+     <div class="rounded float-end pb-3">
+         <img src="{{asset('img/LOGO_RANSA_2.png')}}" width="200" alt="{{'Imagen del logo'}}">
+      </div>
   <div class="border-bottom shadow-sm pb-4 pt-2 text-white" style="background:#009A3F">
     <div class=" pt-5 px-5 ">
       <h1><P> Queremos mejorar tu experiencia de servicio.
         Déjanos tu reclamo, consulta, sugerencia o felicitación.</P></h1>
     </div>
   </div>
-  <form wire:submit.prevent='RegistarReclamo' class="form-control">
-    @csrf
+  <form wire:submit.prevent='RegistarReclamo' class="form-control" enctype="multipart/form-data">
+  @csrf
     <div >
       <dt class="text-success">Identificacion del cliente</dt>
       <br>
@@ -42,7 +45,7 @@
 
       <div class="mb-3">
         <label for="Empresa" class="form-label">Empresa o Razon social a lo que pertenece*</label>
-        <input type="text" class="form-control @error('Empresa') is-invalid @enderror" id="Empresa" wire:model="Empresa" :value="old('Empresa')" >
+        <input type="text" class="form-control @error('Empresa') is-invalid @enderror" id="Empresa" placeholder="No se permite caracteres especiales con (.,-,*,[],())" wire:model="Empresa" :value="old('Empresa')" >
         @error('Empresa')
         <small id="EmpresahelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
         @enderror
@@ -67,7 +70,7 @@
             <option>--Seleccionar--</option>
             @if(!is_null($sedes))
             @foreach ($sedes as $sede )
-            <option value="{{$sede->id}}" >{{$sede->sede}}</option>
+            <option value="{{$sede->id}}" >{{$sede->name}}</option>
             @endforeach
             @endif
         </select>
@@ -92,8 +95,8 @@
       </div>
 
       <div class="mb-3">
-        <label for="servicio" class="form-label">Sub-Servicio afectado*</label>
-        <select class="form-select @error('sub_servicio') is-invalid @enderror" id="servicio" wire:model="sub_servicio" :value="old('sub_servicio')">
+        <label for="servicios" class="form-label">Sub-Servicio afectado*</label>
+        <select class="form-select @error('sub_servicio') is-invalid @enderror" id="servicios" wire:model="sub_servicio" :value="old('sub_servicio')">
             <option>--Seleccionar--</option>
             @if(!is_null($adicionals))
             @foreach ($adicionals as $adicional )
@@ -143,33 +146,34 @@
         <small id="descripcionhelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
       @enderror
       </div>
-    @if (session()->has('mensaje'))
+
+      @if (session()->has('mensaje'))
      <div>
       {{session('mensaje')}}
       </div>
     @else
-    <div class="mb-3">
-      <label for="imagen" class="form-label">Por favor adjuntar evidencia si existe algun soporte de la novedad reportada.</label>
-      <input type="file" class="form-control @error('imagen') is-invalid @enderror" id="imagen" wire:model="imagen" accept=".jpeg,.png,.jpg">
-      @error('imagen')
-        <small id="imagenhelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
-      @enderror
-    </div>
-    @endif
-    <div class="card" style="width: 20rem;">
-       @if($imagen)
-      Preview Imagen:
-      <img src="{{ $imagen->temporaryUrl() }}" class="card-img-top">
-      @else
-      <p>No se acepto otro tipo de archivo que no sea extenciones imagenes como .jpeg,.png,.jpg</P>
-     @endif
-    </div>
-
-      {{-- <input type="text" name="codigo" value=""> --}}
-      <div class="d-grid col-5 mx-auto mt-4">
-        <x-jet-button  wire:loading.attr='disabled' wire:target='RegistarReclamo' class="disabled:opacity-60"> Enviar </x-jet-button>
+      <div class="mb-3">
+        <label for="imagen" class="form-label">Por favor adjuntar evidencia si existe algun soporte de la novedad reportada. ejemplo (.jpeg,.png,.jpg,.svg)</label>
+        <input type="file" class="form-control @error('imagen') is-invalid @enderror" id="imagen" wire:model="imagen" accept=".jpeg,.png,.jpg,.svg">
         </div>
-  </form>
+        @error('imagen')
+        <small id="imagenhelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
+        @enderror
+    @endif
+
+        @if ($imagen)
+        <div class="card" style="width: 20rem;">
+        Preview Imagen:
+        <img src="{{ $imagen->temporaryUrl() }}" class="card-img-top">
+        </div>
+       @endif
+
+
+
+      <div class="d-grid col-5 mx-auto mt-4">
+        <button type="submit" class="btn btn-success" wire:loading.attr='disabled' wire:target='RegistarReclamo' class="disabled:opacity-60"> Enviar </button>
+        </div>
+    </form>
 </div>
 </div>
 </div>

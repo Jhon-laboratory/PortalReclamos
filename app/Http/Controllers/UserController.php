@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Employee;
 use App\Models\Client;
 use App\Models\Supplier;
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 use DataTables;
 use Illuminate\Support\Facades\Validator;
@@ -32,7 +33,11 @@ class UserController extends Controller
      */
     public function create()
     {
-        $employees = Employee::all();
+        $employees = Employee::select('employees.*')
+        ->join('warehouses as w', 'employees.warehouse_id', '=', 'w.id')
+        ->join('cities as c', 'w.city_id', '=', 'c.id')
+        ->join('countries as cu', 'c.country_id', '=', 'cu.id')
+        ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)->get();
         $clients = Client::all();
         $suppliers = Supplier::all();
         $roles = Role::all();
@@ -126,13 +131,8 @@ class UserController extends Controller
 
     public function getData()
     {
-        $users = User::select('users.id', 'users.name', 'users.email', 'users.created_at', 'users.updated_at')
-        ->join('employees as e', 'users.userable_id', '=', 'e.id')
-        ->join('clients as cl', 'users.userable_id', '=', 'cl.id')
-        ->join('warehouses as w', 'e.warehouse_id', '=', 'w.id')
-        ->join('cities as c', 'w.city_id', '=', 'c.id')
-        ->join('countries as cu', 'c.country_id', '=', 'cu.id')
-        ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)->get();
+        $users = Usuario::select('id', 'name', 'email', 'created_at', 'updated_at')
+        ->where('country', auth()->user()->Employee->warehouse->city->country->id)->get();
         return DataTables::of($users)->make(true);
     }
 }

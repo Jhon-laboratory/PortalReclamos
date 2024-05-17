@@ -15,10 +15,13 @@ class Detalle_causalController extends Controller
      */
     public function index()
     {
-        //
-        $detalles = Detalle_causal::all();
+        //se hace el select de todo los datos y se compacta la variable donde contiene el dato.
 
-        return view('adm.detalle_causal.index', compact('detalles'));
+        $detalles = Detalle_causal::with('causal_general')->wherehas('causal_general', function($query){
+        $query->where('country_id', auth()->user()->Employee->warehouse->city->country->id);
+        })->get();
+
+        return view('adm.Detalle_causal.index', compact('detalles'));
     }
 
     /**
@@ -28,10 +31,11 @@ class Detalle_causalController extends Controller
      */
     public function create()
     {
-        //
-        $generals = Causal_general::all();
+        //Se hace la consulta de todo los datos y lo compacta en la variable para llenar el select.
 
-        return view('adm.detalle_causal.create', compact('generals'));
+        $generals = Causal_general::where('country_id', auth()->user()->Employee->warehouse->city->country->id)->get();
+
+        return view('adm.Detalle_causal.create', compact('generals'));
     }
 
     /**
@@ -42,7 +46,8 @@ class Detalle_causalController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        //El metodo store te hace validacion de los campos requerido y se registra los datos a la base y redirecciona al index.
+
         $validated = $request->validate([
             'name' => 'required|unique:App\Models\Detalle_causal,name',
             'General' => 'required',
@@ -53,6 +58,7 @@ class Detalle_causalController extends Controller
             'causal_general_id' => $request->General,
         ]);
         return redirect()->route('adm.Detalle.index');
+
     }
 
     /**
@@ -63,7 +69,7 @@ class Detalle_causalController extends Controller
      */
     public function show(Detalle_causal $Detalle_causal)
     {
-        //
+        //aqui define el modelo con estan todo los datos.
     }
 
     /**

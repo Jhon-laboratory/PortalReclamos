@@ -29,5 +29,4 @@ class Check_muestreo extends Model
         'vd9',
     ];
 
-    
 }

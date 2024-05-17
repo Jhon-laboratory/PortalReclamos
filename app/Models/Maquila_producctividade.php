@@ -9,6 +9,8 @@ class Maquila_producctividade extends Model
 {
     use HasFactory;
 
+    protected $dates = ['hora_inicio', 'hora_pausa', 'hora_reinicio', 'hora_fin'];
+
     protected $fillable = [
         'cabecera_id',
         'programacione_id',

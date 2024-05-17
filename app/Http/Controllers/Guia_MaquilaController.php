@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Cabecera;
 use App\Models\Guia_remicion;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use PDF;
 
@@ -18,22 +17,10 @@ class Guia_MaquilaController extends Controller
      */
     public function index()
     {
-        //dd(auth()->user()->Employee->clients);
-        // foreach (auth()->user()->Employee->clients as $ids) {
-        //   $client_id[] = $ids->id;
-        // }
-        // dd($client_id);
-       $Cabeceras = Guia_remicion::whereIn('estado', [1,2,4])->orWhereIn('estado_maquila', [1,2])->with('Cabecera', function($query){
-        foreach (auth()->user()->Employee->clients as $ids) {
-            $client_id[] = $ids->id;
-          }
-        $query->whereIn('client_id', $client_id);})->get();
-    //   foreach ($Cabeceras as $Cabe) {
-    //     $ot[] = $Cabe->Cabecera;
-    //   }
-    //     dd($ot);
+        //
+       $Cabecera = Guia_remicion::whereIn('estado', [1,2,4])->get();
 
-       return view('modulos.Guias_Maquila.index', compact('Cabeceras'));
+       return view('modulos.Guias_Maquila.index', compact('Cabecera'));
     }
 
     /**
@@ -44,7 +31,7 @@ class Guia_MaquilaController extends Controller
     public function ConfirmaOperacion($id)
     {
       $Maquila = Cabecera::find(decrypt($id));
-    //   $Avance = Guia_remicion::where('cabecera_id', decrypt($id))->get();
+      $Avance = Guia_remicion::where('cabecera_id', decrypt($id))->get();
       return view('modulos.Maquila_confirmacion.confirmaOperacion', compact('Maquila'));
     }
      /**
@@ -85,6 +72,13 @@ class Guia_MaquilaController extends Controller
     public function InformeAvance($id)
     {
         $ia = Cabecera::find(decrypt($id));
+        // foreach ($ia->Componente_infor as $value) {
+        //     foreach ($value->Tarifarios as  $values) {
+        //         $valor[] = $values->actividad;
+        //     }
+
+        // }
+        // dd($valor);
 
         $ipdf = PDF::loadView('pdf.InformeAvance', compact('ia'));
 
@@ -147,7 +141,36 @@ class Guia_MaquilaController extends Controller
      */
     public function edit($id)
     {
-        //
+        $solicitud = Cabecera::find(decrypt($id));
+
+        return view('modulos.Listado_avanceMaquila.cierre', compact('solicitud'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function CerrarActividad(Request $request,$id)
+    {
+        $validated = $request->validate([
+        'argumento' => 'required',
+        'imagen'=> 'image|mimes:png,jpg|nullable'
+        ]);
+
+        if (!is_null($request->imagen)) {
+        $Imagenes = $request->imagen->store('public/Sustento');
+        $validated['imagen'] = str_replace('public/Sustento/',' ', $Imagenes);
+        }
+
+       $Cierre = DB::table('cabeceras')
+       ->where('id', $id)
+       ->update(['sustento_cierre'=> $request->argumento,
+       'imagen_sustento'=> $validated['imagen'],
+       'estado' => 5]);
+
+       return redirect()->route('adm.Cierre.informe');
     }
 
     /**

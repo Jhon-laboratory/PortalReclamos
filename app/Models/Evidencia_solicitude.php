@@ -9,11 +9,11 @@ class Evidencia_solicitude extends Model
 {
     use HasFactory;
 
+    // Se define los campos que se va guardar en la base.
     protected $fillable =[
      
-       'solicitude_id',
-       'name', 
-
-    ];
-
+        'solicitude_id',
+        'name', 
+ 
+     ]; 
 }

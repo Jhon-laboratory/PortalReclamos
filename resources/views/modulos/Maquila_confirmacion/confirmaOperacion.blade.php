@@ -53,6 +53,17 @@
                                         </div>
                                     </div>
 
+                                    @if ($Maquila->solicitud == 'Trabajo x hora')
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">Orden Infor</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                               {{ $Maquila->Picking}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @else
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -62,6 +73,8 @@
                                             </div>
                                         </div>
                                     </div>
+                                    @endif
+
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -90,6 +103,18 @@
                                         </div>
                                     </div>
 
+                                    @isset($Maquila->otcliente)
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">OT-Cliente</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                                {{ $Maquila->otcliente }}
+                                                </div>
+                                        </div>
+                                    </div>
+                                    @endisset
+
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -102,6 +127,17 @@
                                         </div>
                                     </div>
 
+                                    @if ($Maquila->solicitud == 'Trabajo x hora')
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">Solicitud</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                                {{ $Maquila->solicitud }}
+                                                </div>
+                                        </div>
+                                    </div>
+                                    @else
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -111,18 +147,6 @@
                                                 </div>
                                         </div>
                                     </div>
-
-                                    @isset($Maquila->otcliente)
-                                    <div class="col-sm-12 col-md-3">
-                                        <div class="mb-3">
-                                            <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">OT-Cliente</label>
-                                            <div class="text-orange-500 fw-bold fs-6">
-                                                {{ $Maquila->otcliente }}
-                                                </div>
-                                        </div>
-                                    </div>
-                                    @endisset
 
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
@@ -153,12 +177,10 @@
                                                 </div>
                                         </div>
                                     </div>
-                                </div>
-                            </fieldset>
-                            {{--  @if ($Maquila->Clientes->social_reason == "QUALA ECUADOR S.A.")
-                               hola es QUALA
-                            @else  --}}
 
+                                    @endif
+                                 </div>
+                                </fieldset>
                             <form action="{{ route('adm.Guias.Maquila.update', $Maquila->Guias->id) }}" method="POST">
                                 @method('PUT')
                                 @csrf
@@ -202,7 +224,6 @@
                                     </x-jet-button>
                                 </div>
                             </form>
-                            {{--  @endif  --}}
                             </div>
         </div>
     </div>

@@ -9,7 +9,7 @@ class Chcklt_areamaquila extends Model
 {
     use HasFactory;
 
- protected $fillable =[
+    protected $fillable =[
         'info_checklist_id',
         'seco_frio_id',
         'pasillo_id',

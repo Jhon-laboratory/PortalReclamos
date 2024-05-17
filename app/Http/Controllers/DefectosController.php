@@ -15,6 +15,7 @@ class DefectosController extends Controller
      */
     public function index()
     {
+        //
         $Defectos = Defecto::all();
        return view('adm.Defectos.index', compact('Defectos'));
     }
@@ -26,6 +27,7 @@ class DefectosController extends Controller
      */
     public function create()
     {
+        //
         $matrices = Matriz_defecto::all();
         return view('adm.Defectos.create', compact('matrices'));
     }
@@ -38,20 +40,21 @@ class DefectosController extends Controller
      */
     public function store(Request $request)
     {
+        //
         $validar = $request->validate([
-         'matriz'=>'required',
-         'defecto'=>'required',
-         'descripcion'=>'required',
-         'clasificacion'=>'required'
-        ]);
-        $Defectos = Defecto::create([
-            'matriz_defecto_id'=>$validar['matriz'],
-            'defectos' =>$validar['defecto'],
-            'descripcion'=>$validar['descripcion'],
-            'clasificacion'=>$validar['clasificacion'],
-        ]);
-
-        return redirect()->route('adm.Defectos.index');
+            'matriz'=>'required',
+            'defecto'=>'required',
+            'descripcion'=>'required',
+            'clasificacion'=>'required'
+           ]);
+           $Defectos = Defecto::create([
+               'matriz_defecto_id'=>$validar['matriz'],
+               'defectos' =>$validar['defecto'],
+               'descripcion'=>$validar['descripcion'],
+               'clasificacion'=>$validar['clasificacion'],
+           ]);
+   
+           return redirect()->route('adm.Defectos.index');
     }
 
     /**

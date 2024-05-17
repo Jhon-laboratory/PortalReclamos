@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Chcklt_bodegayperimetro extends Model
 {
     use HasFactory;
+
     protected $fillable =[
         'info_checklist_id',
         'seco_frio_id',

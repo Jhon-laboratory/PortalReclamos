@@ -44,7 +44,7 @@
                                     <label for="Evaluador" class="form-label fs-6 text-lead-500">Evaluador:</label>
                                     <select class="form-control rounded @error('Evaluador') is-invalid @enderror" wire:model.defer="Evaluador" name="Evaluador" id="Evaluador">
                                        <option value="">Seleccionar una opción </option>
-                                       <option value="Walter Fuentes">Walter Fuentes</option>
+                                       {{--  <option value="Walter Fuentes">Pasan</option>  --}}
                                        <option value="Kevin Siñalin">Kevin Siñalin</option>
                                        <option value="Evelyn Ganan">Evelyn Ganan</option>
                                     </select>
@@ -133,7 +133,7 @@
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
 
-                                <label for="" class="form-label text-dark">Uniforme completo y limpio (ambiente seco, refrigerado o congelado).</label>
+                                <label for="" class="form-label text-dark">1. Uniforme completo y limpio.</label>
                             </div>
                                </div>
 
@@ -180,13 +180,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">Cabello correctamente peinado.</label>
+                                <label for="almacen" class="form-label text-dark">2. Cabello recogido y/o amarrado.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mbl') is-invalid @enderror" wire:model.defer="mbl" name="mbl" id="mbl">
+                                    <select class="form-control @error('mbl') is-invalid @enderror" wire:model.defer="mbl" name="mbl" id="mbl" required>
                                         <option value="null">Seleccionar una opción</option>
                                         @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -227,13 +227,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">Uso correcto de cofia.</label>
+                                <label for="almacen" class="form-label text-dark">3. Uso correcto de cofia.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mcl') is-invalid @enderror" wire:model.defer="mcl" name="mcl" id="mcl">
+                                    <select class="form-control @error('mcl') is-invalid @enderror" wire:model.defer="mcl" name="mcl" id="mcl" required>
                                         <option value="null">Seleccionar una opción</option>
                                          @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -270,13 +270,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">Uñas cortas, limpias y sin esmalte.</label>
+                                <label for="almacen" class="form-label text-dark">4. Uñas cortas, limpias y sin esmalte.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mna') is-invalid @enderror" wire:model.defer="mna" name="mna" id="mna">
+                                    <select class="form-control @error('mna') is-invalid @enderror" wire:model.defer="mna" name="mna" id="mna" required>
                                         <option value="null">Seleccionar una opción</option>
                                          @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -313,13 +313,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">Botas limpias y lustrada.</label>
+                                <label for="almacen" class="form-label text-dark">5. Botas limpias.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mcp') is-invalid @enderror" wire:model.defer="mcp" name="mcp" id="mcp">
+                                    <select class="form-control @error('mcp') is-invalid @enderror" wire:model.defer="mcp" name="mcp" id="mcp" required>
                                         <option value="null">Seleccionar una opción</option>
                                         @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -356,13 +356,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">Rosotro sin maquillaje.</label>
+                                <label for="almacen" class="form-label text-dark">6. Rosotro sin maquillaje.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mul') is-invalid @enderror" wire:model.defer="mul" name="mul" id="mul">
+                                    <select class="form-control @error('mul') is-invalid @enderror" wire:model.defer="mul" name="mul" id="mul" required>
                                         <option value="null">Seleccionar una opción</option>
                                          @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -400,13 +400,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">No usa perfume.</label>
+                                <label for="almacen" class="form-label text-dark">7. No usa perfume.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mnp') is-invalid @enderror" wire:model.defer="mnp" name="mnp" id="mnp">
+                                    <select class="form-control @error('mnp') is-invalid @enderror" wire:model.defer="mnp" name="mnp" id="mnp" required>
                                         <option value="null">Seleccionar una opción</option>
                                          @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -445,13 +445,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">Manos limpias y sin heridas.</label>
+                                <label for="almacen" class="form-label text-dark">8. Manos limpias y sin heridas.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mml') is-invalid @enderror" wire:model.defer="mml" name="mml" id="mml">
+                                    <select class="form-control @error('mml') is-invalid @enderror" wire:model.defer="mml" name="mml" id="mml" required>
                                         <option value="null">Seleccionar una opción</option>
                                          @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -489,13 +489,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">No usa accesorios (aretes, cadenas, anillo, etc).</label>
+                                <label for="almacen" class="form-label text-dark">9. No usa accesorios (aretes, cadenas, anillo, etc).</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mnaa') is-invalid @enderror" wire:model.defer="mnaa" name="mnaa" id="mnaa">
+                                    <select class="form-control @error('mnaa') is-invalid @enderror" wire:model.defer="mnaa" name="mnaa" id="mnaa" required>
                                         <option value="null">Seleccionar una opción</option>
                                          @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -533,13 +533,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">Uniforme en buen estado.</label>
+                                <label for="almacen" class="form-label text-dark">10. Uniforme en buen estado.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mub') is-invalid @enderror" wire:model.defer="mub" name="mub" id="mub">
+                                    <select class="form-control @error('mub') is-invalid @enderror" wire:model.defer="mub" name="mub" id="mub" required>
                                         <option value="null">Seleccionar una opción</option>
                                         @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -577,13 +577,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">Casco/cofia en buen estado.</label>
+                                <label for="almacen" class="form-label text-dark">11. Casco/cofia en buen estado.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mcb') is-invalid @enderror" wire:model.defer="mcb" name="mcb" id="mcb">
+                                    <select class="form-control @error('mcb') is-invalid @enderror" wire:model.defer="mcb" name="mcb" id="mcb" required>
                                         <option value="null">Seleccionar una opción</option>
                                          @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -622,13 +622,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">Botas en buen estado.</label>
+                                <label for="almacen" class="form-label text-dark">12. Botas en buen estado.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mbe') is-invalid @enderror" wire:model.defer="mbe" name="mbe" id="mbe">
+                                    <select class="form-control @error('mbe') is-invalid @enderror" wire:model.defer="mbe" name="mbe" id="mbe" required>
                                         <option value="null">Seleccionar una opción</option>
                                          @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -666,13 +666,13 @@
                                 }"> --}}
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
-                                <label for="almacen" class="form-label text-dark">Hace uso de guantes cuando corresponda.</label>
+                                <label for="almacen" class="form-label text-dark">13. Hace uso de guantes cuando corresponda.</label>
                             </div>
                                </div>
 
                                <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
-                                    <select class="form-control @error('mhg') is-invalid @enderror" wire:model.defer="mhg" name="mhg" id="mhg">
+                                    <select class="form-control @error('mhg') is-invalid @enderror" wire:model.defer="mhg" name="mhg" id="mhg" required>
                                         <option value="null">Seleccionar una opción</option>
                                          @if (!is_null($this->Infor_ph))
                                         <option value="2">Cumple</option>
@@ -698,7 +698,7 @@
                                     </div>
 
                                     <div class="col-sm-12 pb-2">
-                                        <label class="form-label text-orange-500">Observaciones:</label>
+                                        <label class="form-label text-orange-500">Actividad que está realizando*:</label>
                                         <textarea name="" wire:model='Observa' id="" class="form-control"></textarea>
                                     </div>
 
@@ -798,8 +798,6 @@
                     </div>
                   </div>
                 <div class="modal-footer">
-                    {{-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> --}}
-                    {{-- <button type="button" class="btn btn-primary">Save changes</button> --}}
                 </div>
             </div>
         </div>

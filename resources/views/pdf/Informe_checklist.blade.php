@@ -253,15 +253,20 @@
   </td>
  </tr>
 
-    <tr>
     @if ($pdf->almacen == 'Bodega Gye')
+    <tr>
     @isset($total7)
     <td colspan="3" class="border-0" style="font-size:11px;">11. El POP se encuentra almacenado dentro de cajas y sin acumulación de polvo.</td>
     @endisset
     @else
+    @if ($pdf->check_seco[0]['bs11'] == null)
+
+    @else
     <td colspan="3" class="border-0" style="font-size:11px;">11. No existen vigan en mal estado (golpeadas o deformadas).</td>
     @endif
-    </tr>
+</tr>
+    @endif
+
 
   </table>
   <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3">
@@ -329,9 +334,13 @@
             <td align="center" class="border border-dark" style="font-size:12px;">
                 {{$Seco->bs10}}
             </td>
+            @if ($Seco->bs11 == null)
+
+            @else
             <td align="center" class="border border-dark" style="font-size:12px;">
                 {{$Seco->bs11}}
             </td>
+            @endif
             <td align="center" class="border border-dark" style="font-size:10px;">
                 {{$Seco->Pasillos->responsables}}
             </td>
@@ -1545,7 +1554,7 @@
   <table align="center" class="text-center border border-dark">
                  @foreach ($total as $totales)
                 <tr>
-                <td class="border border-dark" style="font-size:11px; width: 250px">
+                <td class="border border-dark text-uppercase" style="font-size:11px; width: 250px">
                        {{$totales[1]}}
                 </td>
                   <td class="border border-dark" style="width: 250px">
@@ -1567,7 +1576,7 @@
 <table align="center" class="text-center border border-dark">
         @foreach ($total17 as $totalB)
        <tr>
-       <td class="border border-dark" style="font-size:11px; width: 230px">
+       <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
               {{$totalB[1]}}
        </td>
          <td class="border border-dark" style="width: 250px">
@@ -1585,7 +1594,7 @@
   <table align="center" class="text-center border border-dark">
                  @foreach ($total1 as $totale)
                 <tr>
-                <td class="border border-dark" style="font-size:11px; width: 230px">
+                <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
                        {{$totale[1]}}
                 </td>
                   <td class="border border-dark" style="width: 250px">
@@ -1603,7 +1612,7 @@
 <table align="center" class="text-center border border-dark">
     @foreach ($total8 as $totalAR)
    <tr>
-   <td class="border border-dark" style="font-size:11px; width: 230px">
+   <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
           {{$totalAR[1]}}
    </td>
      <td class="border border-dark" style="width: 250px">
@@ -1622,7 +1631,7 @@
 <table align="center" class="text-center border border-dark">
     @foreach ($total7 as $totalM)
    <tr>
-   <td class="border border-dark" style="font-size:11px; width: 230px">
+   <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
           {{$totalM[1]}}
    </td>
      <td class="border border-dark" style="width: 250px">
@@ -1641,7 +1650,7 @@
 <table align="center" class="text-center border border-dark">
     @foreach ($total9 as $totalRE)
    <tr>
-   <td class="border border-dark" style="font-size:11px; width: 230px">
+   <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
           {{$totalRE[1]}}
    </td>
      <td class="border border-dark" style="width: 250px">
@@ -1660,7 +1669,7 @@
   <table align="center" class="text-center border border-dark">
                  @foreach ($total2 as $totals)
                 <tr>
-                <td class="border border-dark" style="font-size:11px; width: 230px">
+                <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
                        {{$totals[1]}}
                 </td>
                   <td class="border border-dark" style="width: 250px">
@@ -1678,7 +1687,7 @@
     <table align="center" class="text-center border border-dark" >
                    @foreach ($total3 as $totals)
                   <tr>
-                  <td class="border border-dark" style="font-size:11px; width: 230px">
+                  <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
                          {{$totals[1]}}
                   </td>
                     <td class="border border-dark" style="width: 250px">
@@ -1697,7 +1706,7 @@
   <table align="center" class="text-center border border-dark">
                  @foreach ($total5 as $totals5)
                 <tr>
-                <td class="border border-dark" style="font-size:11px; width: 230px">
+                <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
                        {{$totals5[1]}}
                 </td>
                   <td class="border border-dark" style="width: 250px">
@@ -1721,7 +1730,7 @@
   <table align="center" class="text-center border border-dark">
                  @foreach ($total4 as $totalsan)
                 <tr>
-                <td class="border border-dark" style="font-size:11px; width: 230px">
+                <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
                        {{$totalsan[1]}}
                 </td>
                   <td class="border border-dark" style="width: 250px">
@@ -1742,7 +1751,7 @@
   <table align="center" class="text-center border border-dark">
                  @foreach ($total6 as $totals6)
                 <tr>
-                <td class="border border-dark" style="font-size:11px; width: 230px">
+                <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
                        {{$totals6[1]}}
                 </td>
                   <td class="border border-dark" style="width: 250px">
@@ -1764,7 +1773,7 @@
 
     @foreach ($Promedial as $Promediales)
    <tr>
-   <td class="border border-dark" style="font-size:11px; width: 230px">
+   <td class="border border-dark text-uppercase" style="font-size:11px; width: 230px">
           {{$Promediales[0]}}
           @php
             $contar = $contar+1;
@@ -1795,19 +1804,6 @@
         </td>
        </tr>
 </table>
-    {{-- <div class="page-break"></div>
-    <h1 class="text-center pt-3">3. Registro Fotográfico</h1>
-       <hr class="grosor"/>
-       <div class="container pt-5">
-        <div class="row">
-            <div class="col-md-12 mb-2"> --}}
-       {{-- @foreach ($pdf->imagenes as $imagen )
-            <img src="{{public_path('storage/evidencia_muestreo/').trim($imagen->name)}}" width="200" height="200" class="img-thumbnail ">
-       @endforeach --}}
-    {{-- </div>
-    </div>
-   </div> --}}
-
 
 
        <footer>

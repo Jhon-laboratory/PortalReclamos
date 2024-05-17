@@ -37,7 +37,6 @@
                                         <th>ID</th>
                                         <th>Orden de Trabajo</th>
                                         <th>N° Guia</th>
-                                        <th>Cliente</th>
                                         <th data-priority="1">Proveedor</th>
                                         <th>Fecha de la Solicitud</th>
                                         <th>Estado</th>
@@ -50,50 +49,24 @@
                                         <td>{{ $listados->id }}</td>
                                         <td> <strong>{{ $listados->Cabecera->codigo }}</strong></td>
                                         <td> <strong>{{ $listados->n_guia }}</strong></td>
-                                        <td> {{ $listados->Cabecera->Clientes->social_reason }} </td>
                                         <td>{{ $listados->Cabecera->Proveedores->social_reason }}</td>
                                         <td>{{ $listados->Cabecera->fecha }}</td>
                                         <td>
-                                        @if ($listados->Cabecera->client_id == 2)
-                                        @switch($listados->estado_maquila)
-                                        @case(2)
-                                        <span class="bg-green-500 p-1 rounded text-white">Guia de entrega Cerrado</span>
-                                        @break
-                                        {{--  @case(5)
-                                        <span class="bg-orange-500 p-1 rounded text-white">Guia de avances Cerrado</span>
-                                        @break  --}}
-                                      @default
 
-                                     @endswitch
-                                        @else
-                                        @switch($listados->estado)
-                                        @case(3)
-                                        <span class="bg-green-500 p-1 rounded text-white">Guia de entrega Cerrado</span>
-                                        @break
-                                        @case(5)
-                                        <span class="bg-orange-500 p-1 rounded text-white">Guia de avances Cerrado</span>
-                                        @break
-                                      @default
-
-                                     @endswitch
-                                        @endif
-
-                                        </td>
-                                        <td>
-                                            <div class="btn-group btn-group-sm" role="group">
-                                                @if ($listados->Cabecera->client_id == 2)
-                                                @switch($listados->estado_maquila)
-                                                @case(2)
-                                                <a href="{{ route('adm.pdf.guia.operacion', encrypt($listados->cabecera_id)) }}" target="_blank" class="btn btn-green-500 text-white border"><i class="fa fa-file-pdf"></i></a>
+                                           @switch($listados->estado)
+                                                    @case(3)
+                                                    <span class="bg-green-500 p-1 rounded text-white">Cerrado Operación - Maquila</span>
                                                     @break
-                                                    {{--  @case(5)
-                                                    <a href="{{ route('adm.Guia.confirmacion.maquila', encrypt($listados->id)) }}" target="_blank" class="btn btn-orange-500 text-white border"><i class="fa fa-file-pdf"></i></a>
-                                                    @break  --}}
-
+                                                    @case(5)
+                                                    <span class="bg-orange-500 p-1 rounded text-white">Cerrado Maquila - Operación</span>
+                                                    @break
                                                 @default
 
                                             @endswitch
-                                                @else
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+
                                                 @switch($listados->estado)
                                                     @case(3)
                                                     <a href="{{ route('adm.pdf.guia.operacion', encrypt($listados->cabecera_id)) }}" target="_blank" class="btn btn-green-500 text-white border"><i class="fa fa-file-pdf"></i></a>
@@ -105,7 +78,6 @@
                                                     @default
 
                                                 @endswitch
-                                                @endif
                                             </div>
                                         </td>
                                        </tr>

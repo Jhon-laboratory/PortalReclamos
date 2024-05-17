@@ -56,10 +56,14 @@
                                         <td>{{ $Cabecera->Proveedores->social_reason }}</td>
                                         <td>{{ $Cabecera->fecha }}</td>
                                         <td style="white-space: pre-line;">@foreach ($Cabecera->Tarifarios as $activid )
-                                            {{ $activid->actividad }}
+                                            {{ $activid->actividad }},
                                         @endforeach</td>
                                         <td>{{ $Cabecera->Clientes->social_reason }}</td>
+                                        @if ($Cabecera->solicitud == 'Trabajo x hora')
+                                         <td></td>
+                                        @else
                                         <td>{{ $Cabecera->CodigoF->codigo }}</td>
+                                        @endif
                                         <td>{{ $Cabecera->solicitud }}</td>
                                         <td>
                                             @switch($Cabecera->estado)
@@ -75,12 +79,18 @@
                                         </td>
                                         <td>
                                             <div class="btn-group btn-group-sm" role="group">
-                                                {{--  <a href="{{ route('adm.Reporte.muestreo.maquila', encrypt($Cabecera->id)) }}" class="btn btn-green-500 text-white border" target="_blank" style="font-size:11px"><i class="fa fa-file-pdf"></i> Reporte de Muestreo</a>  --}}
+                                                {{--  <a href="{{ route('adm.Reporte.muestreo.maquila', encrypt($Cabecera->id)) }}" class="btn btn-green-500 text-white border" target="_blank" ><i class="fa fa-file-pdf"></i> Reporte de Muestreo</a>  --}}
 
                                                 @switch($Cabecera->estado)
                                                     @case(4)
                                                     {{--  <a href="{{ route('adm.Maquila.Actividad', encrypt($Cabecera->id)) }}" class="btn btn-orange-500 text-white border" style="font-size:11px"><i class="fa fa-info"></i> Guias Maquila </a>  --}}
-                                                    <a href="{{ route('adm.Informe.avances.maquila', encrypt($Cabecera->id)) }}" class="btn btn-lead-500 text-white border" target="_blank" style="font-size:11px"><i class="fa fa-file-pdf"></i> Informe de Avances</a>
+                                                    <a href="{{ route('adm.Informe.avances.maquila', encrypt($Cabecera->id)) }}" class="btn btn-lead-500 text-white border" target="_blank"><i class="fa fa-file-pdf"></i> Informe de Avances</a>
+                                                    @if (auth()->user()->id == 31 || auth()->user()->id == 35)
+                                                    <a href="{{route('adm.Guias.Maquila.edit', encrypt($Cabecera->id))}}" class="btn btn-orange-500 text-white border" style="font-size:11px"><i class="fa fa-file-pdf"></i> Cierre de la actividad</a>
+                                                    <a href="" class="btn btn-green-500 text-white border" style="font-size:11px"><i class="fa fa-file-pdf"></i> Programación</a>
+                                                    @else
+
+                                                    @endif
                                                         @break
 
                                                     @default

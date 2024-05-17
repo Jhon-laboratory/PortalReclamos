@@ -2,16 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Excel;
-use DataTables;
-use App\Models\Employee;
-use Illuminate\Http\Request;
-use App\Mail\Notificationservice;
+use App\Exports\NotificationservicesExport;
 use App\Models\Notification_service;
+use App\Mail\NotificacionCierre;
+use Illuminate\Http\Request;
+use DataTables;
+use Excel;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
-use App\Exports\NotificationservicesExport;
 
 class NotificationserviceController extends Controller
 {
@@ -67,11 +66,11 @@ class NotificationserviceController extends Controller
      */
     public function edit(Notification_service $notification_service)
     {
-        if (!empty($notification_service->date_check)) {
-            abort(401);
-        } else {
+         if (!empty($notification_service->date_check)) {
+             abort(401);
+         } else {
             return view('modulos.dissatisfied_services.checkactions', compact('notification_service'));
-        }
+         }
     }
 
     /**
@@ -83,20 +82,20 @@ class NotificationserviceController extends Controller
      */
     public function update(Request $request, Notification_service $notification_service)
     {
-        $notification_service->update([
-            'user_id' => Auth::user()->id,
-            'date_check' => now(),
-            'end_observations' => $request->endobservations,
-        ]); 
+         $notification_service->update([
+              'user_id' => Auth::user()->id,
+              'date_check' => now(),
+              'end_observations' => $request->endobservations,
+         ]);
 
-        Mail::to("stevemontenegro_9@hotmail.com","smontenegrot@ransa.net")->send(new Notificationservice($notification_service));
+        Mail::to(["EGananR@ransa.net","RguerreroL@ransa.net","smontenegrot@ransa.net"])->send(new NotificacionCierre($notification_service));
 
         if ($request->file('file')) {
             foreach ($request->file('file') as $image) {
                 if ($image->extension() == 'xlsx' || $image->extension() == 'xls') {
-                    $url = $image->store('notification_service/analisis/');   
+                    $url = $image->store('notification_service/analisis/');
                 }else{
-                    $url = $image->store('notification_service');
+                    $url = $image->store('notification_service/');
                 }
                 $notification_service->attached_files()->create([
                     'name' => $image->hashName(),
@@ -104,7 +103,6 @@ class NotificationserviceController extends Controller
                     'path' => $url,
                 ]);
             }
-           
             return route('adm.dashboard');
         } else {
             return redirect()->route('adm.dashboard');
@@ -135,17 +133,17 @@ class NotificationserviceController extends Controller
     {
         return (new NotificationservicesExport($request->date_inicial, $request->date_final))->download('Notificaciones.xlsx');
     }
-
+    //Donde se manda ah llamar la tabla de lista de novedades.
     public function getData()
     {
-        
         $notification_services = Notification_service::with('client')
             ->with('user')
             ->with('employee')
             ->with('warehouse')
             ->with('dissatisfaction_service')
             ->select('notification_services.*');
-            //->where('warehouse_id', Auth::user()->warehouse());
+            // se aplica un where para que se pueda filtrar las notificaciones por Almacen.
+          // ->where('warehouse_id', Auth::user()->warehouse());
         return DataTables::eloquent($notification_services)
             ->addColumn('estados', function ($notification_service) {
                 if (!empty($notification_service->date_check)) {
@@ -153,7 +151,6 @@ class NotificationserviceController extends Controller
                 } else {
                     return '<span class="bg-lead-500 p-1 rounded text-white">Pendiente</span>';
                 }
-                
             })
             ->filterColumn('estados', function ($query, $keyword) {
                 $query->whereRaw('CONVERT(date, created_at) like ?', ["%$keyword%"]);

@@ -4,10 +4,9 @@ namespace App\Http\Controllers;
 
 use PDF;
 use App\Models\Muestreo;
+use App\Models\Evidencia_muestreo;
 use Illuminate\Http\Request;
-use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\MuestreoClienteExport;
-
 
 class MuestreoContenedorController extends Controller
 {
@@ -18,14 +17,13 @@ class MuestreoContenedorController extends Controller
      */
     public function index()
     {
-        //
         $Muestreos = Muestreo::where('estado', 2)->get();
 
-        return view('modulos.Muestreo.index', compact('Muestreos'));
+        return view('modulos.dissatisfied_services.Muestreos.index', compact('Muestreos'));
     }
 
 
-    /**
+/**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
@@ -33,7 +31,7 @@ class MuestreoContenedorController extends Controller
     public function GenerarpdfHorizontal($id)
     {
         //
-        $pdf = Muestreo::find($id);
+        $pdf = Muestreo::find(decrypt($id));
         // $imagenes = Evidencia_muestreo::find($id);
         
         $pdfs = PDF::loadView('pdf.informeHorizontal', compact('pdf'));
@@ -41,7 +39,8 @@ class MuestreoContenedorController extends Controller
         return $pdfs->setPaper('a4','landscape')->stream(strtoupper("$pdf->contenedor.pdf"));
     }
 
-     /**
+    
+    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
@@ -49,12 +48,11 @@ class MuestreoContenedorController extends Controller
     public function Generarpdf($id)
     {
         //
-         $pdf = Muestreo::find($id);
-        // $imagenes = Evidencia_muestreo::find($id);
-        
+         $pdf = Muestreo::find(decrypt($id));
+    
         $pdfs = PDF::loadView('pdf.informeVertical', compact('pdf'));
         
-        return $pdfs->stream(strtoupper("Reporte-Transporte.pdf"));
+        return $pdfs->stream(strtoupper("Reporte Transporte $pdf->contenedor.pdf"));
     }
 
 
@@ -65,7 +63,7 @@ class MuestreoContenedorController extends Controller
      */
     public function ExportarExcel($id)
     {
-        return (new MuestreoClienteExport($id))->download('Reporte Muestreo.xlsx');
+        return (new MuestreoClienteExport(decrypt($id)))->download('Reporte Muestreo.xlsx');
     }
 
     /**

@@ -18,7 +18,7 @@ class Tamano_muestraController extends Controller
         //
         $Tamaños = Tamano_muestra::all();
 
-        return view('adm.tamano_muestra.index', compact('Tamaños'));
+        return view('adm.Tamano_muestra.index', compact('Tamaños'));
     }
 
     /**
@@ -31,7 +31,7 @@ class Tamano_muestraController extends Controller
         //
         $Niveles = Niveles_estandar::all();
 
-        return view('adm.tamano_muestra.create', compact('Niveles'));
+        return view('adm.Tamano_muestra.create', compact('Niveles'));
     }
 
     /**
@@ -43,21 +43,22 @@ class Tamano_muestraController extends Controller
     public function store(Request $request)
     {
         //
+
         $validar = $request->validate([
-          'Nivel' => 'required',
-          'Estandar' => 'required',
-          'muestra' => 'required',
-          'Tamaño_lote' => 'required',
-        ]);
-
-        $Tamaño_muestra = Tamano_muestra::create([
-            'niveles_estandar_id' => $validar['Estandar'],
-            'nivel' => $validar['Nivel'],
-            'muestra' => $validar['muestra'],
-            'tamano_lote' => $validar['Tamaño_lote']
-        ]);
-
-        return redirect()->route('adm.Tamaño_muestra.index');
+            'Nivel' => 'required',
+            'Estandar' => 'required',
+            'muestra' => 'required',
+            // 'Tamaño_lote' => 'required',
+          ]);
+  
+          $Tamaño_muestra = Tamano_muestra::create([
+              'niveles_estandar_id' => $validar['Estandar'],
+              'nivel' => $validar['Nivel'],
+              'muestra' => $validar['muestra'],
+            //   'tamano_lote' => $validar['Tamaño_lote']
+          ]);
+  
+          return redirect()->route('adm.Tamaño_muestra.index');
     }
 
     /**
@@ -66,7 +67,7 @@ class Tamano_muestraController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Tamano_muestra $tamano_muestra)
+    public function show($id)
     {
         //
     }

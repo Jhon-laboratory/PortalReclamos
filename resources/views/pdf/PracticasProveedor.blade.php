@@ -149,11 +149,11 @@
 
                 <td align="left" class="border border-dark" style="font-size:12px;">
                     <strong>
-                   Solicitud:
+                   Proveedor:
                     </strong>
                 </td>
                 <td colspan="" class="border border-dark text-center" style="font-size:12px;">
-                    {{$PDFPROVEEDOR->solicitud}}
+                    {{$PDFPROVEEDOR->solicitud}} - {{$PDFPROVEEDOR->Provee->proveedor}}
                 </td>
             </tr>
     </table>
@@ -177,13 +177,15 @@
     </tr>
     <tr>
         <td class="border border-dark" style="font-size:12px;" align="center">
-            El items evaluado se cumple en su totalidad. No se evidencia incumplimiento alguno (0 hallazgos).
+            La persona evaluada presenta todos los ítems completos del parámetro.
         </td>
         <td colspan="2" class="border border-dark" style="font-size:12px;" align="center">
-            El items evaluado se cumple de forma parcial y se evidencia un bajo número de incumplimientos (1-2 hallazgos).
+            Cuando el personal evaluado necesita corregir un parámetro del item evaluado. Ejemplo:
+           (Casco limpio, en buen estado y con nombre y apellido) solo cumple con casco limpio pero 
+           el casco no tiene nombre y apellido.
         </td>
         <td class="border border-dark" style="font-size:12px;" align="center">
-            El items evaluado se cumple de forma parcial y se evidencia un número significativo de incumplimientos (3 hallazgos o más).
+            Cuando presenta un incumplimiento de alguno de los parámetros.
         </td>
     </tr>
     <tr class="cabecera " align="center">
@@ -214,10 +216,10 @@
             1. Uniforme completo y limpio (ambiente seco, refrigerado o congelado).
         </td>
         <td class="border border-start-0" style="font-size:12px;">
-            4. No usa accesorios (reloj, cadena, anillo, pulsera, etc.).
+            3. Casco limpio, en buen estado y con nombre y apellido.
         </td>
         <td class="border border-end-0" style="font-size:12px;">
-            6. Uñas cortas y limpias (aplica para personal operativo).
+            5. Cabello Correctamente peinado (mantiene buen aspecto).
         </td>
     </tr>
     <tr>
@@ -225,10 +227,10 @@
             2. Botas limpias, en buen estado y cordones atados.
         </td>
         <td class="border border-start-0" style="font-size:12px;">
-            3. Casco limpio, en buen estado y con nombre y apellido.
+            4. No usa accesorios (reloj, cadena, anillo, pulsera, etc.).
         </td>
         <td class="border border-end-0" style="font-size:12px;">
-            5. Cabello Correctamente peinado (mantiene buen aspecto).
+            6. Uñas cortas y limpias (aplica para personal operativo).
         </td>
     </tr>
 
@@ -398,14 +400,14 @@
     <td colspan="2" class="border border-dark text-center" style="font-size:13px;">
       <strong>{{$PDFsupervisor->count()}}</strong>
     </td>
-    <td rowspan="2" colspan="3" class="border border-dark cabecera text-center" style="font-size:12px;">
-        Porcentaje de cumplimiento
+    <td rowspan="1" colspan="3" class="border border-dark cabecera text-center" style="font-size:12px;">
+        Resulatdo de la evaluación
      </td>
-     <td rowspan="2" colspan="2" class="border border-dark text-center" style="font-size:12px;">
+     <td rowspan="1" colspan="2" class="border border-dark text-center" style="font-size:12px;">
       <strong>{{round($Procentaje_Total)}}%</strong>
      </td>
  </tr>
- <tr>
+ {{-- <tr>
     <td colspan="5" class="border border-dark cabecera text-center" style="font-size:12px;">
         Calificación por Porcentaje de Cumplimiento
     </td>
@@ -422,226 +424,8 @@
     @endif
     </strong>
     </td>
- </tr>
+ </tr> --}}
   </table>
-
-  {{-- <div class="page-break"></div>
-
-<table width="100%" class="pt-3 border border-dark" cellspacing="0" cellpadding="3">
-    <tr class="cabecera " align="center">
-        <td colspan="3" class="border border-dark" style="font-size:13px;"><strong>Responsable: {{$nombres}}</strong></td>
-    </tr>
-    <tr>
-        <td class="border border-start-0" style="font-size:12px;">
-            1. Uniforme completo y limpio (ambiente seco, refrigerado o congelado).
-        </td>
-        <td class="border border-start-0" style="font-size:12px;">
-            4. No usa accesorios (reloj, cadena, anillo, pulsera, etc.).
-        </td>
-        <td class="border border-end-0" style="font-size:12px;">
-            6. Uñas cortas y limpias (aplica para personal operativo).
-        </td>
-    </tr>
-    <tr>
-        <td class="border border-start-0" style="font-size:12px;">
-            2. Botas limpias, en buen estado y cordones atados.
-        </td>
-        <td class="border border-start-0" style="font-size:12px;">
-            3. Casco limpio, en buen estado y con nombre y apellido.
-        </td>
-        <td class="border border-end-0" style="font-size:12px;">
-            5. Cabello Correctamente peinado (mantiene buen aspecto).
-        </td>
-    </tr>
-
-  </table>
-  <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3">
-    <thead>
-    <tr class="cabecera" align="center">
-        <td></td>
-        <td colspan="7" class="border border-dark" style="font-size:13px;"><strong>Parámetros de evaluación</strong></td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-
-    <tr>
-        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> Personal </strong></td>
-        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 1 </strong></td>
-        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 2 </strong></td>
-        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 3 </strong></td>
-        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 4 </strong></td>
-        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 5 </strong></td>
-        <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> 6 </strong></td>
-        <td class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> % de cumplimiento</strong> </td>
-        <td class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Detalle de incumplimientos </strong></td>
-        <td class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Detalle de acciones tomadas </strong></td>
-        <td class="border border-dark cabecera" style="font-size:11px;" align="center"><strong> Verificación de cierre de acciones</strong></td>
-    </tr>
- </thead>
- <tbody>
-     @foreach ($PDFRESPONSABLE_ESTIBAS as $PDFRESPONSABLE_ESTIBA)
-        <tr>
-            <td class="border border-dark" style="font-size:12px;">
-              {{$PDFRESPONSABLE_ESTIBA->personal}}
-            </td>
-            <td align="center" class="border border-dark" style="font-size:12px;">
-                @switch($PDFRESPONSABLE_ESTIBA->puc)
-                    @case(2)
-                       Cumple
-                        @break
-                      @case(1)
-                          Cumple Parcialmente
-                      @break
-                      @case(0)
-                          No cumple
-                      @break
-                    @default
-
-                @endswitch
-            </td>
-            <td align="center" class="border border-dark" style="font-size:12px;">
-                @switch($PDFRESPONSABLE_ESTIBA->pbl)
-                    @case(2)
-                       Cumple
-                        @break
-                      @case(1)
-                          Cumple Parcialmente
-                      @break
-                      @case(0)
-                          No cumple
-                      @break
-                    @default
-
-                @endswitch
-            </td>
-            <td align="center" class="border border-dark" style="font-size:12px;">
-                @switch($PDFRESPONSABLE_ESTIBA->pcl)
-                    @case(2)
-                       Cumple
-                        @break
-                      @case(1)
-                          Cumple Parcialmente
-                      @break
-                      @case(0)
-                          No cumple
-                      @break
-                    @default
-
-                @endswitch
-            </td>
-            <td align="center" class="border border-dark" style="font-size:12px;">
-                @switch($PDFRESPONSABLE_ESTIBA->pcp)
-                    @case(2)
-                       Cumple
-                        @break
-                      @case(1)
-                          Cumple Parcialmente
-                      @break
-                      @case(0)
-                          No cumple
-                      @break
-                    @default
-
-                @endswitch
-            </td>
-            <td align="center" class="border border-dark" style="font-size:12px;">
-                @switch($PDFRESPONSABLE_ESTIBA->pna)
-                    @case(2)
-                       Cumple
-                        @break
-                      @case(1)
-                          Cumple Parcialmente
-                      @break
-                      @case(0)
-                          No cumple
-                      @break
-                    @default
-
-                @endswitch
-            </td>
-            <td align="center" class="border border-dark" style="font-size:12px;">
-                @switch($PDFRESPONSABLE_ESTIBA->pul)
-                    @case(2)
-                       Cumple
-                        @break
-                      @case(1)
-                          Cumple Parcialmente
-                      @break
-                      @case(0)
-                          No cumple
-                      @break
-                    @default
-
-                @endswitch
-            </td>
-            <td align="center" class="border border-dark" style="font-size:12px;">
-                <div class="progress">
-                    <div class="progress-bar bg-success" role="progressbar" style="width: <?php $Porcentaje = $PDFRESPONSABLE_ESTIBA->puc + $PDFRESPONSABLE_ESTIBA->pbl + $PDFRESPONSABLE_ESTIBA->pcl + $PDFRESPONSABLE_ESTIBA->pcp + $PDFRESPONSABLE_ESTIBA->pna + $PDFRESPONSABLE_ESTIBA->pul;
-                        echo (round($Porcentaje*100/12))?>%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">@php
-                        $Porcentaje = $PDFRESPONSABLE_ESTIBA->puc + $PDFRESPONSABLE_ESTIBA->pbl + $PDFRESPONSABLE_ESTIBA->pcl + $PDFRESPONSABLE_ESTIBA->pcp + $PDFRESPONSABLE_ESTIBA->pna + $PDFRESPONSABLE_ESTIBA->pul;
-                         echo (round($Porcentaje*100/12))
-                        @endphp %</div>
-                  </div>
-            </td>
-            <td align="center" class="border border-dark" style="font-size:10px;">
-                {{$PDFRESPONSABLE_ESTIBA->puc1}} {{$PDFRESPONSABLE_ESTIBA->pbl1}} {{$PDFRESPONSABLE_ESTIBA->pcl1}}  {{$PDFRESPONSABLE_ESTIBA->pcp1}} {{$PDFRESPONSABLE_ESTIBA->pna1}} {{$PDFRESPONSABLE_ESTIBA->pul1}}
-            </td>
-            <td align="center" class="border border-dark" style="font-size:12px;">
-                {{$PDFRESPONSABLE_ESTIBA->puc2}} {{$PDFRESPONSABLE_ESTIBA->pbl2}} {{$PDFRESPONSABLE_ESTIBA->pcl2}}  {{$PDFRESPONSABLE_ESTIBA->pcp2}} {{$PDFRESPONSABLE_ESTIBA->pna2}} {{$PDFRESPONSABLE_ESTIBA->pul2}}
-            </td>
-            <td align="center" class="border border-dark" style="font-size:12px;">
-                @if (empty($PDFRESPONSABLE_ESTIBA->puc2) && empty($PDFRESPONSABLE_ESTIBA->pbl2) && empty($PDFRESPONSABLE_ESTIBA->pcl2) && empty($PDFRESPONSABLE_ESTIBA->pcp2) && empty($PDFRESPONSABLE_ESTIBA->pna2) && empty($PDFRESPONSABLE_ESTIBA->pul2))
-
-               @else
-                   @if (empty($PDFRESPONSABLE_ESTIBA->puc3) && empty($PDFRESPONSABLE_ESTIBA->pbl3) && empty($PDFRESPONSABLE_ESTIBA->pcl3) && empty($PDFRESPONSABLE_ESTIBA->pcp3) && empty($PDFRESPONSABLE_ESTIBA->pna3) && empty($PDFRESPONSABLE_ESTIBA->pul3))
-                       Abierto
-                   @else
-                       Cerrado
-                   @endif
-               @endif
-
-             </td>
-        </tr>
-    @endforeach
- </tbody>
-  </table> --}}
-
-              {{-- <div class="page-break"></div>
-
-              <p class="text-center" style="font-size:20px;"><strong>Resultado de la Verificación de practicas de higienes por supervisor </strong></p>
-
-              <table align="center" class="text-center border border-dark">
-                @foreach ($ValoresJunto as $ValoresJuntos)
-               <tr>
-               <td class="border border-dark" style="font-size:11px; width: 250px">
-                      {{$ValoresJuntos[1]}}
-               </td>
-                 <td class="border border-dark" style="width: 250px">
-                    <div class="progress">
-                       <div class="progress-bar" role="progressbar" style="width: {{round($ValoresJuntos[0])}}%;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
-                         {{round($ValoresJuntos[0])}} %</div>
-                     </div>
-               </td>
-           </tr>
-           @endforeach
-        </table> --}}
-
-
-    {{-- <div class="page-break"></div>
-    <h1 class="text-center pt-3">3. Registro Fotográfico</h1>
-       <hr class="grosor"/>
-       <div class="container pt-5">
-        <div class="row">
-            <div class="col-md-12 mb-2"> --}}
-       {{-- @foreach ($pdf->imagenes as $imagen )
-            <img src="{{public_path('storage/evidencia_muestreo/').trim($imagen->name)}}" width="200" height="200" class="img-thumbnail ">
-       @endforeach --}}
-    {{-- </div>
-    </div>
-   </div> --}}
-
-
 
        {{-- <footer>
         <p class="fw-bold">FCME-0174
@@ -654,7 +438,7 @@
         if ( isset($pdf) ) {
             $pdf->page_script('
                 $font = $fontMetrics->get_font("Arial, Helvetica, sans-serif", "normal");
-                $pdf->text(270, 820, "Pág $PAGE_NUM de $PAGE_COUNT", $font, 10);
+                $pdf->text(370, 570, "Pág $PAGE_NUM de $PAGE_COUNT", $font, 10);
             ');
         }
 	</script>

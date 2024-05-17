@@ -20,23 +20,6 @@ class Guia_remicion extends Model
         'estado',
     ];
 
-    // public static function generate_unique_guia($length)
-    // {
-    //     $characters = '0123456789aqwertyuiopsdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM';
-
-    //     $guia = 'GR-';
-    //     for ($i = 2; $i < $length; $i++) {
-    //         $guia .= $characters[rand(0, strlen($characters) - 1)];
-    //     }
-    //     $Verificar = Guia_remicion::where('n_guia', $guia)->first();
-    //   if ($Verificar) {
-    //       return self::generate_unique_guia(5);
-    //   } else {
-    //       return $guia;
-    //   }
-
-    // }
-
     public static function generateUniqueGuia($length)
 {
     // Ensure length is a positive integer
@@ -63,7 +46,6 @@ class Guia_remicion extends Model
     return $guia;
 }
 
-
     function Cabecera()
     {
         return $this->belongsTo(Cabecera::class);
@@ -73,11 +55,6 @@ class Guia_remicion extends Model
     // {
     //     return $this->hasOne();
     // }
-
-    function Cabeceras()
-    {
-        return $this->belongsToMany(Cabecera::class, 'cabecera_id');
-    }
 
     function UsuarioFirma()
     {

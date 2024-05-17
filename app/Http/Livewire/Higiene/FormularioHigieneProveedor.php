@@ -2,19 +2,17 @@
 
 namespace App\Http\Livewire\Higiene;
 
-use App\Mail\notificarProveedor;
-use App\Models\Infor_practicahg;
-use App\Models\Practica_proveedore;
 use App\Models\User;
 use Livewire\Component;
+use App\Mail\notificarProveedor;
+use App\Models\Infor_practicahg;
 use Illuminate\Support\Facades\DB;
+use App\Models\Practica_proveedore;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\RequiredIf;
-use phpDocumentor\Reflection\Types\Nullable;
 
 class FormularioHigieneProveedor extends Component
 {
+
     public $Supervisores;
     public $supervisores;
     public $Proveedor;
@@ -79,11 +77,6 @@ class FormularioHigieneProveedor extends Component
         $this->pul = 2;
     }
 
-    public function render()
-    {
-        return view('livewire.higiene.formulario-higiene-proveedor');
-    }
-
     function GuardarProveedor()
     {
         $dato2 = $this->validate([
@@ -135,6 +128,12 @@ class FormularioHigieneProveedor extends Component
             'pul2'=> $dato2['pul2'],
         ]);
 
+        if ($dato2['puc'] + $dato2['pbl'] + $dato2['pcl'] + $dato2['pna'] + $dato2['pcp'] + $dato2['pul'] < 12) {
+            $hgsr = DB::table('infor_practicahgs')
+            ->where('id', $this->Infor_ph->id)
+            ->update(['Estatus_tarea' => 1]);
+        }
+
         $this->reset('Personal','puc','puc1','puc2','pbl','pbl1','pbl2','pcl','pcl1','pcl2','pna','pna1','pna2','pcp','pcp1','pcp2','pul','pul1','pul2');
     }
 
@@ -154,29 +153,34 @@ class FormularioHigieneProveedor extends Component
 
        $this->emit('alert','Muchas gracias, el correo te llegara en cual quiere momento.');
 
-         if ($this->Infor_ph->almacen == "Bodega Gye") {
-          switch ($this->Practica_Provvedor->supervisor) {
-              case 'Magaly Marlene Guzman':
-                  Mail::to('stevemontenegro_9@hotmail.com')->send(new notificarProveedor($this->Infor_ph));
-                  break;
+       if ($this->Infor_ph->almacen == "Bodega Gye") {
+        switch ($this->Practica_Provvedor->supervisor) {
+            case 'Magaly Marlene Guzman':
+                Mail::to('MGuzmanQ@ransa.net')->cc(['EGananR@ransa.net','RguerreroL@ransa.net','smontenegrot@ransa.net'])->send(new notificarProveedor($this->Infor_ph));
+                break;
 
-               default:
-                  Mail::to('stevenmontorres96@gmail.com')->send(new notificarProveedor($this->Infor_ph));
-                   break;
-             }
-          } else {
-           switch ($this->Practica_Provvedor->supervisor) {
-               case 'Lenin Jeison Itaz Chango':
-                   Mail::to('smontenegrot@ransa.net')->send(new notificarProveedor($this->Infor_ph));
-                   break;
-
-               default:
-                   Mail::to(['smontenegrot@ransa.net', 'stevenmontorres96@gmail.com'])->send(new notificarProveedor($this->Infor_ph));
-                   break;
-             }
+            default:
+               Mail::to(['plozano@rubasa.com.ec','a-montesabel@hotmail.es'])->cc(['RguerreroL@ransa.net','smontenegrot@ransa.net','EGananR@ransa.net'])->send(new notificarProveedor($this->Infor_ph));
+                break;
           }
+       } else {
+        switch ($this->Practica_Provvedor->supervisor) {
+            case 'Lenin Jeison Itaz Chango':
+                Mail::to(['litazc@ransa.net'])->cc(['RguerreroL@ransa.net','smontenegrot@ransa.net','EGananR@ransa.net','ksinalina@ransa.net'])->send(new notificarProveedor($this->Infor_ph));
+                break;
+
+            default:
+                Mail::to(['plozano@rubasa.com.ec'])->cc(['RguerreroL@ransa.net','smontenegrot@ransa.net','EGananR@ransa.net'])->send(new notificarProveedor($this->Infor_ph));
+                break;
+          }
+       }
 
         return redirect()->route('adm.practica.Proveedor');
 
+    }
+
+    public function render()
+    {
+        return view('livewire.higiene.formulario-higiene-proveedor');
     }
 }

@@ -39,7 +39,7 @@ class Evidencia_muestreo extends Model
       return $this->belongsTo(Data_logistica::class, 'data_logistica_id');
     }
 
-    function Tamaño_muestra() 
+    function Tamaño_muestra()
     {
       return $this->belongsTo(Tamano_muestra::class, 'tamano_muestra_id');
     }
@@ -48,9 +48,10 @@ class Evidencia_muestreo extends Model
     {
       return $this->belongsTo(Defecto::class, 'defecto_id');
     }
+
     function aql_defecto() 
     {
-        return $this->belongsTo(aql_defecto::class, 'aql_defecto_id', 'id');  
+        return $this->belongsTo(Aql_defecto::class, 'aql_defecto_id', 'id');  
     }
 
     function file_muestreo() 
@@ -58,4 +59,3 @@ class Evidencia_muestreo extends Model
       return $this->hasMany(File_evidencia::class, 'evidencia_muestreo_id');  
     }
 }
-

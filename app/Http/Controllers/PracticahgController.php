@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Practicahg;
+use Illuminate\Http\Request;
 use App\Models\Infor_practicahg;
 use App\Models\Practica_maquila;
 use App\Models\Practica_proveedore;
-use App\Models\Practicahg;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use PDF;
 
@@ -21,10 +21,9 @@ class PracticahgController extends Controller
     {
         //
         $Higienes = Infor_practicahg::where('estado', 2)->get();
-        //dd($Higienes->Proveedor);
+        
         return view('modulos.Practicas_hg.index', compact('Higienes'));
     }
-
 
     /**
      * Show the form for creating a new resource.
@@ -34,205 +33,133 @@ class PracticahgController extends Controller
     public function Generarpdfs($id)
     {
         // se hace la consulta a la la tabla base para seguir con el id del registro con la relaciones enloque.
-        $pdfi = Infor_practicahg::find($id);
+        $pdfi = Infor_practicahg::find(decrypt($id));
 
-        if ($pdfi->almacen == "Bodega Gye") {
-            // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdfm = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 9)->get();
+        $pdfm = Practicahg::where('infor_practicahg_id', decrypt($id))->get();
+         
         foreach ($pdfm as $pdfa) {
-             $supervisor2 = $pdfa->Supervisor->name;
-        }
-        // dd($pdfm->Personal->name);
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdfl = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 11)->get();
-        foreach ($pdfl as $pdfa) {
-             $supervisor3 = $pdfa->Supervisor->name;
-        }
-        // dd($pdfl);
-
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdfj = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 14)->get();
-        foreach ($pdfj as $pdfa) {
-             $supervisor4 = $pdfa->Supervisor->name;
-        }
-        //dd($pdfj);
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdff = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 13)->get();
-        foreach ($pdff as $pdfsam) {
-             $supervisor5 = $pdfsam->Supervisor->name;
-        }
-        // dd($pdfa);
-
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdfe = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 15)->get();
-        foreach ($pdfe as $pdfa) {
-             $supervisor6 = $pdfa->Supervisor->name;
-        }
-        // dd($pdfe);
-
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdfg = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 16)->get();
-        foreach ($pdfg as $pdfa) {
-             $supervisor7 = $pdfa->Supervisor->name;
-        }
-        // dd($pdfg);
-
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdf = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 10)->get();
-        foreach ($pdf as $pdfa) {
-             $supervisor = $pdfa->Supervisor->name;
-        }
-        // dd($pdf);
-
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdf2 = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 12)->get();
-        foreach ($pdf2 as $pdfa) {
-             $supervisor1 = $pdfa->Supervisor->name;
+          $supervisor = $pdfa->Supervisores->name;
+          // $Responsable = array_unique($supervisor);
         }
 
         function Total_supervisores($id)
         {
-          $Porcentajes = [0,0,0,0,0,0,0,0];
-          $Porcentajes2 = [0,0,0,0,0,0,0,0];
-          $Puntacion = Practicahg::where('infor_practicahg_id', $id)->WhereIn('user_id', [9, 10, 11, 12, 13, 14, 15, 16])->get();
+          $Porcentajes = 0;
+          $Puntacion = Practicahg::where('infor_practicahg_id', $id)->get();
 
           foreach ($Puntacion as $total) {
             $totales = $total->uc + $total->bl + $total->cl + $total->cp + $total->na + $total->ul;
             // $Porcentajes += ($totales*100/12);
-            if ($total->user_id == 9) {
-               $Porcentajes2[0] += 1;
-                $Porcentajes[0] += ($totales*100/12);
-            }if ($total->user_id == 10) {
-                $Porcentajes2[1] += 1;
-                $Porcentajes[1] += ($totales*100/12);
-            }if ($total->user_id == 11) {
-                $Porcentajes2[2] += 1;
-                $Porcentajes[2] += ($totales*100/12);
-            }if ($total->user_id == 12) {
-                $Porcentajes2[3] += 1;
-                $Porcentajes[3] += ($totales*100/12);
-            }if ($total->user_id == 13) {
-                $Porcentajes2[4] += 1;
-                $Porcentajes[4] += ($totales*100/12);
-            }if ($total->user_id == 14) {
-                $Porcentajes2[5] += 1;
-                $Porcentajes[5] += ($totales*100/12);
-            }if ($total->user_id == 15) {
-                $Porcentajes2[6] += 1;
-                $Porcentajes[6] += ($totales*100/12);
-            }if ($total->user_id == 16) {
-                $Porcentajes2[7] += 1;
-                $Porcentajes[7] += ($totales*100/12);
-            }
+
+                $Porcentajes += ($totales*100/12);
           }
 
-          for ($i=0; $i <8 ; $i++) {
-            if ($Porcentajes2[$i]>0) {
-             $Porcentajes[$i]/= $Porcentajes2[$i];
+          if (count($Puntacion)>0) {
+            $Porcentajes/= count($Puntacion);
             }
-          }
 
           return $Porcentajes;
         }
 
-         $Todos = Total_supervisores($id);
-         $Supervisores = [$supervisor2, $supervisor, $supervisor3, $supervisor1, $supervisor5, $supervisor4, $supervisor6, $supervisor7];
+         $Todos = Total_supervisores(decrypt($id));
+         //$Supervisores = [$supervisor2, $supervisor, $supervisor3, $supervisor5, $supervisor4, $supervisor6, $supervisor7];
 
-          for ($i=0; $i < count($Todos) ; $i++) {
-            $final[] = [$Todos[$i], $Supervisores[$i]];
-          }
-        //  dd($final);
-
-        $pdfs = PDF::loadView('pdf.Practicashg', compact('pdf', 'pdf2','pdfm', 'pdfl', 'pdfj','pdff', 'pdfe','pdfg', 'supervisor', 'supervisor7', 'supervisor5', 'supervisor6', 'supervisor4', 'supervisor3', 'supervisor2', 'supervisor1' ,'pdfi', 'final'));
+        $pdfs = PDF::loadView('pdf.Practicashg', compact('pdfi','pdfm','supervisor', 'Todos'));
 
         return $pdfs->setPaper('a4','landscape')->stream(strtoupper("Practicas Higiene $pdfi->fecha.pdf"));
 
-        } else {
+        // } else {
 
-              // esta parte del codigo pasa los datos para Quito.
-             // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        // $pdfm = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 18)->get();
-        // foreach ($pdfm as $pdfa) {
-        //      $supervisor2Uio = $pdfa->Supervisores->name;
+        //       // esta parte del codigo pasa los datos para Quito.
+        //      // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
+        // // $pdfm = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 18)->get();
+        // // foreach ($pdfm as $pdfa) {
+        // //      $supervisor2Uio = $pdfa->Supervisores->name;
+        // // }
+        // //  dd($supervisor2Uio);
+        // // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
+        // $pdfl = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 17)->get();
+        // foreach ($pdfl as $pdfa) {
+        //      $supervisor3 = $pdfa->Supervisores->name;
         // }
-        //  dd($supervisor2Uio);
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdfl = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 19)->get();
-        foreach ($pdfl as $pdfa) {
-             $supervisor3 = $pdfa->Supervisores->name;
-        }
-        // dd($pdfl);
+        // // dd($pdfl);
 
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdfj = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 20)->get();
-        foreach ($pdfj as $pdfa) {
-             $supervisor4 = $pdfa->Supervisor->name;
-        }
-        //dd($pdfj);
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdff = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 21)->get();
-        foreach ($pdff as $pdfsam) {
-             $supervisor5 = $pdfsam->Supervisor->name;
-        }
-        // dd($pdfa);
+        // // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
+        // $pdfj = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 18)->get();
+        // foreach ($pdfj as $pdfa) {
+        //      $supervisor4 = $pdfa->Supervisores->name;
+        // }
+        // //dd($pdfj);
+        // // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
+        // $pdff = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 19)->get();
+        // foreach ($pdff as $pdfsam) {
+        //      $supervisor5 = $pdfsam->Supervisores->name;
+        // }
+        // // dd($pdfa);
 
-        // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
-        $pdfe = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 22)->get();
-        foreach ($pdfe as $pdfa) {
-             $supervisor6 = $pdfa->Supervisor->name;
-        }
-        // dd($pdfe);
+        // // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
+        // $pdfe = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 20)->get();
+        // foreach ($pdfe as $pdfa) {
+        //      $supervisor6 = $pdfa->Supervisores->name;
+        // }
+        // // dd($pdfe);
+        // // se esat haciendo a la consulta para filtrar con el id del supervisor y a la ves se consulta el nombre del supervisor.
+        //  $pdf2 = Practicahg::where('infor_practicahg_id', $id)->Where('user_id', 21)->get();
+        //  foreach ($pdf2 as $pdfa) {
+        //       $supervisor1 = $pdfa->Supervisores->name;
+        //  }
 
 
-        function Total_supervisores($id)
-        {
-          $Porcentajes = [0,0,0,0];
-          $Porcentajes2 = [0,0,0,0];
-          $Puntacion = Practicahg::where('infor_practicahg_id', $id)->WhereIn('user_id', [19, 20, 21, 22])->get();
+        // function Total_supervisores($id)
+        // {
+        //   $Porcentajes = [0,0,0,0,0];
+        //   $Porcentajes2 = [0,0,0,0,0];
+        //   $Puntacion = Practicahg::where('infor_practicahg_id', $id)->WhereIn('user_id', [17, 18, 19, 20, 21])->get();
 
-          foreach ($Puntacion as $total) {
-            $totales = $total->uc + $total->bl + $total->cl + $total->cp + $total->na + $total->ul;
-            // $Porcentajes += ($totales*100/12);
-            if ($total->user_id == 19) {
-                $Porcentajes2[0] += 1;
-                $Porcentajes[0] += ($totales*100/12);
-            }if ($total->user_id == 20) {
-                $Porcentajes2[1] += 1;
-                $Porcentajes[1] += ($totales*100/12);
-            }if ($total->user_id == 21) {
-                $Porcentajes2[2] += 1;
-                $Porcentajes[2] += ($totales*100/12);
-            }if ($total->user_id == 22) {
-                $Porcentajes2[3] += 1;
-                $Porcentajes[3] += ($totales*100/12);
-            }
-          }
+        //   foreach ($Puntacion as $total) {
+        //     $totales = $total->uc + $total->bl + $total->cl + $total->cp + $total->na + $total->ul;
+        //     // $Porcentajes += ($totales*100/12);
+        //     if ($total->user_id == 17) {
+        //         $Porcentajes2[0] += 1;
+        //         $Porcentajes[0] += ($totales*100/12);
+        //     }if ($total->user_id == 18) {
+        //         $Porcentajes2[1] += 1;
+        //         $Porcentajes[1] += ($totales*100/12);
+        //     }if ($total->user_id == 19) {
+        //         $Porcentajes2[2] += 1;
+        //         $Porcentajes[2] += ($totales*100/12);
+        //     }if ($total->user_id == 20) {
+        //         $Porcentajes2[3] += 1;
+        //         $Porcentajes[3] += ($totales*100/12);
+        //     }if ($total->user_id == 21) {
+        //       $Porcentajes2[4] += 1;
+        //       $Porcentajes[4] += ($totales*100/12);
+        //   }
+        //   }
 
-          for ($i=0; $i <4 ; $i++) {
-            if ($Porcentajes2[$i]>0) {
-             $Porcentajes[$i]/= $Porcentajes2[$i];
-            }
-          }
+        //   for ($i=0; $i <5 ; $i++) {
+        //     if ($Porcentajes2[$i]>0) {
+        //      $Porcentajes[$i]/= $Porcentajes2[$i];
+        //     }
+        //   }
 
-          return $Porcentajes;
-        }
+        //   return $Porcentajes;
+        // }
 
-         $Todos = Total_supervisores($id);
-         $Supervisores = [$supervisor3, $supervisor5, $supervisor4, $supervisor6];
+        //  $Todos = Total_supervisores($id);
+        //  $Supervisores = [$supervisor3, $supervisor5, $supervisor4, $supervisor6];
 
-          for ($i=0; $i < count($Todos) ; $i++) {
-            $final[] = [$Todos[$i], $Supervisores[$i]];
-          }
-        //  dd($final);
+        //   for ($i=0; $i < count($Todos) ; $i++) {
+        //     $final[] = [$Todos[$i], $Supervisores[$i]];
+        //   }
+        // //  dd($final);
 
-        $pdfs = PDF::loadView('pdf.Practicashg', compact('pdfl', 'pdfj','pdff', 'pdfe', 'supervisor5', 'supervisor6', 'supervisor4', 'supervisor3','pdfi', 'final'));
+        // $pdfs = PDF::loadView('pdf.Practicashg', compact('pdfl', 'pdfj','pdff', 'pdfe', 'supervisor5', 'supervisor6', 'supervisor4', 'supervisor3','pdfi', 'final'));
 
-        return $pdfs->setPaper('a4','landscape')->stream(strtoupper("Practicas Higiene $pdfi->fecha.pdf"));
-        }
-
+        // return $pdfs->setPaper('a4','landscape')->stream(strtoupper("Practicas Higiene $pdfi->fecha.pdf"));
+        // }
 
     }
-
 
 
 /**
@@ -243,9 +170,9 @@ class PracticahgController extends Controller
     public function PdfProveedor($id)
     {
       // se hace la consulta a la la tabla base para seguir con el id del registro con la relaciones enloque.
-      $PDFPROVEEDOR = Infor_practicahg::find($id);
+      $PDFPROVEEDOR = Infor_practicahg::find(decrypt($id));
 
-      $PDFsupervisor = Practica_proveedore::where('infor_practicahg_id', $id)->get();
+      $PDFsupervisor = Practica_proveedore::where('infor_practicahg_id', decrypt($id))->get();
       foreach ($PDFsupervisor as $PDFRESPONSABLES) {
        $nombre  = $PDFRESPONSABLES->supervisor;
       }
@@ -267,7 +194,7 @@ class PracticahgController extends Controller
           return $PORCENTAJE;
        }
 
-       $Procentaje_Total = EvaluacionSupervisores($id);
+       $Procentaje_Total = EvaluacionSupervisores(decrypt($id));
 
       $pdfs = PDF::loadView('pdf.PracticasProveedor', compact('PDFPROVEEDOR', 'PDFsupervisor', 'nombre', 'Procentaje_Total'));
 
@@ -283,9 +210,9 @@ class PracticahgController extends Controller
     public function PdfMaquila($id)
     {
       // se hace la consulta a la la tabla base para seguir con el id del registro con la relaciones enloque.
-      $PDFPROVEEDOR = Infor_practicahg::find($id);
+      $PDFPROVEEDOR = Infor_practicahg::find(decrypt($id));
 
-      $PDFresponsable = Practica_maquila::where('infor_practicahg_id', $id)->get();
+      $PDFresponsable = Practica_maquila::where('infor_practicahg_id', decrypt($id))->get();
 
       foreach ($PDFresponsable as $PDFRESPONSABLES) {
        $nombre  = $PDFRESPONSABLES->Supervisor;
@@ -319,7 +246,7 @@ class PracticahgController extends Controller
           return $PORCENTAJE;
        }
 
-       $Valor_total = EvaluacionMaquila($id);
+       $Valor_total = EvaluacionMaquila(decrypt($id));
 
       $pdfs = PDF::loadView('pdf.PracticasMaquila', compact('PDFPROVEEDOR', 'PDFresponsable', 'nombre', 'Valor_total'));
 
@@ -327,7 +254,168 @@ class PracticahgController extends Controller
     }
 
 
-     /**
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function PersonalRansa($id)
+    {
+      $validacion = Infor_practicahg::find($id);
+      // dd();
+      //  if ($validacion->almacen == "Bodega Gye") {
+          $consulta = Practicahg::where('infor_practicahg_id', $id)->where(function ($query){
+              $query->whereIn('uc', [1,0])
+              ->orWhereIn('bl', [1,0])
+              ->orWhereIn('cl', [1,0])
+              ->orWhereIn('cp', [1,0])
+              ->orWhereIn('na', [1,0])
+              ->orWhereIn('ul', [1,0]);
+              })->get();
+
+         $resultado1 ='';
+
+         foreach ($consulta as $supervisor1) {
+          $ids = $supervisor1->infor_practicahg_id;
+           $resultado1 =$resultado1. ','. $supervisor1->id;
+           $resultado1=ltrim($resultado1,",");
+         }
+        
+      //  } else {
+      //     $consulta = Practicahg::where('infor_practicahg_id', $id)->whereIn('user_id', [17, 18, 19, 20, 21])->where(function ($query){
+      //         $query->whereIn('uc', [1,0])
+      //         ->orWhereIn('bl', [1,0])
+      //         ->orWhereIn('cl', [1,0])
+      //         ->orWhereIn('cp', [1,0])
+      //         ->orWhereIn('na', [1,0])
+      //         ->orWhereIn('ul', [1,0]);
+      //         })->get();
+
+      //    $resultado1 ='';
+
+      //    foreach ($consulta as $supervisor1) {
+      //                //    dd(array($trabajo->id));
+      //      $resultado1 =$resultado1. ','. $supervisor1->id;
+      //      $resultado1=ltrim($resultado1,",");
+      //    }
+      //  }
+
+        return view('modulos.Practicas_hg.task1', compact('consulta', 'resultado1', 'ids'));
+    }
+
+/**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function ConfirmarTarea(Request $request, $id, $ids)
+    {
+        $validar = $request->validate([
+            'checklistRansa' => 'required'
+        ]);
+
+        $vx = explode(",", $id);
+        for ($i=0; $i <count($vx) ; $i++) {
+        $varx=$vx[$i] ;
+        $valores = DB::table('practicahgs')->where('id', $varx)->update(['uc3' => $request->checklistRansa ? now():null,
+                                                                         'bl3' => $request->checklistRansa ? now():null,
+                                                                         'cl3' => $request->checklistRansa ? now():null,
+                                                                         'cp3' => $request->checklistRansa ? now():null,
+                                                                         'na3' => $request->checklistRansa ? now():null,
+                                                                         'ul3' => $request->checklistRansa ? now():null,
+        ]);
+    }
+
+    $actualizar = DB::table('infor_practicahgs')
+    ->where('id', $ids)
+    ->update(['Estatus_tarea' => 2]);
+
+    return redirect()->route('adm.p.h&g.index');
+
+    }
+
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function VistaMaquila($id)
+    {
+          $workin = DB::table('practica_maquilas')->where('infor_practicahg_id', decrypt($id))
+          ->where(function ($query){
+          $query->whereIn('muc', [1])
+          ->orWhereIn('mbl', [1])
+          ->orWhereIn('mcl', [1])
+          ->orWhereIn('mcp', [1])
+          ->orWhereIn('mna', [1])
+          ->orWhereIn('mul', [1])
+          ->orWhereIn('mnp', [1])
+          ->orWhereIn('mml', [1])
+          ->orWhereIn('mnaa',[1])
+          ->orWhereIn('mub', [1])
+          ->orWhereIn('mcb', [1])
+          ->orWhereIn('mbe', [1])
+          ->orWhereIn('mhg', [1]);
+          })->get();
+
+         $resultado ='';
+         //dd($workin);
+        foreach ($workin as $trabajo) {
+          $ids = $trabajo->infor_practicahg_id;
+          $resultado =$resultado. ','. $trabajo->id;
+          $resultado=ltrim($resultado,",");
+        }
+
+
+        return view('modulos.Practicas_hg.task2', compact('workin', 'resultado', 'ids'));
+    }
+
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function ConfirmartaskMaquila(Request $request, $id, $ids)
+    {
+        $validar = $request->validate([
+            'checklistMaquila' => 'required'
+        ]);
+
+        $vx = explode(",", $id);
+        for ($i=0; $i <count($vx) ; $i++) {
+        $varx=$vx[$i] ;
+
+        $valores = DB::table('practica_maquilas')->where('id', $varx)->update(['muc3' => $request->checklistMaquila ? now():null,
+                                                                                'mbl3' => $request->checklistMaquila ? now():null,
+                                                                                'mcl3' => $request->checklistMaquila ? now():null,
+                                                                                'mcp3' => $request->checklistMaquila ? now():null,
+                                                                                'mna3' => $request->checklistMaquila ? now():null,
+                                                                                'mul3' => $request->checklistMaquila ? now():null,
+                                                                                'mnp3' => $request->checklistMaquila ? now():null,
+                                                                                'mml3' => $request->checklistMaquila ? now():null,
+                                                                                'mnaa3' => $request->checklistMaquila ? now():null,
+                                                                                'mub3' => $request->checklistMaquila ? now():null,
+                                                                                'mcb3' => $request->checklistMaquila ? now():null,
+                                                                                'mbe3' => $request->checklistMaquila ? now():null,
+                                                                                'mhg3' => $request->checklistMaquila ? now():null,
+        ]);
+      }
+
+      $actualizar = DB::table('infor_practicahgs')
+      ->where('id', $ids)
+      ->update(['Estatus_tarea' => 2]);
+
+         return redirect()->route('adm.p.h&g.index');
+    }
+
+    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
@@ -354,183 +442,10 @@ class PracticahgController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Practica_proveedore $practica_proveedore)
+    public function show($id)
     {
-
+        //
     }
-
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function PersonalRansa($id)
-    {
-        $validacion = Infor_practicahg::find($id);
-        // dd();
-         if ($validacion->almacen == "Bodega Gye") {
-            $consulta = Practicahg::where('infor_practicahg_id', $id)->whereIn('user_id', [9,10,11,12,13,14,15,16])->where(function ($query){
-                $query->whereIn('uc', [1,0])
-                ->orWhereIn('bl', [1,0])
-                ->orWhereIn('cl', [1,0])
-                ->orWhereIn('cp', [1,0])
-                ->orWhereIn('na', [1,0])
-                ->orWhereIn('ul', [1,0]);
-                })->get();
-
-            foreach ($consulta as $pdfa) {
-                $super = $pdfa->Supervisor->name;
-           }
-
-           $resultado1 ='';
-
-           foreach ($consulta as $supervisor1) {
-                       //    dd(array($trabajo->id));
-             $resultado1 =$resultado1. ','. $supervisor1->id;
-             $resultado1=ltrim($resultado1,",");
-           }
-         } else {
-            $consulta = Practicahg::where('infor_practicahg_id', $id)->whereIn('user_id', [19, 20, 21, 22])->where(function ($query){
-                $query->whereIn('uc', [1,0])
-                ->orWhereIn('bl', [1,0])
-                ->orWhereIn('cl', [1,0])
-                ->orWhereIn('cp', [1,0])
-                ->orWhereIn('na', [1,0])
-                ->orWhereIn('ul', [1,0]);
-                })->get();
-
-            foreach ($consulta as $pdfa) {
-                $super = $pdfa->Supervisor->name;
-           }
-
-           $resultado1 ='';
-
-           foreach ($consulta as $supervisor1) {
-                       //    dd(array($trabajo->id));
-             $resultado1 =$resultado1. ','. $supervisor1->id;
-             $resultado1=ltrim($resultado1,",");
-           }
-         }
-
-
-       //dd($resultado1);
-
-
-        return view('modulos.Practicas_hg.task1', compact('consulta', 'resultado1'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function ConfirmarTarea(Request $request, $id)
-    {
-        $validar = $request->validate([
-            'checklistRansa' => 'required'
-        ]);
-
-        $vx = explode(",", $id);
-        for ($i=0; $i <count($vx) ; $i++) {
-        $varx=$vx[$i] ;
-        $valores = DB::table('practicahgs')->where('id', $varx)->update(['uc3' => $request->checklistRansa ? now():null,
-                                                                         'bl3' => $request->checklistRansa ? now():null,
-                                                                         'cl3' => $request->checklistRansa ? now():null,
-                                                                         'cp3' => $request->checklistRansa ? now():null,
-                                                                         'na3' => $request->checklistRansa ? now():null,
-                                                                         'ul3' => $request->checklistRansa ? now():null,
-        ]);
-    }
-
-    return redirect()->route('adm.p.h&g.index');
-
-    }
-
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function VistaMaquila($id)
-    {
-          $workin = DB::table('practica_maquilas')->where('infor_practicahg_id', $id)
-          ->where(function ($query){
-          $query->whereIn('muc', [1])
-          ->orWhereIn('mbl', [1])
-          ->orWhereIn('mcl', [1])
-          ->orWhereIn('mcp', [1])
-          ->orWhereIn('mna', [1])
-          ->orWhereIn('mul', [1])
-          ->orWhereIn('mnp', [1])
-          ->orWhereIn('mml', [1])
-          ->orWhereIn('mnaa',[1])
-          ->orWhereIn('mub', [1])
-          ->orWhereIn('mcb', [1])
-          ->orWhereIn('mbe', [1])
-          ->orWhereIn('mhg', [1]);
-          })->get();
-
-         $resultado ='';
-         //dd($workin);
-        foreach ($workin as $trabajo) {
-          $ids = $trabajo->infor_practicahg_id;
-          $resultado =$resultado. ','. $trabajo->id;
-          $resultado=ltrim($resultado,",");
-          $resultado = 12;
-        }
-
-        //  dd($resultado);
-        return view('modulos.Practicas_hg.task2', compact('workin', 'resultado', 'ids'));
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function ConfirmartaskMaquila($resultado,$ids, Request $request)
-    {
-
-         $validar = $request->validate([
-             'checklistMaquila' => 'required'
-         ]);
-        // dd($resultado);
-        // dd($id);
-        $vx = explode(",", $resultado);
-        for ($i=0; $i <count($vx) ; $i++) {
-        $varx=$vx[$i] ;
-//    dd($varx);
-        $valores = DB::table('practica_maquilas')->where('id', $varx)->update(['muc3' => $request->checklistMaquila ? now():null,
-                                                                                'mbl3' => $request->checklistMaquila ? now():null,
-                                                                                'mcl3' => $request->checklistMaquila ? now():null,
-                                                                                'mcp3' => $request->checklistMaquila ? now():null,
-                                                                                'mna3' => $request->checklistMaquila ? now():null,
-                                                                                'mul3' => $request->checklistMaquila ? now():null,
-                                                                                'mnp3' => $request->checklistMaquila ? now():null,
-                                                                                'mml3' => $request->checklistMaquila ? now():null,
-                                                                                'mnaa3' => $request->checklistMaquila ? now():null,
-                                                                                'mub3' => $request->checklistMaquila ? now():null,
-                                                                                'mcb3' => $request->checklistMaquila ? now():null,
-                                                                                'mbe3' => $request->checklistMaquila ? now():null,
-                                                                                'mhg3' => $request->checklistMaquila ? now():null,
-        ]);
-      }
-      $actualizar = DB::table('infor_practicahgs')
-      ->where('id', $ids)
-      ->update(['Estatus_tarea' => 2]);
-
-
-// dd($valores);
-         return redirect()->route('adm.p.h&g.index');
-    }
-
 
     /**
      * Show the form for editing the specified resource.
@@ -540,7 +455,7 @@ class PracticahgController extends Controller
      */
     public function edit($id)
     {
-         $workin = DB::table('practica_proveedores')->where('infor_practicahg_id', $id)
+        $workin = DB::table('practica_proveedores')->where('infor_practicahg_id', $id)
          ->where(function ($query){
          $query->whereIn('puc', [1,0])
          ->orWhereIn('pbl', [1,0])
@@ -552,11 +467,13 @@ class PracticahgController extends Controller
          $resultado ='';
         // dd($workin);
         foreach ($workin as $trabajo) {
-          $ids = $trabajo->infor_practicahg_id;
+           $ids = $trabajo->infor_practicahg_id;
           $resultado =$resultado. ','. $trabajo->id;
           $resultado=ltrim($resultado,",");
         }
-        return view('modulos.Practicas_hg.task', compact('workin', 'resultado','ids'));
+
+
+        return view('modulos.Practicas_hg.task', compact('workin', 'resultado', 'ids'));
     }
 
     /**
@@ -566,7 +483,7 @@ class PracticahgController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id,$ids)
+    public function update(Request $request, $id, $ids)
     {
         $validar = $request->validate([
             'checklist' => 'required'
@@ -577,11 +494,11 @@ class PracticahgController extends Controller
         $varx=$vx[$i] ;
 
         $valores = DB::table('practica_proveedores')->where('id', $varx)->update(['puc3' => $request->checklist ? now():null,
-                                                                                'pbl3' => $request->checklist ? now():null,
-                                                                                'pcl3' => $request->checklist ? now():null,
-                                                                                'pcp3' => $request->checklist ? now():null,
-                                                                                'pna3' => $request->checklist ? now():null,
-                                                                                'pul3' => $request->checklist ? now():null,
+                                                                                  'pbl3' => $request->checklist ? now():null,
+                                                                                  'pcl3' => $request->checklist ? now():null,
+                                                                                  'pcp3' => $request->checklist ? now():null,
+                                                                                  'pna3' => $request->checklist ? now():null,
+                                                                                  'pul3' => $request->checklist ? now():null,
         ]);
       }
 

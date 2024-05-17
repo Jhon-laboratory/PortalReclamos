@@ -10,10 +10,9 @@ class Tarifario extends Model
     use HasFactory;
 
     protected $fillable = [
-        'client_id',
+        // 'client_id',
         'servicio_maquila_id',
         'actividad',
-        'supplier_id',
         'tarifa_serypro',
         'tarifa_dprissa',
         'tarifa_cliente',
@@ -39,6 +38,11 @@ class Tarifario extends Model
      function cabercera()
      {
          return $this->belongsToMany(Cabecera::class);
+     }
+
+     public function FunctionName()
+     {
+       return $this->belongsToMany(Compomente_picking::class);
      }
 
     // function Servico_Maquila()

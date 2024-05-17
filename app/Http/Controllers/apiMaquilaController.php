@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\apiMaquilaCollection;
+use GuzzleHttp\Client;
 use App\Models\Cabecera;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use App\Http\Resources\ApiMaquilaCollection;
 
-class apiMaquilaController extends Controller
+class ApiMaquilaController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -17,25 +20,7 @@ class apiMaquilaController extends Controller
     {
         $TrabajoxHora = Cabecera::where('estado', 2)->where('solicitud', 'Trabajo x hora')->get();
 
-        return new apiMaquilaCollection($TrabajoxHora);
-
-        // if ($TrabajoxHora == 'pa8eRa0cESA1TzfF8P9bfmlsXk/fwPA2b5ZeRbPdJUM=') {
-            // foreach ($TrabajoxHora as $Xhora) {
-            //     $valor[] = [$Xhora->id,
-            //                 $Xhora->codigo,
-            //                 $Xhora->Clientes->social_reason,
-            //                 $Xhora->Proveedores->social_reason,
-            //                 $Xhora->picking,
-            //                 $Xhora->otcliente,
-            //                 $Xhora->solicitud,
-            //                 $Xhora->fecha ];
-            // }
-            // return response()->json([
-            // 'TrabajoxHora' => $valor,
-            // ]);
-        // } else {
-        //     abort(401);
-        // }
+        return new ApiMaquilaCollection($TrabajoxHora);
     }
 
     /**
@@ -48,6 +33,11 @@ class apiMaquilaController extends Controller
         //
     }
 
+    public function tiggerdeEvento()
+    {
+     Event::listen('controllerEvent', [$this, 'store']);
+    }
+
     /**
      * Store a newly created resource in storage.
      *
@@ -56,7 +46,45 @@ class apiMaquilaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $url = "https://jorgemaquilawebapitst.azurewebsites.net/api/orders/RANSA_TST_RANSA_TST_SCE_PRD_0_wmwhse3/newMaquila";
+
+        $cliente = new Client();
+
+         $datos = Cabecera::find($request->id);
+         $opciones = [
+            'headers' => [
+                'Content-Type' => 'application/json',
+                'x-api-key' =>  '41852176-1698-4410-975b-c824775ffc11', // Ajusta según tus necesidades
+            ],
+        ];
+
+        $opciones['body'] = json_encode([
+            'id' => $datos->id,
+            'OT' => $datos->codigo,
+            'Cliente' => $datos->Clientes->social_reason,
+            'Proveedor' => $datos->Proveedores->social_reason,
+            'otcliente' => $datos->otcliente,
+            'solicitud' => $datos->solicitud,
+            'fecha'  => $datos->fecha,
+            'Guias' => $datos->GuiaMaquilas->n_guia
+        ]);
+      dd($opciones);
+        try {
+            $respuesta = $cliente->request('POST', $url, $opciones);
+            $datosRespuesta = $respuesta->getBody()->getContents();
+
+            // Procesa los datos de la respuesta (decodifica JSON si es necesario)
+            $api1 = json_decode($datosRespuesta, true);
+
+            // dd($api1);
+
+            $guardarDatos = DB::table('cabeceras')->where('id', $datos->id)->update(['Picking' => $api1['orderkey']]);
+            // Proceso de guardar.
+            return response()->json(['Datos Guardados']);
+        } catch (\Exception $e) {
+            // Maneja excepciones durante la solicitud
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
     }
 
     /**

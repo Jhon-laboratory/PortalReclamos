@@ -1,9 +1,12 @@
 <div>
+@push('styles')
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@3.0.1/dist/css/multi-select-tag.css">
+@endpush
     <div class="right_col" role="main">
         <div class="">
             <div class="page-title">
                 <div class="title_left">
-                    <h3>Orden de Trabajo hola</h3>
+                    <h3>Orden de Trabajo</h3>
                 </div>
 
                 <div class="title_right">
@@ -50,6 +53,17 @@
                                             </div>
                                         </div>
                                     </div>
+                                    @if ($Inf->solicitud == 'Trabajo x hora')
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">Picking</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                               {{ $Inf->Picking }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @else
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -59,6 +73,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    @endif
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -99,16 +114,6 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-sm-12 col-md-3">
-                                        <div class="mb-3">
-                                            <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">Codigo a crear</label>
-                                            <div class="text-orange-500 fw-bold fs-6">
-                                                {{ $Inf->CodigoF->codigo }}
-                                                </div>
-                                        </div>
-                                    </div>
-
                                     @isset($Inf->otcliente)
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
@@ -120,6 +125,27 @@
                                         </div>
                                     </div>
                                     @endisset
+
+                                    @if ($Inf->solicitud == 'Trabajo x hora')
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">Solicitud</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                                {{ $Inf->solicitud }}
+                                                </div>
+                                        </div>
+                                    </div>
+                                    @else
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">Codigo a crear</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                                {{ $Inf->CodigoF->codigo }}
+                                                </div>
+                                        </div>
+                                    </div>
 
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
@@ -150,12 +176,17 @@
                                                 </div>
                                         </div>
                                     </div>
+                                    @endif
                                 </div>
                             </fieldset>
+                            @if ($Inf->solicitud == 'Trabajo x hora')
+
+                            @else
                                 <fieldset class="border border-2 mt-3">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Detalles de compomentes</legend>
                                         <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Detalles de compomentes</legend>
                                     <div class="ms-4">
+                                        <div class="table-responsive">
                                         <table class="table w-100 text-green-400">
                                             <thead>
                                                 <th>Sku</th>
@@ -164,6 +195,24 @@
                                                 <th>Fecha de vencimiento</th>
                                             </thead>
                                             <tbody>
+
+                                                {{-- @foreach ($Inf->Componente_infor as $Componente)
+                                                <tr>
+                                                    <td style="color: black">
+                                                     {{ $Componente->sku }}
+                                                    </td>
+                                                    <td style="color: black">
+                                                        {{ $Componente->descripcion }}
+                                                       </td>
+                                                    <td style="color: black">
+                                                        {{ $Componente->cantidad }}
+                                                    </td>
+                                                    <td style="color: black">
+                                                        {{ $Componente->fecha_vencimiento }}
+                                                    </td>
+                                                </tr>
+                                            @endforeach --}}
+
                                              @foreach ($Inf->Componentes as $Component)
                                                 <tr>
                                                     <td style="color: black">
@@ -180,13 +229,16 @@
                                                     </td>
                                                 </tr>
                                             @endforeach
+
                                         </tbody>
                                         </table>
+                                        </div>
                                     </div>
                                     {{-- @foreach ($errors->all() as $error)
                                         <li>{{ $error }}</li>
                                     @endforeach --}}
                                 </fieldset>
+                                @endif
 
                                 <fieldset class="border border-2 mt-3">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Pasos a Seguir</legend>
@@ -199,7 +251,11 @@
                                             </div>
                                             <div class="col-sm-12 col-md-6">
                                             <div class="text-center rounded">
+                                               @if ($Inf->solicitud == 'Trabajo x hora')
+                                               <img src="{{ asset('storage/PasoapasoTrabajoxhora/'.trim($Inf->Pasoapaso->imagen)) }}" class="card-img-top"  style="width: 60%; height:60%;" alt="imagen paso a paso">
+                                               @else
                                               <img src="{{ asset('storage/Pasoapaso/'.trim($Inf->Pasoapaso->imagen)) }}" class="card-img-top"  style="width: 60%; height:60%;" alt="imagen paso a paso">
+                                              @endif
                                             </div>
                                         </div>
                                     </div>
@@ -210,6 +266,9 @@
                                     @endforeach --}}
                                 </fieldset>
 
+                                @if ($Inf->solicitud == 'Trabajo x hora')
+
+                                @else
                                 <fieldset class="border border-2 mt-3">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Programación del Supervisor</legend>
                                         <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Programación del Supervisor</legend>
@@ -259,6 +318,7 @@
                                     </div>
                                     </div>
                                 </fieldset>
+                                @endif
 
                                 <fieldset class="border border-2 mt-3">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-green-500 text-white ps-5 ms-4">Reporte de Avance</legend>
@@ -266,7 +326,106 @@
                              <div class="ms-4">
                              <div class="table-responsive">
                             <table class="table w-100">
-                             <tbody>
+                                @if ($Inf->solicitud == 'Trabajo x hora')
+                                 <tr>
+                                    <th>
+                                        Sku
+                                    </th>
+                                    <th>
+                                        Descripción
+                                    </th>
+                                    <th>
+                                        Cantidad
+                                    </th>
+                                    <th>
+                                        Fecha de Vencimiento
+                                    </th>
+                                    <th>
+                                        Actividades
+                                    </th>
+                                    <th>
+                                        Avances
+                                    </th>
+                                 </tr>
+                                 {{-- @foreach ($Inf->Componente_infor as $Componente) --}}
+                                 <tr>
+                                  <td>
+                                    <select class="form-select rounded" style="width: auto;" wire:model="Skus" name="" id="Skus">
+                                     <option value="">Seleccoinar</option>
+                                     @foreach ($Inf->Componente_infor as $Componente)
+                                        <option value="{{$Componente->id}}">{{$Componente->sku}}</option>
+                                     @endforeach
+                                    </select>
+                                  </td>
+                                  <td>
+                                    <label for="">
+                                        @if (!is_null($Skus))
+                                        @foreach ( $Codigos as $Codigo )
+                                        {{$Codigo->descripcion}}
+                                        @endforeach
+                                        @else
+
+                                        @endif
+                                    </label>
+                                    {{-- {{$Componente->descripcion}} --}}
+                                  </td>
+                                  <td>
+                                  <label for="" class="form-label">
+                                        @if (!is_null($Skus))
+                                        @foreach ( $Codigos as $Codigo )
+                                        {{$Codigo->cantidad}}
+                                        @endforeach
+                                        @else
+
+                                        @endif
+                                    </label>
+                                    {{-- {{$Componente->cantidad}} --}}
+                                  </td>
+                                  <td>
+                                  <label for="" class="form-label">
+                                        @if (!is_null($Skus))
+                                        @foreach ( $Codigos as $Codigo )
+                                        {{$Codigo->fecha_vencimiento}}
+                                        @endforeach
+                                        @else
+
+                                        @endif
+                                    </label>
+                                    {{-- {{$Componente->fecha_vencimiento}} --}}
+                                  </td>
+                                  <td>
+                                    <div wire:ignore>
+                                    <select id="Select-multiple" wire:model.defer='Actividades' multiple>
+                                     <option>Seleccionar</option>
+                                     @foreach ($actividadRealizada as $realizado )
+                                         <option value="{{$realizado->id}}">{{$realizado->actividad}}</option>
+                                     @endforeach
+                                    </select>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <input type="text" style="width: auto;" wire:model.defer='datoavance' class="form-control rounded">
+                                  </td>
+                                  {{-- @if ($Actividades == '36')
+                                  <td>
+                                    <input type="time" class="form-control rounded">
+                                  </td>
+                                  @else
+
+                                  @endif --}}
+                                  </tr>
+                                 {{-- @endforeach --}}
+                                 <div>
+                                </div>
+                                 </table>
+                                 </div>
+                                 </div>
+
+                                 <div class="col-md-12 col-sm-6 d-flex justify-content-end">
+                                <button class="btn btn-sm bg-green-500 text-white" wire:click='GuardarAvanceTrabajoxhora' wire:loading.attr='disabled' wire:target='GuardarAvanceTrabajoxhora' class="disabled:opacity-60">Guardar</button>
+                                </div>
+                                @else
+                                <tbody>
                                 @foreach ( $Avances as $index => $Avance )
                                 <tr>
                                     <td class="text-center">
@@ -288,16 +447,9 @@
                                         </div>
                                     </td>
 
-                                    {{--  <td class="text-center">
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('lotes') is-invalid @enderror" style="width: 180px" wire:model='Avances.{{ $index }}.lotes' placeholder="Lote" type="text" id="floatingInput">
-                                           <label for="floatingInput" class="text-lead-500">Lote</label>
-                                        </div>
-                                    </td>  --}}
-
                                      <td>
                                         <div class="form-floating">
-                                            <input class="form-control rounded @error('fecha') is-invalid @enderror" wire:model='Avances.{{ $index }}.fecha' placeholder="Fecha de Vencimiento" type="date" id="floatingInput">
+                                            <input class="form-control rounded @error('fecha') is-invalid @enderror" wire:model='Avances.{{ $index }}.fecha' style="width: 180px" placeholder="Fecha de Vencimiento" type="date" id="floatingInput">
                                            <label for="floatingInput" class="text-lead-500">Fecha de Vencimiento</label>
                                         </div>
                                     </td>
@@ -313,12 +465,14 @@
                             </table>
                              </div>
                              </div>
+
                              <div class="col-md-6 col-sm-6">
                                 <button class="btn btn-sm" wire:click.prevent='CamposAvances'><i class="fa-solid fa-plus" style="color: #27b050;"></i> Agregar campos</button>
                              </div>
                              <div class="col-md-6 col-sm-6 d-flex justify-content-end">
                                 <button class="btn btn-sm bg-green-500 text-white" wire:click='GuardarAvance' wire:loading.attr='disabled' wire:target='GuardarAvance' class="disabled:opacity-60">Guardar</button>
-                                </div>
+                             </div>
+                             @endif
                                 </fieldset>
 
                                 <fieldset class="border border-2 mt-3">
@@ -327,6 +481,76 @@
                                         <div class="ms-4">
                                             <div class="table-responsive">
                                            <table class="table w-100 text-center">
+                                            @if ($Inf->solicitud == 'Trabajo x hora')
+                                            <tr>
+                                              <th>
+                                                Codigos
+                                              </th>
+                                              <th>
+                                                Descripcion
+                                              </th>
+                                              <th>
+                                                Cantidad
+                                              </th>
+                                              <th>
+                                                Actividades
+                                            </th>
+                                            <td>
+                                                Cantidad Avance
+                                            </td>
+                                            <td>
+                                                Cantidad Restante
+                                            </td>
+                                            </tr>
+                                            @foreach ($ComponenteAvances as $Avance )
+                                            @if (isset($Avance->Avances_Trabajoxhora[0]->avances) == false)
+
+                                            @else
+                                            <tr>
+                                            <td>
+                                            {{$Avance->sku}}
+                                            </td>
+                                            <td>
+                                            {{$Avance->descripcion}}
+                                            </td>
+                                            <td>
+                                            {{$Avance->cantidad}}
+                                            </td>
+                                            <td>
+                                                @foreach ( $Avance->Tarifarios as $activi )
+                                                <li>
+                                                {{$activi->actividad}}
+                                                </li>
+                                                @endforeach
+                                            </td>
+                                            <td>
+                                            @foreach ($Avance->Avances_Trabajoxhora as $value)
+                                                @php
+                                                  $total = $value->avances;
+
+                                                  echo $total;
+                                                @endphp
+                                            @endforeach
+                                            </td>
+                                            <td>
+                                               @php
+                                                   $valor2 = $Avance->cantidad;
+                                                   $suma = 0;
+                                                   $valor = [];
+                                                   foreach ($Avance->Avances_Trabajoxhora as $key) {
+                                                    if (!in_array($key->avances, $valor)) {
+                                                        $suma += $key->avances;
+                                                    }
+                                                   }
+                                                 $falta = $valor2 - $suma;
+                                                  echo  $falta;
+                                               @endphp
+                                            </td>
+                                            </tr>
+                                            @endif
+                                            @endforeach
+                                            @else
+
                                             <tr>
                                                 <th>
                                                     Dia
@@ -338,14 +562,15 @@
                                                     fecha de Vencimiento
                                                 </th>
                                             </tr>
-                                                @foreach ($Inf->AvancesMaquila as $Avances )
+                                            @if (!is_null($this->ValorPrevio))
+                                                @foreach ($ValorPrevio as $Avances )
                                                 <tr>
                                                     @if (now()->format('Y-m-d') == $Avances->created_at->format('Y-m-d'))
                                                     <th>
                                                         {{ $Avances->Avanceactividad->dia }}
                                                     </th>
                                                      <td>
-                                                        {{ $Avances->Cantidad_avance }} {{ $Avances->unidades_caja }}
+                                                        {{ $Avances->avance_cantidad }} {{ $Avances->empaque }}
                                                     </td>
                                                     <td>
                                                         {{ $Avances->fecha_vencimiento }}
@@ -356,6 +581,9 @@
                                                     @endif
                                                 </tr>
                                                 @endforeach
+                                                @else
+
+                                            @endif
                                                 <tr>
                                                     <th colspan="2">Saldo</th>
                                                     <td>
@@ -367,6 +595,8 @@
 
                                                     </td>
                                                 </tr>
+
+                                            @endif
                                             </table>
                                           </div>
                                         </div>
@@ -598,9 +828,15 @@
                                     <div class="form-floating">
                                         <select class="form-select input @error('Sku') is-invalid @enderror" wire:model='Sku' style="width: 150px" id="floatingSelect">
                                             <option selected>Seleccionar</option>
+                                            @if ($Inf->solicitud == 'Trabajo x hora')
+                                            @foreach ($ComponenteAvances as $skus )
+                                                <option value="{{ $skus->sku }}">{{ $skus->sku }}</option>
+                                            @endforeach
+                                            @else
                                             @foreach ($Inf->Componentes as $skus )
                                                 <option value="{{ $skus->Codigos->codigo }}">{{ $skus->Codigos->codigo }}</option>
                                             @endforeach
+                                            @endif
                                           </select>
                                           <label for="floatingSelect" class="text-lead-900">Sku</label>
                                     </div>
@@ -660,10 +896,18 @@
                                 <button class="btn btn-sm" wire:click.prevent='CamposNovedad'><i class="fa-solid fa-plus" style="color: #27b050;"></i> Agregar campos</button>
                              </div>  --}}
                                 </fieldset>
+                                @if ($Inf->solicitud == 'Trabajo x hora')
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click.prevent='EnviarYregistarguia' wire:loading.attr='disabled' wire:target='EnviarYregistarguia' class="disabled:opacity-60" class="mt-4">Enviar Reportes
+                                    <x-jet-button id="confirmaction" wire:click.prevent='EnviarTrabajoxhora' class="mt-4">Enviar Reportes
                                     </x-jet-button>
                                 </div>
+                                @else
+                                <div class="text-center">
+                                    <x-jet-button id="confirmaction" wire:click.prevent='EnviarYregistarguia' class="mt-4">Enviar Reportes
+                                    </x-jet-button>
+                                </div>
+                                @endif
+
                             </div>
          </div>
       </div>
@@ -672,6 +916,27 @@
  </div>
 </div>
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@3.0.1/dist/js/multi-select-tag.js"></script>
+<script>
+  new MultiSelectTag('Select-multiple',{
+      rounded: true,
+      onChange: function(values) {
+          // console.log(values.length);
+    var element = [];
+  for (let index = 0; index < values.length; index++) {
+      element = element.concat(values[index].value);
+  }
+  //  console.log(element);
+  @this.set('Actividades', element);
+      }
+  });
+// document.addEventListener('initSelect1', function() {
+//  $('.selection').on('change', function(e) {
+//    @this.set('Actividades', e.target.value);
+//  });
+//  $(".selection").select2();
+//  });
+</script>
 <script>
 Livewire.on('mensaje', function(message){
     Swal.fire({

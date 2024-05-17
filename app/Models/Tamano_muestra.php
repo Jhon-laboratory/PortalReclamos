@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Tamano_muestra extends Model
 {
     use HasFactory;
-     
+
     protected $fillable =[
         'niveles_estandar_id',
         'nivel',

@@ -34,7 +34,7 @@ class chcklt_seco extends Model
         'bs10',
         'bso10',
         'bs11',
-        'bso11'
+        'bso11',
     ];
 
     function Pasillos()

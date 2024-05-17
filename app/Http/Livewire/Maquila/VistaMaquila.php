@@ -5,12 +5,17 @@ namespace App\Http\Livewire\Maquila;
 use App\Mail\NotificacionGuiasAvances;
 use App\Mail\NotificacionInformeClienteMaquila;
 use App\Mail\NotificacionMaquila;
+use App\Models\Avance_maquila_temp;
 use App\Models\Avance_produccione;
+use App\Models\Avance_trabajoxhora;
+use App\Models\Avance_xhora_temp;
 use App\Models\Cabecera;
+use App\Models\Compomente_picking;
 use App\Models\Guia_remicion;
 use App\Models\Maquila_muestreo;
 use App\Models\Maquila_novedades;
 use App\Models\Maquila_producctividade;
+use App\Models\Tarifario;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
@@ -51,6 +56,15 @@ class VistaMaquila extends Component
     public $imagenes;
     public $imagenkey;
     public $total;
+    public $ValorPrevio;
+    public $Actividades;
+    public $actividadRealizada;
+    public $Skus;
+    public $Codigos;
+    public $ComponenteAvances;
+    public $datoavance;
+    public $fechas;
+    public $avance;
 
 
     public $Inf;
@@ -121,30 +135,113 @@ class VistaMaquila extends Component
     public function mount($id)
     {
         $this->Inf = Cabecera::find(decrypt($id));
+
+        $this->actividadRealizada = Tarifario::where('servicio_maquila_id', 2)->where('estado', 1)->get();
+    }
+
+    public function updatedSkus($id)
+    {
+       $this->Codigos = Compomente_picking::where('id', $id)->get();
+    }
+
+    public function GuardarAvanceTrabajoxhora()
+    {
+
+      $Componente = Compomente_picking::find($this->Codigos[0]->id);
+
+      $filtro = Avance_trabajoxhora::select('fecha', 'compomente_picking_id', 'avances', 'created_at')
+      ->where('compomente_picking_id', $this->Codigos[0]->id)
+      ->where('fecha', now()->format('Y-m-d'))->get();
+
+        foreach ($filtro as $value) {
+            $this->fechas = $value->fecha;
+            $this->avance = $value->avance_cantidad;
+     }
+
+      $validarAvance = $this->validate([
+        'datoavance' => 'required',
+      ]);
+
+      if ($this->fechas == null || now()->format('Y-m-d') <> $this->fechas) {
+        $avancexdia = Avance_trabajoxhora::create([
+          'cabecera_id' => $this->Inf->id,
+          'compomente_picking_id' => $this->Codigos[0]->id,
+          'avances' => $validarAvance['datoavance'],
+          'fecha' => now(),
+        ]);
+
+      }else {
+         $valor =  $this->avance;
+         $valor1 = $validarAvance['datoavance'];
+         $total = $valor + $valor1;
+        $AvanceActualizar = DB::table('avance_trabajoxhoras')
+        ->where('compomente_picking_id', $this->Codigos[0]->id)
+        ->where('fecha', now()->format('Y-m-d'))
+        ->update(['avances' => $total]);
+      }
+
+      if ($this->Actividades == null) {
+        # code...
+      } else {
+        foreach ($this->Actividades as $key => $value) {
+            $Componente->Tarifarios()->attach($value);
+          }
+      }
+
+      $this->reset('Actividades', 'datoavance', 'Skus');
+
+      $this->emit('mensaje', 'Guardado exitosamente');
     }
 
     public function GuardarAvance()
     {
-        $this->guias = Guia_remicion::generateUniqueGuia(8);
-         $this->datosguias = Guia_remicion::create([
-         'cabecera_id' => $this->Inf->id,
-         'n_guia' => $this->guias,
-         'estado' => 0,
-        ]);
+        // $this->guias = Guia_remicion::generate_unique_guia(5);
+        //  $this->datosguias = Guia_remicion::create([
+        //  'cabecera_id' => $this->Inf->id,
+        //  'n_guia' => $this->guias,
+        //  'estado' => 0,
+        // ]);
 
         foreach ($this->Avances as $Avance) {
-         $Guardar = Avance_produccione::create([
+         $Guardar = Avance_maquila_temp::create([
             'cabecera_id' => $this->Inf->id,
-            'guia_remicion_id' => $this->datosguias->id,
-            'programacione_id' => $this->Programacion,
-            'unidades_caja' => $Avance['cjun'],
-            'cantidad_avance' => $Avance['cantidades'],
+            'user_id' => auth()->user()->id,
+            // 'guia_remicion_id' => $this->datosguias->id,
+            'programacion_id' => $this->Programacion,
+            'empaque' => $Avance['cjun'],
+            'avance_cantidad' => $Avance['cantidades'],
             'fecha_vencimiento' => $Avance['fecha'],
             // 'lote' => $Avance['lotes']
          ]);
         }
+
+        $this->emit('render()');
+
         $this->emit('mensaje', 'Se Guardo exitosamente');
     }
+
+    // public function GuardarAvances()
+    // {
+    //    $Nguias = Guia_remicion::where('cabecera_id', $this->Inf->id)->whereDate('created_at',  '=' , now()->toDateString())->get();
+    //    $this->datosguias = $Nguias[0];
+
+    //     foreach ($this->Avances as $Avance) {
+    //         $Guardar = Avance_produccione::create([
+    //            'cabecera_id' => $this->Inf->id,
+    //            'guia_remicion_id' => $this->datosguias->id,
+    //            'programacione_id' => $this->Programacion,
+    //            'unidades_caja' => $Avance['cjun'],
+    //            'cantidad_avance' => $Avance['cantidades'],
+    //            'fecha_vencimiento' => $Avance['fecha'],
+    //            // 'lote' => $Avance['lotes']
+    //         ]);
+    //        }
+
+    //        $this->emit('render()');
+
+    //        $this->emit('mensaje', 'Se Guardo exitosamente');
+    // }
+
 
     public function GuardarProductividad()
     {
@@ -226,14 +323,114 @@ class VistaMaquila extends Component
         $this->emit('mensaje', 'Se Guardo exitosamente');
     }
 
+    function EnviarTrabajoxhora()
+    {
+       $this->guias = Guia_remicion::generateUniqueGuia(8);
+       $this->datosguias = Guia_remicion::create([
+       'cabecera_id' => $this->Inf->id,
+       'n_guia' => $this->guias,
+       'estado' => 4,
+       ]);
+
+    $GuiasRemi = Compomente_picking::select('at.*')
+    ->join('avance_trabajoxhoras as at', 'compomente_pickings.id', '=', 'at.compomente_picking_id')
+    ->where('compomente_pickings.cabecera_id', $this->Inf->id)
+    ->where('at.fecha', now()->format('Y-m-d'))->get();
+
+    foreach ($GuiasRemi as $value) {
+        $ids[] = $value->id;
+    }
+
+    $actu = DB::table('avance_trabajoxhoras')
+         ->whereIn('id', $ids)
+         ->update(['guia_remicion_id' => $this->datosguias->id]);
+
+     $consultar = Compomente_picking::where('cabecera_id', $this->Inf->id)->get();
+
+     foreach ($consultar as $value) {
+        $valor2[] = $value->cantidad;
+
+        foreach ($value->Avances_Trabajoxhora as $avance) {
+            $valor1[] = $avance->avances;
+        }
+
+     }
+    //  dd($valor1, array_sum($valor2));
+     if (array_sum($valor2) == array_sum($valor1)) {
+        $actu = DB::table('guia_remicions')
+         ->where('id',$this->datosguias->id)
+         ->update(['estado' => 4,
+           'user_id_confirmar' => auth()->user()->id]);
+
+        $actucabe = DB::table('cabeceras')
+         ->where('id', $this->Inf->id)
+         ->update(['estado' => 5]);
+
+         Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionInformeClienteMaquila($this->Inf->id));
+         Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionGuiasAvances($this->Inf->id));
+
+         $this->emit('mensaje', 'Enviado sastifactoriamente');
+
+         return redirect()->route('adm.vista.Maquila.index');
+     } else {
+        $actu = DB::table('guia_remicions')
+        ->where('id', $this->datosguias->id)
+        ->update(['estado' => 4 ,
+          'user_id_confirmar' => auth()->user()->id]);
+
+          $actucabe = DB::table('cabeceras')
+          ->where('id', $this->Inf->id)
+          ->update(['estado' => 4]);
+
+          Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionInformeClienteMaquila($this->Inf->id));
+          Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionGuiasAvances($this->Inf->id));
+
+          $this->emit('mensaje', 'Enviado sastifactoriamente');
+
+          return redirect()->route('adm.vista.Maquila.index');
+    }
+}
+
+
     function EnviarYregistarguia()
     {
-        //  $this->guias = Guia_remicion::generate_unique_guia(5);
-        //  $this->datosguias = Guia_remicion::create([
-        //  'cabecera_id' => $this->Inf->id,
-        //  'n_guia' => $this->guias,
-        //  'estado' => 4,
-        // ]);
+      $this->guias = Guia_remicion::generateUniqueGuia(8);
+      $this->datosguias = Guia_remicion::create([
+      'cabecera_id' => $this->Inf->id,
+      'n_guia' => $this->guias,
+      'estado' => 4,
+     ]);
+
+    $tablaTemp = Avance_maquila_temp::where('cabecera_id', $this->Inf->id)->where('user_id', auth()->user()->id)->get();
+
+    foreach ($tablaTemp as $temp) {
+     $id[] = $temp->id;
+     $todo[] = $temp->cabecera_id;
+     $todo1[] = $temp->programacion_id;
+     $todo2[] =$temp->avance_cantidad;
+     $todo3[] = $temp->empaque;
+     $toda4[] = $temp->fecha_vencimiento;
+    }
+    for ($i=0; $i <count($todo) ; $i++) {
+       $cabecera_id = $todo[$i];
+       $programacione_id = $todo1[$i];
+       $cantidad_avance = $todo2[$i];
+       $unidades_caja = $todo3[$i];
+       $fecha_vencimiento = $toda4[$i];
+
+    $datoAvances = Avance_produccione::create([
+     'cabecera_id' => $cabecera_id,
+     'guia_remicion_id' => $this->datosguias->id,
+     'programacione_id' => $programacione_id,
+     'cantidad_avance' => $cantidad_avance,
+     'unidades_caja' => $unidades_caja,
+     'fecha_vencimiento' => $fecha_vencimiento,
+    ]);
+
+    }
+
+    DB::table('avance_maquila_temps')->whereIn('id', $id)->where('cabecera_id', $this->Inf->id)->where('user_id', auth()->user()->id)->delete();
+
      $consultar = Cabecera::find($this->Inf->id);
      $valor1 = $consultar->cantidad;
      foreach ($consultar->AvancesMaquila as  $value) {
@@ -250,15 +447,15 @@ class VistaMaquila extends Component
          ->where('id', $this->Inf->id)
          ->update(['estado' => 5]);
 
-         Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionInformeClienteMaquila($this->Inf->id));
-         Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionGuiasAvances($this->Inf->id));
+         Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionInformeClienteMaquila($this->Inf->id));
+         Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionGuiasAvances($this->Inf->id));
 
          $this->emit('mensaje', 'Enviado sastifactoriamente');
 
          return redirect()->route('adm.vista.Maquila.index');
      } else {
         $actu = DB::table('guia_remicions')
-        ->where('id',$this->datosguias->id)
+        ->where('id', $this->datosguias->id)
         ->update(['estado' => 4 ,
           'user_id_confirmar' => auth()->user()->id]);
 
@@ -266,8 +463,8 @@ class VistaMaquila extends Component
           ->where('id', $this->Inf->id)
           ->update(['estado' => 4]);
 
-          Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionInformeClienteMaquila($this->Inf->id));
-          Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionGuiasAvances($this->Inf->id));
+          Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionInformeClienteMaquila($this->Inf->id));
+          Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionGuiasAvances($this->Inf->id));
 
           $this->emit('mensaje', 'Enviado sastifactoriamente');
 
@@ -280,17 +477,31 @@ class VistaMaquila extends Component
     {
         // dd($this->Programacion);
         if (isset($this->Programacion)) {
-        $ValorPrevio = Avance_produccione::where('cabecera_id', $this->Inf->id)->where('programacione_id', $this->Programacion)->get();
-        foreach ($ValorPrevio as $value) {
+        $this->ValorPrevio = Avance_maquila_temp::where('cabecera_id', $this->Inf->id)->where('programacion_id', $this->Programacion)->get();
+        foreach ($this->ValorPrevio as $value) {
          $dias = $value->Avanceactividad->cantidad;
-         $valor[] = $value->Cantidad_avance;
+         $valores[] = $value->avance_cantidad;
         }
-        // dd($valor);
+         if (empty($valores)) {
+            $valor[] = 0;
+         }else {
+            $valor = $valores;
+            // dd($dias);
         $this->total = (array_sum($valor) - $dias);
-        // dd($this->total);
+         }
+
         } else {
             # code...
         }
+
+        $this->ComponenteAvances = Compomente_picking::where('cabecera_id', $this->Inf->id)->get();
+
+        // $this->ComponenteAvances = Avance_xhora_temp::select('avance_xhora_temps.*','cp.*')
+        // ->join('compomente_pickings as cp', 'avance_xhora_temps.compomente_picking_id', '=', 'cp.id')
+        // ->where('avance_xhora_temps.cabecera_id', $this->Inf->id)
+        // ->where('avance_xhora_temps.user_id', auth()->user()->id)->get();
+        // ->where('avance_xhora_temps.fecha', now()->format('Y-m-d'))
+
 
         return view('livewire.maquila.vista-maquila');
     }

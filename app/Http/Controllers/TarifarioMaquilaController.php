@@ -43,7 +43,7 @@ class TarifarioMaquilaController extends Controller
     public function store(Request $request)
     {
        $validarCampos = $request->validate([
-        'cliente' => 'required',
+        // 'cliente' => 'required',
         'servicio' => 'required',
         'actividad' => 'required',
         'Tarifa_dprissa' => 'required',
@@ -53,7 +53,7 @@ class TarifarioMaquilaController extends Controller
        ]);
 
        $GuardarDatos = Tarifario::create([
-        'client_id' => $validarCampos['cliente'],
+        // 'client_id' => $validarCampos['cliente'],
         'servicio_maquila_id' => $validarCampos['servicio'],
         'actividad' => $validarCampos['actividad'],
         'tarifa_dprissa' => $validarCampos['Tarifa_dprissa'],
@@ -85,10 +85,10 @@ class TarifarioMaquilaController extends Controller
      */
     public function edit($id)
     {
-        $Tarifas = Tarifario::find(decrypt($id));
+        $tarifario = Tarifario::find(decrypt($id));
         $servicio = Servicio_maquila::where('estado', 1)->get();
-        $clientes = Client::where('estado', 1)->get();
-       return view('adm.Tarifario_Maquila.edit', compact('Tarifas', 'servicio', 'clientes'));
+        // $clientes = Client::where('estado', 1)->get();
+       return view('adm.Tarifario_Maquila.edit', compact('tarifario', 'servicio'));
     }
 
     /**
@@ -98,10 +98,9 @@ class TarifarioMaquilaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Tarifario $tarifario)
+    public function update(Request $request, $id)
     {
         $actualizar = $request->validate([
-            'cliente' => 'required',
             'Servicio' => 'required',
             'actividad' => 'required',
             'Tarifa_dprissa' => 'required',
@@ -110,7 +109,13 @@ class TarifarioMaquilaController extends Controller
             'Observacion' => 'nullable'
         ]);
 
-          $tarifario->update($request->all());
+        $tarifario = DB::table('tarifarios')->where('id', $id)
+        ->update(['servicio_maquila_id' => $request->Servicio,
+        'actividad' => $request->actividad,
+        'tarifa_dprissa'=> $request->Tarifa_dprissa,
+        'tarifa_serypro' => $request->Tarifa_serypro,
+        'tarifa_cliente' => $request->Tarifa_cliente,
+        'observacion' => $request->Observacion]);
 
         return redirect()->route('adm.Tarifa.Maquila.index');
     }

@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Pasillo;
 use App\Models\Seco_frio;
-use App\Models\User;
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class PasilloController extends Controller
 {
@@ -31,21 +31,21 @@ class PasilloController extends Controller
      */
     public function create()
     {
-      if (Auth::user()->Employee->warehouse->id == 1) {
-        $Zona = Seco_frio::all();
-        $supervisores =  User::with('Employee')->whereHas('Employee', function($query){
-        $query->WhereIn('position_id', [2])->where('warehouse_id', 1)->where('departament_id', 1);
-        })->get();
-      } else {
-        $Zona = Seco_frio::whereIn('id', [1,4,7])->get();
-        $supervisores =  User::with('Employee')->whereHas('Employee', function($query){
-        $query->WhereIn('position_id', [3])->where('warehouse_id', 2)->where('departament_id', 1);
-        })->get();
-      }
+        //
+        if (Auth::user()->Employee->warehouse->id == 1) {
+            $Zona = Seco_frio::all();
+            $supervisores =  User::with('Employee')->whereHas('Employee', function($query){
+            $query->WhereIn('position_id', [4,14,23])->where('warehouse_id', 1)->whereIn('departament_id', [1,4]);
+            })->get();
+          } else {
+            $Zona = Seco_frio::whereIn('id', [1,4,7])->get();
+            $supervisores =  User::with('Employee')->whereHas('Employee', function($query){
+                $query->WhereIn('position_id', [4,14])->where('warehouse_id', 2)->where('departament_id', 1);
+                 })->get();
+          }
 
 
-      return view('adm.Pasillos_checklist.create', compact('Zona', 'supervisores'));
-
+          return view('adm.Pasillos_checklist.create', compact('Zona', 'supervisores'));
     }
 
     /**
@@ -58,27 +58,27 @@ class PasilloController extends Controller
     {
         try {
         $validacion = $request->validate([
-         'zona' => 'required',
-         'Pasillos' => 'required',
-         'coordinador' => 'required',
-         'supervisor' => 'required',
-         'responsable' => 'required'
+            'zona' => 'required',
+            'Pasillos' => 'required',
+            'coordinador' => 'required',
+            'supervisor' => 'required',
+            'responsable' => 'required'
+           ]);
+        $pasillo = Pasillo::create([
+          'seco_frio_id' => $validacion['zona'],
+          'user_id' => $validacion['supervisor'],
+          'warehouse_id' => Auth::user()->Employee->warehouse->id,
+          'coordinador' => $validacion['coordinador'],
+          'name' => $validacion['Pasillos'],
+          'responsables' => $validacion['responsable'],
+          'estado' => 1
         ]);
-     $pasillo = Pasillo::create([
-       'seco_frio_id' => $validacion['zona'],
-       'user_id' => $validacion['supervisor'],
-       'warehouse_id' => Auth::user()->Employee->warehouse->id,
-       'coordinador' => $validacion['coordinador'],
-       'name' => $validacion['Pasillos'],
-       'responsables' => $validacion['responsable'],
-       'estado' => 1
-     ]);
 
-    return redirect()->route('adm.check.pasillos.index');
-} catch (Exception $e) {
-    return $Mensaje = $e->getMessage();
-}
+       return redirect()->route('adm.check.pasillos.index');
 
+    } catch (Exception $e) {
+        return $Mensaje = $e->getMessage();
+    }
     }
 
     /**
@@ -115,7 +115,7 @@ class PasilloController extends Controller
      */
     public function update(Request $request, $pasillo)
     {
-        //
+        try {
         $validated = $request->validate([
             'coordinador' => 'required',
             'supervisor'=> 'required',
@@ -129,6 +129,10 @@ class PasilloController extends Controller
                   'responsables' => $validated['responsable']]);
 
         return redirect()->route('adm.check.pasillos.index');
+
+        } catch (Exception $e) {
+            return $Mensaje = $e->getMessage();
+        }
     }
 
     /**
@@ -138,7 +142,7 @@ class PasilloController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-     function Eliminar($id) {
+    function Eliminar($id) {
         $Pasillos = DB::table('pasillos')
         ->where('id', decrypt($id))
         ->update(['estado' => 0,
@@ -146,8 +150,6 @@ class PasilloController extends Controller
 
         return redirect()->route('adm.check.pasillos.index');
     }
-
-
 
     /**
      * Remove the specified resource from storage.
@@ -157,6 +159,6 @@ class PasilloController extends Controller
      */
     public function destroy($id)
     {
-
+        //
     }
 }

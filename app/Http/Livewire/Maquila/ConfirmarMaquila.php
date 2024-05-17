@@ -36,6 +36,26 @@ class ConfirmarMaquila extends Component
      }
     }
 
+    public function GuardarTrabajoxhora()
+    {
+        $hgsr = DB::table('guia_remicions')
+        ->where('cabecera_id', $this->Inf->id)
+        ->update(['estado' => 3,
+          'user_id_confirmar' => auth()->user()->id,
+          'observacion' => $this->Observacion,
+        ]);
+        $hgcabecera = DB::table('cabeceras')
+        ->where('id', $this->Inf->id)
+        ->update(['estado' => 3]);
+
+        Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net', 'OcortezH@ransa.net'])->send(new NotificacionGuiasConfirmada($this->Inf->id));
+
+     $this->emit('mensaje', 'Guardado exitosamente');
+
+     return redirect()->route('adm.Guias.confirmacion.maquila.index');
+
+    }
+
     public function GuardarConfirmacion()
     {
         $validarCampo = $this->validate();
@@ -90,85 +110,12 @@ class ConfirmarMaquila extends Component
         ->update(['estado' => 3]);
     }
 
-    switch ($this->Inf->solicitud == 'Trabajo x hora') {
-        case 'DPRISSA':
-            Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionGuiasConfirmada($this->Inf->id));
-            break;
-        case 'SERYPROC':
-            Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionGuiasConfirmada($this->Inf->id));
-            break;
-        default:
-            # code...
-            break;
-    }
+      Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net', 'OcortezH@ransa.net'])->send(new NotificacionGuiasConfirmada($this->Inf->id));
 
      $this->emit('mensaje', 'Guardado exitosamente');
 
      return redirect()->route('adm.Guias.confirmacion.maquila.index');
     }
-
-   function DatosActividadQuala()
-   {
-    $validarCampo = $this->validate();
-
-    foreach ( $this->Inf->Componentes as $value) {
-      $idCompomente[] = $value->id;
-      $idCompomente1[] = $value->cabecera_id;
-      $cantidad[] = $value->cantidad;
-    }
-    $valortotal = array_sum($cantidad);
- //    dd($valortotal);
-
-    $Valores = $validarCampo['CantidadRecibida'];
-    $valorempaque = $validarCampo['empaque'];
-    $valorsolo = array_values($Valores);
-    $valor = array_keys($Valores);
-    $empa = array_values($valorempaque);
-    //dd($valorobserva);
-  for ($i=0; $i <count($idCompomente) ; $i++) {
-      $valores1 = $idCompomente[$i];
-      $key = $valor[$i];
-      $valores2 = $idCompomente1[$i];
-      $valores3 = $valorsolo[$i];
-      $valores4 = $empa[$i];
- //    dd($valores1, $valores3, $key);
-   $GuardarConfirmacion = Confirmacion_maquila::create([
-     'cabecera_id' => $valores2,
-     'produccione_id'=> $key,
-     'cantidad_confirmada' => $valores3,
-     'empaque' => $valores4
-   ]);
- }
-
- $valorbase = array_sum($valorsolo);
- if ($valortotal == $valorbase) {
-     $hgsr = DB::table('guia_remicions')
-     ->where('cabecera_id', $this->Inf->id)
-     ->update(['estado_maquila' => 2,
-       'user_id_confirmar' => auth()->user()->id,
-       'observacion' => $this->Observacion,
-     ]);
-     $hgcabecera = DB::table('cabeceras')
-     ->where('id', $this->Inf->id)
-     ->update(['estado' => 3]);
- }else {
-     $hgsr = DB::table('guia_remicions')
-     ->where('cabecera_id', $this->Inf->id)
-     ->update(['user_id_confirmar' => auth()->user()->id,
-     'observacion' => $this->Observacion]);
-
-     $hgcabecera = DB::table('cabeceras')
-     ->where('id', $this->Inf->id)
-     ->update(['estado' => 3]);
- }
-
-     Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionGuiasConfirmada($this->Inf->id));
-
-     $this->emit('mensaje', 'Guardado exitosamente');
-
-     return redirect()->route('adm.Guias.confirmacion.maquila.index');
-   }
-
 
     function ActualizacionCampos()
     {
@@ -214,7 +161,7 @@ class ConfirmarMaquila extends Component
         'observacion' => $this->Observacion]);
     }
 
-    Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionGuiasCompleta($this->Inf->id));
+    Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net', 'OcortezH@ransa.net'])->send(new NotificacionGuiasCompleta($this->Inf->id));
 
       $this->emit('mensaje', 'Guardado exitosamente');
 

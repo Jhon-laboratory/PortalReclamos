@@ -43,9 +43,10 @@
      }
 
      .naranja{
-        color: #F29104;
+        color: #585858;
         margin-left: 0.90cm;
         margin-bottom: 0.60cm;
+        font-size: 13px;
      }
     
       hr, .grosor{
@@ -74,19 +75,16 @@
         }
     </style>
 
-    <title>Informe Muestreo</title>
+    <title>Reporte de muestreo {{$pdf->contenedor}}</title>
   </head>
   <body>
     <header>
         <img src="img/logo.png" width="300">
          <img src="img/logo3.png" width="600">
-
-         <div class="naranja">
-            <label><strong>La información del producto detallado en este reporte corresponde exclusivamente a la muestra tomada en esta inspección.</strong></label>
-         </div>
-
     </header>
-    
+    <div class="naranja">
+        <label><strong>La información del producto detallado en este reporte corresponde exclusivamente a la muestra tomada en esta inspección.</strong></label>
+     </div>
     <p class="text-center" style="font-size:35px;"><strong> Datos Generales </strong></p>
     <hr class="grosor"/>
     <div class="text-center pt-3">
@@ -132,7 +130,7 @@
             <tr>
                 <td align="left" class="border border-dark" >
                     <strong>
-                    Almacen:
+                    Almacén:
                     </strong>
                 </td>
                 <td  class="border border-dark text-center">
@@ -148,7 +146,7 @@
                 </td>
                 <td align="left" class="border border-dark" >
                     <strong>
-                Guia de Remición:
+                Guia de Remisión:
                    </strong>
                 </td>
                 <td class="border border-dark text-center">
@@ -162,25 +160,25 @@
         <div class="text-center">
        <table align="left" cellspacing="0" cellspacing="3">
             <tr class="cabecera text-white" align="center">
-                <td colspan="18" class="border border-dark"><strong>Verificacion de los Productos</strong></td>
+                <td colspan="18" class="border border-dark"><strong>Verificación de los Productos</strong></td>
             </tr>
             
             <tr>
                 <td align="center" class="border border-dark">
                     <label class="" style="font-size:10px;">
                 <strong>
-                    Sku:
+                    Sku Quala:
                 </strong>
                     </label>
                 </td> 
                 
-                <td align="center" class="border border-dark">
+                {{-- <td align="center" class="border border-dark">
                     <label class="" style="font-size:10px;">
                 <strong>
-                    Sku ul:
+                    Sku UL:
                 </strong>
                     </label>
-                </td>    
+                </td>     --}}
                 
                 <td align="center" class="border border-dark">
                     <label style="font-size:10px;">
@@ -196,6 +194,14 @@
                     Cantidad Recibida:
                     </strong>
                 </label>
+                </td>
+
+                <td align="center" class="border border-dark">
+                    <label class="" style="font-size:10px;">
+                <strong>
+                    Fecha vencimiento:
+                </strong>
+                    </label>
                 </td>
 
                 <td align="center" class="border border-dark">
@@ -249,7 +255,7 @@
                 <td align="center" class="border border-dark">
                     <label class="" style="font-size:10px;">
                     <strong>
-                    Vida Útil:
+                    Vida Útil (Dias):
                    </strong>
                 </label>
                 </td>
@@ -333,9 +339,9 @@
                     {{$evidencias->Data_logistica->sku_quala}}
                  </td>
                  
-                 <td class="border border-dark" style="font-size:12px;">
+                 {{-- <td class="border border-dark" style="font-size:12px;">
                         {{$evidencias->Data_logistica->sku_unilever}}
-                 </td>
+                 </td> --}}
 
                  <td class="border border-dark text-center" style="font-size:12px;">
                     {{$evidencias->Data_logistica->descripcion}}
@@ -344,6 +350,10 @@
                  <td class="border border-dark text-center" style="font-size:12px;">
                     {{$evidencias->cantidad}}
                  </td>
+
+                 <td class="border border-dark" style="font-size:12px;">
+                    {{$evidencias->fecha_vencimiento}}
+                  </td> 
 
                  <td class="border border-dark text-center" style="font-size:12px;">
                     {{$evidencias->Tamaño_muestra->Niveles_estandar->name}}
@@ -415,7 +425,7 @@
     </div>
 
     <div class="page-break"></div>
-    <p class="text-center pt-3" style="font-size:35px;"><strong> Registro de Producto mal estado </strong></p>
+    <p class="text-center " style="font-size:35px;"><strong> Estatus de Producto </strong></p>
        <hr class="grosor"/>
        {{-- <div class="container pt-5">
         <div class="row">
@@ -429,7 +439,7 @@
    <div class="text-center">
     <table align="left" cellspacing="0" cellspacing="3">
          <tr class="cabecera text-white" align="center">
-             <td colspan="9" class="border border-dark"><strong>Verificacion de los Productos</strong></td>
+             <td colspan="9" class="border border-dark"><strong>Detalle de novedades</strong></td>
          </tr>
          <tr>
             <td align="center" class="border border-dark">
@@ -534,7 +544,7 @@
                 {{-- <td class="border border-dark text-center" style="font-size:12px;">
                     {{$evidencias->aql_defecto->Ac}} {{$evidencias->aql_defecto->rec}}
                 </td> --}}
-
+ 
                 <td class="border border-dark text-center" style="font-size:12px;">
                     {{$evidencias->Defecto->descripcion}}
                 </td>

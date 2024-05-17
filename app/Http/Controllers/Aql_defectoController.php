@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Aql_defecto;
-use App\Models\Data_logistica;
 use App\Models\Matriz_defecto;
 use App\Models\Tamano_muestra;
 use Illuminate\Http\Request;
@@ -47,22 +46,22 @@ class Aql_defectoController extends Controller
     {
         //
         $validar = $request->validate([
-        'letra_nivel'=>'required',
-        'aceptacion'=>'required',
-        'aql'=>'required',
-        'rechazo'=>'required',
-        ]);
-
-        $Aql = Aql_defecto::create([
-            'tamano_muestra_id'=>$validar['letra_nivel'],
-            // 'matriz_defecto_id'=>$validar['Matriz'],
-            // 'Marca'=>$validar['Marca'],
-            'Ac'=>$validar['aceptacion'],
-            'Aql'=>$validar['aql'],
-            'Rec'=>$validar['rechazo'],
-        ]);
-
-      return redirect()->route('adm.Aql.index');
+            'letra_nivel'=>'required',
+            'aceptacion'=>'required',
+            'aql'=>'required',
+            'rechazo'=>'required',
+            ]);
+    
+            $Aql = Aql_defecto::create([
+                'tamano_muestra_id'=>$validar['letra_nivel'],
+                // 'matriz_defecto_id'=>$validar['Matriz'],
+                // 'Marca'=>$validar['Marca'],
+                'Ac'=>$validar['aceptacion'],
+                'Aql'=>$validar['aql'],
+                'Rec'=>$validar['rechazo'],
+            ]);
+    
+          return redirect()->route('adm.Aql.index');
     }
 
     /**

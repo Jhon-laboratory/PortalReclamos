@@ -78,7 +78,7 @@
         }
     </style>
 
-    <title>Checklist de Transporte</title>
+    <title>Checklist de Transporte {{$pdf->contenedor}}</title>
   </head>
   <body>
     <header>
@@ -145,7 +145,7 @@
                    </strong>
                 </td>
                 <td colspan="2" class="border-bottom border-dark text-center" style="font-size:12px;">
-                    {{$pdf->hora_recepcion}}
+                    {{date("H:m A",strtotime($pdf->hora_recepcion))}}
                 </td>
             </tr>
             <tr>
@@ -160,7 +160,7 @@
             
                 <td align="left" class="" style="font-size:12px;">
                     <strong>
-                sello:
+                Sello de seguridad:
                    </strong>
                 </td>
                 <td colspan="2" class="border-bottom border-dark text-center" style="font-size:12px;">
@@ -243,7 +243,7 @@
              </strong>  
           </td> 
             <td  class="border border-dark text-center" style="font-size:12px;">
-            {{$pdf->Checklist->vr6}}
+                            {{$pdf->Checklist->vr6}}
          </td>
           </tr>
           <tr>
@@ -322,7 +322,7 @@
      <tr>
          <td align="left" class="border border-dark" style="font-size:12px; width: 480px">
          <strong>
-         6. No existe derrame de producto terminado. 
+         6. No existe derrame de producto terminado, materias primas o material de empaque. 
          </strong>  
      </td> 
          <td  class="border border-dark text-center" style="font-size:12px;">
@@ -339,22 +339,35 @@
       <td  class="border border-dark text-center" style="font-size:12px;">
           {{$pdf->checklist->vd7}}
       </td>
-      </tr> 
+      </tr>
+
+  {{-- <tr>
+      <td align="left" class="border border-dark" style="font-size:12px; width: 480px">
+      <strong>
+      8. ME/MP ingreso con certificados de calidad. 
+      </strong>  
+  </td> 
+      <td  class="border border-dark text-center">
+          {{$pdf->checklist->vd8}}
+      </td>
+      </tr> --}}
 
  <tr>
      <td align="left" class="border border-dark" style="font-size:12px; width: 480px">
      <strong>
-     8. El material tiene minimo 70% de vida útil. 
+     9. El material tiene minimo 70% de vida útil. 
      </strong>  
  </td> 
      <td  class="border border-dark text-center" style="font-size:12px;">
          {{$pdf->checklist->vd9}}
      </td>
-     </tr>        
-</table>
+     </tr>
+            
+    </table>
 
     <div class="page-break"></div>
 
+    <p class="text-center" style="font-size:25px;"><strong> Detalle de producto recibido</strong></p>
     <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3" style="font-size:12px;">
         <thead>
         <tr>
@@ -375,15 +388,15 @@
             </td>
             <td class="border border-dark text-center">
                 <strong>
-                    Lote
+                    Fecha Vencimiento
                 </strong>
             </td>
             
         </tr>
     </thead>
     <tbody>
-        @foreach ($pdf->evidencia as $Evidencias)
-        <tr>
+        @foreach ($pdf->evidencia as $Evidencias )
+        <tr >
            <td class="border border-dark text-center">
             {{$Evidencias->Data_logistica->sku_quala}}
            </td>
@@ -397,16 +410,16 @@
            </td>
 
            <td class="border border-dark text-center">
-            {{$Evidencias->lote}}
+            {{$Evidencias->fecha_vencimiento}}
            </td>
         </tr>
-        @endforeach 
+        @endforeach
         
     </tbody>
     </table>
 
-    <p class="text-center pt-3" style="font-size:25px;"><strong> Producto / Defectuoso</strong></p>
-    <p class="text-center" style="font-size: 12px;">Se detalla producto defectuoso detectado durante la descarga.</p>
+    <p class="text-center pt-3" style="font-size:25px;"><strong> Detalle de producto defectuoso</strong></p>
+    <p class="text-center" style="font-size: 12px;">Producto defectusoso detectado durante la descarga.</p>
        <hr class="grosor"/>
      
     <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3" style="font-size:12px;">
@@ -427,11 +440,11 @@
                     Cantidad
                 </strong>
             </td>
-            <td class="border border-dark text-center">
+            {{-- <td class="border border-dark text-center">
                 <strong>
-                    Lote
+                   Fecha de vencimiento
                 </strong>
-            </td>
+            </td> --}}
             <td class="border border-dark text-center">
                 <strong>
                     Defectos
@@ -450,7 +463,7 @@
         </tr>
     </thead>
     <tbody>
-        @forelse ($pdf->Defecto as $defectos)
+        @forelse ($pdf->Defecto as $defectos )
         <tr >
            <td class="border border-dark">
             {{$defectos->sku->sku_quala}}
@@ -464,9 +477,14 @@
             {{$defectos->cantidades}} {{$defectos->caja_uni}}
            </td>
 
-           <td class="border border-dark">
-            {{$defectos->lotes}}
-           </td>
+           {{-- @if ($pdf->evidenecia->Data_logistica->sku_quala == $pdf->Defecto->sku->sku_quala) --}}
+           {{-- <td class="border border-dark">
+            @foreach($defectos->Evidencias as $Evidencia)
+            {{$Evidencia->fecha_vencimiento}}
+             @endforeach
+            </td> 
+            @endif --}}
+           
 
            <td class="border border-dark">
             {{$defectos->estado}}
@@ -476,7 +494,7 @@
             {{$defectos->observacion}}
            </td>
 
-           <td class="border border-dark text-center" style="width: 350px;">
+           <td class="border border-dark" style="width: 300px;">
             <div class="row">
             <div class="col-md-3 mb-4 mt-3">
             @foreach ($defectos->Imagen_check as $imagenes)
@@ -497,21 +515,6 @@
     </tbody>
     </table>
        
-    {{-- <div class="page-break"></div>
-    <h1 class="text-center pt-3">3. Registro Fotográfico</h1>
-       <hr class="grosor"/>
-       <div class="container pt-5">
-        <div class="row">
-            <div class="col-md-12 mb-2"> --}}
-       {{-- @foreach ($pdf->imagenes as $imagen )
-            <img src="{{public_path('storage/evidencia_muestreo/').trim($imagen->name)}}" width="200" height="200" class="img-thumbnail "> 
-       @endforeach --}}
-    {{-- </div>
-    </div>
-   </div> --}}
-
-
-
        {{-- <footer>
         <p class="fw-bold">FCME-0174
             Rev. 02 </p>

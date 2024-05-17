@@ -23,7 +23,6 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="x_panel">
                         <div class="x_title">
-                            {{-- <h2>Información</h2> --}}
                             <ul class="nav navbar-right panel_toolbox">
                                 <li>
                                     <x-jet-button type="button" data-bs-toggle="modal"
@@ -43,10 +42,10 @@
                                 <a href="{{ route('adm.reclamo') }}"
                                     class="btn btn-sm btn-orange-500">Regresar</a>
                             </div>
-                            <div class="row m-0 mt-3">
-                                <fieldset class="border border-2 rounded mb-2">
+                                <fieldset class="border border-2 rounded mb-2 mt-3">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-green-500 text-white ps-5 ms-4">Información general</legend>
                                     <legend class="rounded float-none d-sm-none bg-green-500 text-white fs-6 p-1">Información general</legend>
+                                 <div class="row m-0 ">
                                 <div class="col-sm-12 col-md-4">
                                     <div class="mb-3">
                                         <label for="exampleFormControlInput1"
@@ -111,10 +110,10 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 col-md-6">
+                                <div class="col-sm-12 col-md-12">
                                     <div class="mb-3">
                                         <label for="exampleFormControlInput1"
-                                            class="form-label text-lead-900">Descripcion</label>
+                                            class="form-label text-lead-900">Descripción</label>
                                         <div class="text-lead-500 fs-6">
                                               {{$solicitude->Descripcion}} 
                                         </div>
@@ -123,40 +122,43 @@
                             </fieldset>
                             <fieldset class="border border-2 rounded">
                                 <legend class="rounded w-50 d-none d-sm-block float-none bg-green-500 text-white ps-5 ms-4">Tratamiento del reclamo</legend>
-                                <legend class="rounded float-none d-sm-none bg-green-500 text-white fs-6 p-1">Tratamiento del reclamo</legend> 
+                                <legend class="rounded float-none d-sm-none bg-green-500 text-white fs-6 p-1">Tratamiento del reclamo</legend>
                             <div class="col-sm-12 col-md-6">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
-                                        class="form-label text-lead-900">Coordinador Responsable</label>
+                                        class="form-label text-lead-900">Responsable</label>
                                     <div class="text-lead-500 fs-6">
-                                         {{$solicitude->investigacion->Empleados->name.' '.$solicitude->investigacion->Empleados->lastname}} 
+                                         {{$solicitude->clasificacion->users->name}} 
                                     </div>
                                 </div>
                             </div> 
                             <div class="col-sm-12 col-md-6">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
-                                        class="form-label text-lead-900">Correcion</label>
+                                        class="form-label text-lead-900">Corrección</label>
                                     <div class="text-lead-500 fs-6">
                                         {{$solicitude->investigacion->correccion}}
                                     </div>
                                 </div>
                             </div> 
-                            {{-- @isset( $solicitude->ishikawa->causa ) --}}
-                            <div class="col-sm-6 col-md-6">
+                            <fieldset class="border border-white">
+                            <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Análisis causa - Metodologia Ishikawa</legend>
+                              <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Análisis causa - Metodologia Ishikawa</legend>
+                            
+                            <div class="col-sm-12 col-md-6">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
                                         class="form-label text-lead-900">Categoria</label>
                                     <div class="text-lead-500 fs-6">
                                         <ul>
-                                        @foreach ( $solicitude->ishikawa as $ishikaw )
+                                         @foreach ( $solicitude->ishikawa as $ishikaw )
                                         <li>{{$ishikaw->categoria}}</li>
-                                        @endforeach
+                                        @endforeach 
                                     </ul>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-6 col-md-6">
+                            <div class="col-sm-12 col-md-6">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
                                         class="form-label text-lead-900">Causa</label>
@@ -164,39 +166,43 @@
                                         <ul>
                                         @foreach ( $solicitude->ishikawa as $ishikaw )
                                         <li>{{$ishikaw->causa}}</li>
-                                        @endforeach
+                                        @endforeach 
                                     </ul>
                                     </div>
                                 </div>
-                            </div>                           
-                            {{-- @endisset --}}
-                            <div class="col-sm-6 col-md-6">
+                            </div>
+                        </fieldset>
+                            <fieldset class="border border-white">
+                                <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Análisis causa - efecto: 5 porqués</legend>
+                                  <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Análisis causa - efecto: 5 porqués</legend>
+                                
+                            <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
                                         class="form-label text-lead-900">Por que 1</label>
                                     <div class="text-lead-500 fs-6">
                                         <ul>
-                                        @foreach ( $solicitude->Analisis as $Analisi )
+                                         @foreach ( $solicitude->Analisis as $Analisi )
                                         <li>{{$Analisi->porque1}}</li>
-                                        @endforeach
+                                        @endforeach 
                                     </ul>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-6 col-md-6">
+                            <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
                                         class="form-label text-lead-900">Por que 2</label>
                                     <div class="text-lead-500 fs-6">
                                         <ul>
-                                        @foreach ( $solicitude->Analisis as $Analisi )
+                                         @foreach ( $solicitude->Analisis as $Analisi )
                                         <li>{{$Analisi->porque2}}</li>
-                                        @endforeach
+                                        @endforeach 
                                     </ul>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-6 col-md-6">
+                            <div class="col-sm-12 col-md-2">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
                                         class="form-label text-lead-900">Por que 3</label>
@@ -204,51 +210,59 @@
                                         <ul>
                                         @foreach ( $solicitude->Analisis as $Analisi )
                                         <li>{{$Analisi->porque3}}</li>
-                                        @endforeach
+                                        @endforeach 
                                     </ul>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-6 col-md-6">
+                            <div class="col-sm-12 col-md-2">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
                                         class="form-label text-lead-900">Por que 4</label>
                                     <div class="text-lead-500 fs-6">
                                         <ul>
-                                        @foreach ( $solicitude->Analisis as $Analisi )
+                                         @foreach ( $solicitude->Analisis as $Analisi )
                                         <li>{{$Analisi->porque4}}</li>
-                                        @endforeach
+                                        @endforeach 
                                     </ul>
                                     </div>
                                 </div>
                             </div>
-                                 <div class="col-sm-6 col-md-12">
+                                 <div class="col-sm-12 col-md-2">
                                     <div class="mb-3">
                                         <label for="exampleFormControlInput1"
                                             class="form-label text-lead-900">Por que 5</label>
                                         <div class="text-lead-500 fs-6">
                                             <ul>
-                                            @foreach ( $solicitude->Analisis as $Analisi )
+                                             @foreach ( $solicitude->Analisis as $Analisi )
                                             <li>{{$Analisi->porque5}}</li>
-                                            @endforeach
+                                            @endforeach 
                                         </ul>
                                         </div>
                                     </div>
                             </div>
+                        </fieldset>
+                            <fieldset class="border border-white">
+                                <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Causa fundamental</legend>
+                                <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Causa fundamental</legend>
                             <div class="col-sm-12 col-md-12">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
-                                        class="form-label text-lead-900">Causa Raiz</label>
+                                        class="form-label text-lead-900">Causa Raíz</label>
                                     <div class="text-lead-500 fs-6">
                                         {{$solicitude->investigacion->causa_raiz}}
                                     </div>
                                 </div>
                             </div> 
-                           
+                        </fieldset>
+                            <fieldset class="border border-white">
+                                <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Planes de acciones</legend>
+                                <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Planes de acciones</legend>
+                            
                             <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
-                                        class="form-label text-lead-900">Planes de acciones</label>
+                                        class="form-label text-lead-900">Plan de acción</label>
                                     <div class="text-lead-500 fs-6">
                                         <ul>
                                           @foreach ($solicitude->acciones as $accion) 
@@ -265,7 +279,7 @@
                                     <div class="text-lead-500 fs-6">
                                         <ul>
                                           @foreach ($solicitude->acciones as $accion) 
-                                        <li>{{$accion->Empleado->name.' '.$accion->Empleado->lastname}}</li>
+                                        <li>{{$accion->userse->name}}</li>
                                         @endforeach  
                                         </ul>
                                     </div>
@@ -284,26 +298,30 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-6 col-md-4">
+                        </fieldset>
+                            <fieldset class="border border-white">
+                                <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Eficacia</legend>
+                                <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Eficacia</legend>
+                           
+                            <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
-                                        class="form-label text-lead-900">Evaluacion de Eficacia</label>
+                                        class="form-label text-lead-900">Evaluación de Eficacia</label>
                                     <div class="text-lead-500 fs-6">
                                         {{$solicitude->investigacion->evaluacion_eficacia}}
                                     </div>
                                 </div>
                             </div> 
-                            
-                            <div class="col-sm-6 col-md-6">
+                            <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
-                                        class="form-label text-lead-900">Coordinador Responsable</label>
+                                        class="form-label text-lead-900">Supervisor Responsable</label>
                                     <div class="text-lead-500 fs-6">
-                                        {{$solicitude->investigacion->Empleados->name.' '.$solicitude->investigacion->Empleados->lastname}}
+                                        {{$solicitude->investigacion->user->name}}
                                     </div>
                                 </div>
                             </div>  
-                            <div class="col-sm-6 col-md-2">
+                            <div class="col-sm-12 col-md-4">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
                                         class="form-label text-lead-900">Fecha Propuesta</label>
@@ -311,13 +329,17 @@
                                         {{$solicitude->investigacion->fecha_programada->format('d/m/y')}}
                                     </div>
                                 </div>
-                            </div> 
-                
+                            </div>
+                        </fieldset> 
                             @isset($solicitude->investigacion->cumplimiento)
-                            <div class="col-sm-6 col-md-6">
+                            <fieldset class="border border-white">
+                                <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Resultado de Eficacia</legend>
+                                <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Resultado de Eficacia</legend>
+                            </fieldset>
+                            <div class="col-sm-12 col-md-6">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
-                                        class="form-label text-lead-900">Resultado Obtenido</label>
+                                        class="form-label text-lead-900">Evidencia de evaluación de Eficacia</label>
                                     <div class="text-lead-500 fs-6">
                                         {{$solicitude->investigacion->observacion}}
                                     </div>
@@ -335,7 +357,7 @@
                             <div class="col-sm-6 col-md-3">
                                 <div class="mb-3">
                                     <label for="exampleFormControlInput1"
-                                        class="form-label text-lead-900">Cumplimiento</label>
+                                        class="form-label text-lead-900">¿Es Eficaz?</label>
                                     <div class="text-lead-500 fs-6">
                                         {{$solicitude->investigacion->cumplimiento}}
                                     </div>
@@ -343,28 +365,21 @@
                             </div>
                         </fieldset>
                             <div class="col-sm-12 col-md-12">
-                            <div class="text-center">
+                            <div class="text-center mb-3">
                                 <x-jet-button class="mt-4" wire:click="$emit('MostarAlerta', {{$solicitude->id}})">Reapertura
                                 </x-jet-button>
                             </div>
                         </div>
-                        @endisset
-                        </div> 
-                    </div>
-                         @isset($solicitude->encuesta->p1)
+                        @endisset 
+                         @isset($solicitude->encuesta->p1) 
                          <fieldset class="border border-2 rounded"> 
                             <legend class="rounded w-50 d-none d-sm-block float-none bg-green-500 text-white ps-5 ms-4">Calificación Cliente</legend>
                             <legend class="rounded float-none d-sm-none bg-green-500 text-white fs-6 p-1">Calificación Cliente</legend>
-                         <div class="col-sm-12 col-md-12">
-                            <div class="mb-4">
-                            
-                            </div>
-                        </div>
-                        <div class="col-sm-12 col-md-6">
+                        <div class="col-sm-12 col-md-12">
                             <div class="mb-3">
                                  <label for="exampleFormControlInput1"
-                                    class="form-label text-lead-900">1. ¿En términos generales qué tan satisfecho te encuentras con el proceso de tu reclamo?</label> 
-                                <div class="text-orange-500 fs-6">
+                                    class="form-label text-lead-900 fs-6">1. ¿En términos generales qué tan satisfecho te encuentras con el proceso de tu reclamo?</label> 
+                                <div class="text-lead-500 ">
                                     {{$solicitude->encuesta->p1}}
                                     <br>
                                     <label for="exampleFormControlInput1"
@@ -373,52 +388,52 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-12 col-md-6">
+                        <div class="col-sm-12 col-md-12">
                             <div class="mb-3">
                                  <label for="exampleFormControlInput1"
-                                    class="form-label text-lead-900">2. En términos generales, califique del 1 al 10 la gestión de su reclamo en cuanto a:<br>
+                                    class="form-label text-lead-900 fs-6">2. En términos generales, califique del 1 al 10 la gestión de su reclamo en cuanto a:<br>
                                     2.1. Atención (calificar del 1 al 10)</label> 
-                                <div class="text-orange-500 fs-6">
+                                <div class="text-lead-500">
                                     {{$solicitude->encuesta->p2}}
                                     <br>
                                     <label for="exampleFormControlInput1"
-                                    class="form-label text-lead-900">Observacion:</label>
+                                    class="form-label text-lead-500">Observacion:</label>
                                       {{$solicitude->encuesta->o2}}
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-12 col-md-6">
+                        <div class="col-sm-12 col-md-12">
                             <div class="mb-3">
                                  <label for="exampleFormControlInput1"
-                                    class="form-label text-lead-900">2.2. Rapidez (calificar del 1 al 10)</label> 
-                                <div class="text-orange-500 fs-6">
+                                    class="form-label text-lead-900 fs-6">2.2. Rapidez (calificar del 1 al 10)</label> 
+                                <div class="text-lead-500">
                                     {{$solicitude->encuesta->p3}}
                                     <br>
                                     <label for="exampleFormControlInput1"
-                                    class="form-label text-lead-900">Observacion:</label>
+                                    class="form-label text-lead-500">Observacion:</label>
                                       {{$solicitude->encuesta->ob3}}
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-12 col-md-6">
+                        <div class="col-sm-12 col-md-12">
                             <div class="mb-3">
                                  <label for="exampleFormControlInput1"
-                                    class="form-label text-lead-900">2.3. Solución final (calificar del 1 al 10)</label> 
-                                <div class="text-orange-500 fs-6">
+                                    class="form-label text-lead-900 fs-6">2.3. Solución final (calificar del 1 al 10)</label> 
+                                <div class="text-lead-500 ">
                                     {{$solicitude->encuesta->p4}}
                                     <br> 
                                     <label for="exampleFormControlInput1"
-                                    class="form-label text-lead-900">Observacion:</label>
+                                    class="form-label text-lead-500">Observacion:</label>
                                       {{$solicitude->encuesta->ob4}}
                                 </div>
                             </div>
                         </div>
                     </fieldset>
                          @endisset 
-            
-
                             </div>
                         </div>
+                    </div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -434,9 +449,11 @@
                 </div>
                 <div class="modal-body">
                     <div class="overflow-scroll d-block card">
+                        <div class="text-center">
                         @isset($solicitude->imagen)
-                        <img src="{{asset('storage/Reclamos/'.trim($solicitude->imagen))}}" rel="noreferrer noopener" class="card-img-top"> 
+                        <img src="{{asset('storage/Reclamos/'.trim($solicitude->imagen))}}" rel="noreferrer noopener" width="360" class="img-thumbnail modall img-fluid"> 
                         @endisset
+                        </div>
                     </div>
 
                 </div>
@@ -452,9 +469,9 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="overflow-scroll dt-block card">
-                        <div class="row">
-                         @foreach ($solicitude->Evidencia as $solicitud )                        
+                    <div class="overflow-scroll d-block card">
+                    <div class="row">   
+                            @foreach ($solicitude->Evidencia as $solicitud )                        
                          <div class="col-md-4 col-sm-4 mb-3">          
                         <a href="{{asset('storage/Evidencia/'.trim($solicitud->name))}}" target="_blank" rel="noreferrer noopener"><img src="{{asset('storage/Evidencia/'.trim($solicitud->name))}}" rel="noreferrer noopener" width="250" class="img-thumbnail img-fluid"></a>  
                         </div>
@@ -492,3 +509,4 @@ Livewire.on('MostarAlerta', solicitudeid =>{
     })
 </script>
 @endpush
+

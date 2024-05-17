@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Causal_general;
-use App\Models\Detalle_causal;
 use Illuminate\Http\Request;
 
 class Causal_generalController extends Controller
@@ -15,7 +14,8 @@ class Causal_generalController extends Controller
      */
     public function index()
     {
-        //
+     //se hace el select de todo los datos y se compacta la variable donde contiene el dato.
+
         $generals = Causal_general::where('country_id', auth()->user()->Employee->warehouse->city->country->id)->get();
 
         return view('adm.Causal_general.index', compact('generals'));
@@ -28,7 +28,7 @@ class Causal_generalController extends Controller
      */
     public function create()
     {
-        //
+        //redireccion al formulario de creacion.
         return view('adm.Causal_general.create');
     }
 
@@ -40,7 +40,8 @@ class Causal_generalController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        //En el store para la validacion de los campos y para registar los datos a la base y redirecciona al index.
+
         $validated = $request->validate([
             'name' => 'required',
         ]);
@@ -59,9 +60,9 @@ class Causal_generalController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Causal_general $causal_general)
+    public function show(Causal_general $Causal_general)
     {
-        //
+        //aqui define el modelo con estan todo los datos.
     }
 
     /**

@@ -2,21 +2,23 @@
 
 namespace App\Http\Livewire\Guest;
 
-use App\Models\sede;
-use Livewire\Component;
-use App\Models\solicitude;
-use App\Models\tipo_reclamo;
-use Livewire\WithFileUploads;
-use App\Models\servicio_ransa;
-use App\Mail\notificacionregistro;
-use App\Models\Adicional;
+use App\Models\Sede;
 use App\Models\Country;
+use Livewire\Component;
+use App\Models\Adicional;
+use App\Models\Solicitude;
+use App\Models\Tipo_reclamo;
+use Livewire\WithFileUploads;
+use App\Models\Servicio_ransa;
+use App\Mail\notificacionRegistro;
 use Illuminate\Support\Facades\Mail;
 
 class ReclamoCliente extends Component
 {
+   // Este metodo sirve para guardar las images y crear la carpetas en la ruta definida.
     use WithFileUploads;
 
+    // Se define la variables que se va usar por eso se la pone publica.
     public $Nombres;
     public $email;
     public $celular;
@@ -33,39 +35,35 @@ class ReclamoCliente extends Component
     public $titulo;
     public $adicionals = null;
     public $tipos;
-    public $paises;
     public $servicios;
-    public $cuontries;
     public $sedes;
+    public $cuontries;
+    public $paises;
     public $notificacionregistro;
 
+    // Aqui se hace la validacion de los campos declarado.
     protected $rules = [
     'Nombres' => ['required', 'max:60', 'regex:/^[\pL\s]+$/u'],
     'email' => ['required', 'email','max:50'],
-    'celular' => ['required', 'max:10'],
-    'Empresa' => 'required',
+    'celular' => ['required', 'numeric'],
+    'Empresa' => ['required', 'regex:/^[\pL\s]+$/u'],
     'sede' => 'required',
     'tipo' => 'required',
     'sub_servicio' => 'required',
     'servicio' => 'required',
-    'cuontries' => 'required',
-    'fecha' => 'required',
+    'fecha' => ['required', 'date'],
     'descripcion' => ['required', 'regex:/^(?=.*[a-zA-Z])(?=[^{}[\]+*]+$)/'],
-    'titulo' => 'required',
-    'imagen' => ['nullable','max:3024','image','mimes:jpeg,png,jpg']
+    'titulo' => ['required', 'regex:/^(?=.*[a-zA-Z])(?=[^{}[\]+*]+$)/'],
+    'imagen' => ['nullable','max:3024','image','mimes:jpeg,png,jpg,svg']
     ];
 
-    // public function updated($propertyName)
-    // {
-    //     $this->validateOnly($propertyName);
-    // }
-
+    // Aqui donde se una consulta y se montrara un sola vez.
     public function mount()
     {
-        //   $this->servicios = servicio_ransa::all();
-          $this->tipos = tipo_reclamo::all();
+        //   $this->servicios = Servicio_ransa::all();
+          $this->tipos = Tipo_reclamo::all();
           $this->paises = Country::all();
-        //   $this->sedes = sede::all();
+        //   $this->sedes = Sede::all();
     }
 
     public function updatedcuontries($country_id)
@@ -77,16 +75,18 @@ class ReclamoCliente extends Component
         $this->servicios = servicio_ransa::where('country_id', $country_id)->get();
     }
 
+    // Aqui en el select dinamico.
     public function updatedservicio($servicio_ransa_id)
     {
        $this->adicionals = Adicional::where('servicio_ransa_id', $servicio_ransa_id)->get();
     }
 
+    //Esta es la funcion para registar el reclamo hace la validacion se define la ruta de la imagen en donde va ser guardada despues de guardar se envia el correo al cliente del registro.
     public function RegistarReclamo()
     {
           $datos = $this->validate();
 
-      if (!is_null($this->imagen)) {
+        if (!is_null($this->imagen)) {
         $imagen = $this->imagen->store('public/Reclamos');
         $datos['imagen'] = str_replace('public/Reclamos/',' ', $imagen);
         }
@@ -105,7 +105,7 @@ class ReclamoCliente extends Component
 
         $codigo = codigos();
 
-      $this->notificacionregistro = solicitude::create([
+      $this->notificacionregistro = Solicitude::create([
             'nombre' => $datos['Nombres'],
             'correo' => $datos['email'],
             'celular' => $datos['celular'],
@@ -114,7 +114,6 @@ class ReclamoCliente extends Component
             'tipo_reclamo_id' => $datos['tipo'],
             'servicio_ransa_id' => $datos['servicio'],
             'adicional_id' => $datos['sub_servicio'],
-            'country_id' => $datos['cuontries'],
             'codigo_generado' => $codigo,
             'Descripcion' => $datos['descripcion'],
             'titulo' => $datos['titulo'],
@@ -125,12 +124,11 @@ class ReclamoCliente extends Component
 
         switch ($this->notificacionregistro->sede->cuidad->country->id) {
             case '1':
-                Mail::to([$this->email])->cc("stevemontenegro_9@hotmail.com")->send(new notificacionregistro($this->notificacionregistro));
+                Mail::to([$this->email])->cc(["EGananR@ransa.net", "smontenegrot@ransa.net"])->send(new notificacionRegistro($this->notificacionregistro));
                 break;
-                case '2':
-                    Mail::to([$this->email])->cc("stevenmontorres96@gmail.com")->send(new notificacionregistro($this->notificacionregistro));
-                    break;
-
+            case '2':
+                Mail::to([$this->email])->cc(["smontenegrot@ransa.net"])->send(new notificacionRegistro($this->notificacionregistro));
+                break;
             default:
                 # code...
                 break;
@@ -143,13 +141,14 @@ class ReclamoCliente extends Component
 
         $this->emit('alert','Muchas gracias, nuestro equipo ya recibió tu solicitud. Pronto te enviaremos una respuesta');
 
-        session()->flash('mensaje','');
+        session()->flash('mensaje', ' ');
 
          redirect()->back();
     }
 
+    // Es la rendiracion del formulario.
     public function render()
     {
-        return view('livewire.guest.reclamo-cliente')->layout('layouts.guest2');
+        return view('livewire.guest.reclamo-cliente')->layout('layouts.guest2');;
     }
 }

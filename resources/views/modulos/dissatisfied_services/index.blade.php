@@ -9,10 +9,7 @@
                 <div class="title_right">
                     <div class="col-md-5 col-sm-5   form-group pull-right top_search">
                         <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Search for...">
-                            <span class="input-group-btn">
-                                <button class="btn btn-default" type="button">Go!</button>
-                            </span>
+                            <a href="https://app.powerbi.com/view?r=eyJrIjoiY2Y5YmZhYTgtMzJlMC00OGE5LTllYWUtYzQ5Y2JmNjBjNmRhIiwidCI6IjMyZTAxNzYzLTQxZTItNDA5My1hZWQ2LTVhZjFmOWMzNzk2NSJ9" class="btn btn-sm btn-green-400 text-white" target="_blank">Indicador Power BI</a>
                         </div>
                     </div>
                 </div>
@@ -23,29 +20,23 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <div class="x_panel">
-                        <div class="x_title"> 
-                            <h2>Listado de Notificaciones Pendientes hola</h2>
+                        <div class="x_title">
+                            <h2>Listado de Notificaciones Pendientes</h2>
                             <div class="clearfix"></div>
                         </div>
                         <div class="x_content">
                             <div class="mb-2">
                                 <button data-bs-toggle="modal" data-bs-target="#downloadNotification"
                                     class="btn btn-green-400 text-white">Descargar Data</button>
-                                    {{--<input type="submit" data-bs-toggle="modal" id="almacen-GYE"
-                                    class="btn btn-green-400 text-white" value="Almacén GYE"/>
-                                    <input type="submit" data-bs-toggle="modal" id="almacen-UIO"
-                                    class="btn btn-green-400 text-white" value="Almacén UIO"/>--}}
-                                    </div>
                             </div>
-                           
                             <table id="table_notification_dissatisfactions"
                                 class="text-green-500 table align-middle table-hover dt-responsive" style="width:100%">
                                 <thead>
                                     <tr>
                                         <th>id</th>
-                                        <th data-priority="1">Almacen</th>
+                                        <th data-priority="1">Almacén</th>
                                         <th>Tipo</th>
-                                        <th>Proceso</th>
+                                        <th>Procesos</th>
                                         <th data-priority="1">Cliente</th>
                                         <th data-priority="2">Reportado</th>
                                         <th>Estado</th>

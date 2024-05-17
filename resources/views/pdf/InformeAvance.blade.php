@@ -97,6 +97,56 @@
 
 
 <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
+@if ($ia->solicitud == 'Trabajo x hora')
+<tr>
+    <th class="border-2 border-dark text-center">
+        fecha
+    </th>
+    <th class="border-2 border-dark text-center">
+        Ot
+    </th>
+    <th class="border-2 border-dark text-center">
+        Guia#
+    </th>
+    <th class="border-2 border-dark text-center">
+        Proveedor
+    </th>
+</tr>
+<tr>
+        <td class="border-2 border-dark text-center">
+            {{ $ia->fecha }}
+        </td>
+        <td class="border-2 border-dark text-center">
+            {{ $ia->codigo }}
+        </td>
+        <td class="border-2 border-dark text-center">
+            {{ $ia->GuiaMaquilas->n_guia }}
+        </td>
+        <td class="border-2 border-dark text-center">
+            {{ $ia->Proveedores->social_reason }}
+        </td>
+      </tr>
+
+      <tr>
+        <th class="border-2 border-dark text-center">
+            Cliente
+        </th>
+        <th colspan="3" class="border-2 border-dark text-center">
+            Actividad
+        </th>
+      </tr>
+      <tr>
+        <td class="border-2 border-dark text-center">
+            {{ $ia->Clientes->social_reason }}
+        </td>
+        <td colspan="3" class="border-2 border-dark text-center">
+            {{--  style="white-space: pre-line;"  --}}
+            @foreach ( $ia->Tarifarios as $Activid )
+                {{ $Activid->actividad }},
+            @endforeach
+        </td>
+      </tr>
+@else
         <tr>
             <th class="border-2 border-dark text-center">
                 Fecha
@@ -125,6 +175,7 @@
             {{ $ia->Proveedores->social_reason }}
         </td>
       </tr>
+
       <tr>
         <th class="border-2 border-dark text-center">
             Cliente
@@ -139,8 +190,8 @@
             Cantidad
         </th>
       </tr>
-      <tr>
 
+      <tr>
         <td class="border-2 border-dark text-center">
             {{ $ia->Clientes->social_reason }}
         </td>
@@ -188,108 +239,77 @@
              @endphp
            </td>
       </tr>
-
+  @endif
 </table>
-
-{{--  @php
-$hola2 = App\Models\Programacione::where('cabecera_id', $ia->id)->get();
-foreach($hola2 as $hola1){
-  $holas[] = $hola1->fecha;
-}
-$string = implode(",",$holas);
-$todos = App\Models\Avance_produccione::whereDate('created_at', '=', $string)->get();
-echo $todos;
-$hola = APP\Models\Avance_produccione::where('created_at', 'like', '%'.$holas[0].'%')->get();
-echo $hola;
-
-@endphp  --}}
-
-{{--  <h2 class="text-center mt-5"><strong> Reporte de Avances</strong></h2>
-    <hr class="grosor"/>  --}}
-{{--
-    <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
-
-    <tr>
-        <th class="border-2 border-dark text-center">
-
-        </th>
-    @foreach ($ia->AvancesMaquila as $Programa )
-        <th class="border-2 border-dark text-center">
-         {{ $Programa->Avanceactividad->dia }}
-        </th>
-   @endforeach
-    </tr>
-    <tr>
-    <th class="border-2 border-dark text-center">
-     Fecha
-    </th>
-    @foreach ($ia->AvancesMaquila as $Programa )
-    <td class="border-2 border-dark text-center">
-     {{ $Programa->Avanceactividad->fecha }}
-    </td>
-    @endforeach
-    </tr>
-    <tr>
-    <th class="border-2 border-dark text-center">
-       Cantidad Programada
-    </th>
-    @foreach ( $ia->AvancesMaquila as $Programa )
-     <td class="border-2 border-dark text-center">
-        {{ $Programa->Avanceactividad->cantidad }}
-     </td>
-    @endforeach
-    </tr>
-    <tr>
-    <th class="border-2 border-dark text-center">
-       Avance
-    </th>
-    @foreach ($ia->AvancesMaquila as $Avances )
-    <td class="border-2 border-dark text-center">
-        {{ $Avances->Cantidad_avance }} {{ $Avances->unidades_caja }}
-    </td>
-    @endforeach
-    </tr>
-    <tr>
-    <th class="border-2 border-dark text-center">
-       Fecha de vecimiento
-    </th>
-    @foreach ($ia->AvancesMaquila as $Avances )
-    <td class="border-2 border-dark text-center">
-        {{ $Avances->fecha_vencimiento }}
-    </td>
-    @endforeach
-       </tr>
-    </table>  --}}
 
     <h2 class="text-center mt-5"><strong> Reporte de Avances</strong></h2>
     <hr class="grosor"/>
-
-    {{--  <table width="100%" class="pt-3" cellspacing="0" cellpadding="0" style="font-size: 13px">
-     <tr>
-        <th class="border-2 border-dark text-center">
-            Dias Programado
-        </th>
-        <th class="border-2 border-dark text-center">
-            Fecha Programada
-        </th>
-        <th class="border-2 border-dark text-center">
-            Cantidad Programada
-        </th>
-     </tr>
-     @foreach ($ia->Programacion as $Programa )
-    <tr>
-        <th class="border-2 border-dark text-center">
-         {{ $Programa->dia }}
-        </th>
-        <td class="border-2 border-dark text-center">
-            {{ $Programa->fecha }}
-           </td>
-           <td class="border-2 border-dark text-center">
-            {{ $Programa->cantidad }}
-         </td>
-        </tr>
+@if ($ia->solicitud == 'Trabajo x hora')
+<table width="100%" class="pt-3" cellspacing="0" cellpadding="0" style="font-size: 13px">
+<tr>
+    <th class="border-2 border-dark text-center">
+     Sku
+    </th>
+    <th class="border-2 border-dark text-center">
+     Descripcion
+    </th>
+    <th class="border-2 border-dark text-center">
+     Cantidad
+    </th>
+    <th class="border-2 border-dark text-center">
+     Actividades
+    </th>
+    <th class="border-2 border-dark text-center">
+      Cantidad de Avances
+    </th>
+    <th class="border-2 border-dark text-center">
+    Cantidad Restante
+    </th>
+    <th class="border-2 border-dark text-center">
+        N° Guias
+    </th>
+</tr>
+@foreach ( $ia->Componente_infor as $Componente )
+<tr>
+    <td class="border-2 border-dark text-center">
+      {{$Componente->sku}}
+    </td>
+    <td class="border-2 border-dark text-center" style="font-size: 11px;">
+      {{$Componente->descripcion}}
+    </td>
+    <td class="border-2 border-dark text-center">
+      {{$Componente->cantidad}}
+    </td>
+    <td class="border-2 border-dark text-center" style="font-size: 11px;">
+    @foreach ( $Componente->Tarifarios as $activi )
+      {{$activi->actividad}},
     @endforeach
-    </table>  --}}
+    </td>
+    <td class="border-2 border-dark text-center">
+      @foreach ($Componente->Avances_Trabajoxhora as $avance)
+          <p>{{$avance->avances}}, {{$avance->fecha}}</p>
+      @endforeach
+    </td>
+    <td class="border-2 border-dark text-center">
+    @php
+      $valor1 = $Componente->cantidad;
+      $suma = 0;
+      $valor = [];
+      foreach ($Componente->Avances_Trabajoxhora as $key) {
+        if (!in_array($key->avances, $valor)) {
+            $suma += $key->avances;
+        }
+    }
+      echo $valor1 - $suma;
+    @endphp
+    </td>
+    <td class="border-2 border-dark text-center">
+
+    </td>
+</tr>
+@endforeach
+</table>
+@else
  <table width="100%" class="pt-3" cellspacing="0" cellpadding="0" style="font-size: 13px">
     <tr>
     <th class="border-2 border-dark text-center">
@@ -348,50 +368,20 @@ echo $hola;
     </tr>
     @endforeach
    </table>
-
-
-
-    {{--  <tr>  --}}
-    {{--  <th class="border-2 border-dark text-center">
-       Cantidad Programada
-    </th>  --}}
-    {{--  @foreach ( $ia->Programacion as $Programa )
-
-    @endforeach
-    </tr>  --}}
-    {{--  <tr>
-
-    </td>
-    </tr>  --}}
-    {{--  @foreach ($ia->AvancesMaquila as $Avances )
-
-    <tr>
-    <th class="border-2 border-dark text-center">
-       Avance
-    </th>
-    <td class="border-2 border-dark text-center">
-        {{ $Avances->Cantidad_avance }} {{ $Avances->unidades_caja }}
-    </td>
-    </tr>
-    <tr>
-    <th class="border-2 border-dark text-center">
-       Fecha de vecimiento
-    </th>
-    <td class="border-2 border-dark text-center">
-        {{ $Avances->fecha_vencimiento }}
-    </td>
-    </tr>
-    @endforeach  --}}
-    </table>
+@endif
 
     <h2 class="text-center mt-5"><strong> Productividad </strong></h2>
     <hr class="grosor"/>
 
     <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
      <tr>
+        @if ($ia->solicitud == 'Trabajo x hora')
+
+        @else
         <th class="border-2 border-dark text-center">
          Dias
         </th>
+        @endif
         <th class="border-2 border-dark text-center">
             Hora de Inicio
         </th>
@@ -417,26 +407,30 @@ echo $hola;
 
         @foreach ($ia->MaquilaProductividad as $Programa )
         <tr>
+        @if ($ia->solicitud == 'Trabajo x hora')
+
+        @else
         <th class="border-2 border-dark text-center">
-         {{ $Programa->DiasProgramacion->dia }}
+         {{ $Programa->DiasProgramacion->dia}}
         </th>
+        @endif
         <td class="border-2 border-dark text-center">
-            {{ $Programa->hora_inicio }}
+            {{ $Programa->hora_inicio->format('H:i') }}
         </td>
         <td class="border-2 border-dark text-center">
             {{ $Programa->n_persona_1 }}
         </td>
         <td class="border-2 border-dark text-center">
-            {{ $Programa->hora_pausa}}
+            {{ $Programa->hora_pausa->format('H:i')}}
         </td>
         <td class="border-2 border-dark text-center">
-            {{ $Programa->hora_reinicio }}
+            {{ $Programa->hora_reinicio->format('H:i') }}
         </td>
         <td class="border-2 border-dark text-center">
             {{ $Programa->n_persona_2 }}
         </td>
         <td class="border-2 border-dark text-center">
-            {{ $Programa->hora_fin }}
+            {{ $Programa->hora_fin->format('H:i') }}
         </td>
         <td class="border-2 border-dark text-center">
             {{ $Programa->created_at->format('Y-m-d') }}
@@ -451,9 +445,13 @@ echo $hola;
 
     <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
       <tr>
+      @if ($ia->solicitud == 'Trabajo x hora')
+
+       @else
         <th class="border-2 border-dark text-center">
         Dias
         </th>
+        @endif
         <th class="border-2 border-dark text-center">
             Muestra
         </th>
@@ -476,9 +474,13 @@ echo $hola;
 
         @foreach ($ia->MuestreoMaquila as $Programas )
         <tr>
+        @if ($ia->solicitud == 'Trabajo x hora')
+
+        @else
         <th class="border-2 border-dark text-center">
          {{ $Programas->ProgramcionMuestreo->dia }}
         </th>
+        @endif
         <td class="border-2 border-dark text-center">
             {{ $Programas->cantidad_muestra }}  {{ $Programas->cj_un_muestra }}
         </td>
@@ -521,9 +523,13 @@ echo $hola;
     <hr class="grosor"/>
     <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
         <tr>
+        @if ($ia->solicitud == 'Trabajo x hora')
+
+        @else
         <th class="border-2 border-dark text-center">
          Dias
         </th>
+        @endif
         <th class="border-2 border-dark text-center">
             Sku
         </th>
@@ -542,9 +548,13 @@ echo $hola;
     </tr>
         @forelse ($ia->NovedadMaquila as $Novedades )
     <tr>
+    @if ($ia->solicitud == 'Trabajo x hora')
+
+    @else
         <th class="border-2 border-dark text-center">
         {{ $Novedades->ProgramacionNovedades->dia }}
         </th>
+     @endif
         <td class="border-2 border-dark text-center">
             {{ $Novedades->sku }}
         </td>
@@ -563,14 +573,35 @@ echo $hola;
     </tr>
     @empty
          <tr>
-         <th colspan="6" class="border-2 border-dark text-center">
+         <th @if ($ia->solicitud == 'Trabajo x hora') colspan="5" @else colspan="6" @endif class="border-2 border-dark text-center">
           No hay datos
         </th>
         </tr>
     @endforelse
 </table>
 
-
+@isset($ia->sustento_cierre)
+<h2 class="text-center mt-5"><strong> Sustento de Cierre </strong></h2>
+    <hr class="grosor"/>
+<table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
+    <tr>
+        <th class="border-2 border-dark text-center">
+            Argumento
+        </th>
+        <th class="border-2 border-dark text-center">
+            Evidencia
+        </th>
+    </tr>
+    <tr>
+     <td class="border-2 border-dark text-center">
+        {{$ia->sustento_cierre}}
+     </td>
+     <td class="border-2 border-dark text-center">
+     <img src="{{public_path('storage/Sustento/').trim($ia->imagen_sustento)}}" width="200" alt="Imagen-sustento">
+     </td>
+    </tr>
+</table>
+@endisset
 
 
        {{-- <footer>

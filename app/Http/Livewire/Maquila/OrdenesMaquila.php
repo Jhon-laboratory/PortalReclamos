@@ -11,17 +11,12 @@ use App\Models\Client;
 use App\Models\Codigo_fconversione;
 use App\Models\Guia_remicion;
 use App\Models\Paso_a_paso;
-use App\Models\Pasoapaso;
 use App\Models\Produccione;
 use App\Models\Programacione;
 use App\Models\Supplier;
 use App\Models\Tarifario;
-use Exception;
-use Faker\UniqueGenerator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Unique;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Maatwebsite\Excel\Excel;
@@ -135,17 +130,17 @@ class OrdenesMaquila extends Component
         unset($this->ProgramaDias[$index]);
     }
 
-     public function importExcel()
-     {
-        $arrchivo = $this->validate([
-            'filexlsx' => 'required|mimes:xlsx'
-        ]);
+    //  public function importExcel()
+    //  {
+    //     $arrchivo = $this->validate([
+    //         'filexlsx' => 'required|mimes:xlsx'
+    //     ]);
 
-     (new ProduccionImport($this->GuardarCabecera->id))->import($arrchivo['filexlsx'], 'local', Excel::XLSX);
+    //  (new ProduccionImport($this->GuardarCabecera->id))->import($arrchivo['filexlsx'], 'local', Excel::XLSX);
 
-     $this->emit('alert', 'Se registro exitosamente');
+    //  $this->emit('alert', 'Se registro exitosamente');
 
-     }
+    //  }
 
     function Encabezado()
     {
@@ -193,7 +188,7 @@ class OrdenesMaquila extends Component
 
       public function mount()
       {
-         $this->actividad = Tarifario::whereIn('servicio_maquila_id', [2])->where('estado', 1)->get();
+         $this->actividad = Tarifario::whereIn('servicio_maquila_id', [1])->where('estado', 1)->get();
         $this->Proveedores = Supplier::all();
         $this->Clientes = Client::where('estado', 1)->get();
 
@@ -262,9 +257,9 @@ class OrdenesMaquila extends Component
        ->where('id', $this->GuardarCabecera->id)
        ->update(['estado' => 2]);
 
-       Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionClienteMaquila($this->GuardarCabecera->id));
-       Mail::to('stevenmontorres96@gmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionOperacionMaquila($this->GuardarCabecera->id));
-       Mail::to('stevemontenegro_9@hotmail.com')->cc('smontenegrot@ransa.net')->send(new NotificacionMaquila($this->GuardarCabecera->id));
+       Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net', 'OcortezH@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionClienteMaquila($this->GuardarCabecera->id));
+       Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionOperacionMaquila($this->GuardarCabecera->id));
+       Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionMaquila($this->GuardarCabecera->id));
 
        $this->emit('alert', 'Enviado Satisfactoriamente');
 

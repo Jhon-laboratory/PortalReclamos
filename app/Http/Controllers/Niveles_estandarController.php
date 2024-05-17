@@ -15,7 +15,6 @@ class Niveles_estandarController extends Controller
     public function index()
     {
         $Niveles = Niveles_estandar::all();
-
         return view('adm.niveles_estandar.index', compact('Niveles'));
     }
 
@@ -38,7 +37,6 @@ class Niveles_estandarController extends Controller
      */
     public function store(Request $request)
     {
-        //
         $validar = $request->validate([
             'name' => 'required',
         ]);
@@ -56,7 +54,7 @@ class Niveles_estandarController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Niveles_estandar $niveles_estandar)
+    public function show($id)
     {
         //
     }

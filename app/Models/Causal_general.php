@@ -8,10 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class Causal_general extends Model
 {
     use HasFactory;
+
+    // Se define los campos que se va guardar en la base.
     protected $fillable =[
         'name',
-        'country_id'
+        'country_id',
     ];
+
 
     public function detalle_causal()
     {

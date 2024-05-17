@@ -23,20 +23,26 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="x_panel">
                             <div class="x_title">
-
-                                <div class="clearfix"></div>
+                                <ul class="nav navbar-right panel_toolbox">
+                                <li>
+                                        <x-jet-button type="button" data-bs-toggle="modal"
+                                            data-bs-target="#exampleModal"><i class="fa fa-solid fa-eye"></i> Evidencia Cliente
+                                        </x-jet-button>
+                                    </li>
+                                 </ul>
+                            <div class="clearfix"></div>
                             </div>
                             <div class="x_content">
-                                <div class="row m-0 mb-3">
-                                    <fieldset class="border border-2 rounded">
-                                        <legend class="rounded w-50 d-none d-sm-block float-none bg-green-500 text-white ps-5 ms-4">Información general</legend>
-                                        <legend class="rounded float-none d-sm-none bg-green-500 text-white fs-6 p-1">Información general</legend>
+                                <fieldset class="border border-2 mb-3">
+                                    <legend class="rounded w-50 d-none d-sm-block float-none bg-green-500 text-white ps-5 ms-4">Información general</legend>
+                                    <legend class="rounded float-none d-sm-none bg-green-500 text-white fs-6 p-1">Información general</legend>
+                                <div class="row m-0">
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
                                                 class="form-label text-lead-900">N° de ticket
                                             </label>
-                                            <div class="text-lead-500 fw-bold fs-6">
+                                        <div class="text-lead-500 fw-bold fs-6">
                                                 {{$solicitude->codigo_generado}}
                                             </div>
                                         </div>
@@ -59,17 +65,16 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-sm-12 col-md-3" >
+                                    <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
                                                 class="form-label text-lead-900">Cliente</label>
-
                                         @if ($mostrarSelect)
                                         <div style="width: 130px">
                                             <select class="form-control rounded Selector" wire:model='clientes'>
                                                <option value="">selecionar</option>
                                                @foreach ($Cliente as $client)
-                                                   <option value="{{$client->social_reason}}">{{$client->social_reason}}</option>
+                                                   <option value="{{$client->Nombre_bi}}">{{$client->Nombre_bi}}</option>
                                                @endforeach
                                             </select>
                                             <button class="btn btn-primary" style="font-size: 10px; width:70px" wire:click.prevent='ActualizacionCliente'>Actualizar</button>
@@ -81,8 +86,9 @@
                                             <button class="btn btn-dark" style="font-size: 12px" wire:click.prevent="mostrarSelect"><i class="fa-solid fa-pen"></i></button>
                                         </div>
                                         @endif
-
-
+                                            {{-- <div class="text-lead-500 fw-bold fs-6">
+                                                {{$solicitude->cliente}}
+                                        </div> --}}
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-md-4">
@@ -112,7 +118,7 @@
                                     </div>
                                 </div>
                             </div>
-                                    <div class="col-sm-12 col-md-12">
+                                    <div class="col-sm-12 col-md-6">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
                                                 class="form-label text-lead-900">Descripcion</label>
@@ -121,20 +127,20 @@
                                             </div>
                                         </div>
                                     </div>
-                                </fieldset>
-                             </div>
 
+                             </div>
+                            </fieldset>
                                 <fieldset class="border border-2">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Asignar Responsable</legend>
                                         <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Asignar Responsable</legend>
                                     <div class="ms-4">
                                         <div align="center">
                                             <h2>Selecciona al Investigador Responsable</h2>
-                                                <select class="form-control @error('Investigador') is-invalid @enderror"
+                                                <select class="text-capitalize form-control @error('Investigador') is-invalid @enderror"
                                                     id="Investigador" wire:model="Investigador">
                                                     <option value="">Selecciona una opción</option>
-                                                    @foreach ($empleado as $emplead)
-                                                    <option value="{{ $emplead->id }}">{{ $emplead->name .' '. $emplead->lastname }}</option>
+                                                    @foreach ($users as $user)
+                                                    <option class="text-capitalize" value="{{ $user->id }}">{{ $user->name }}</option>
                                                     @endforeach
                                                 </select>
                                                 @error('Investigador')
@@ -142,18 +148,8 @@
                                                     class="form-text text-muted invalid-feedback">{{ $message }}</small>
                                                 @enderror
                                             </div>
-                                         @switch($solicitude->tipo_reclamo_id)
-                                             @case(2)
 
-                                                 @break
-                                               @case(3)
-
-                                               @break
-                                               @case(4)
-
-                                               @break
-                                             @default
-                                             <div  align="center">
+                                            <div  align="center">
                                                 <h2>Causal General</h2>
                                                 <select class="form-control @error('causalgeneral') is-invalid @enderror"
                                                     id="causalgeneral" wire:model="causalgeneral">
@@ -184,38 +180,20 @@
                                                     class="form-text text-muted invalid-feedback">{{ $message }}</small>
                                                 @enderror
                                             </div>
-                                         @endswitch
+
                                     </div>
                                 </fieldset>
-                                @switch($solicitude->tipo_reclamo_id)
-                                @case(2)
+
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click='felicitacion'  wire:loading.attr='disabled' wire:target='felicitacion' class="disabled:opacity-60" class="mt-4">
-                                        Asignar
+                                    <x-jet-button id="confirmaction" wire:click='registroclasificacion'  wire:loading.attr='disabled' wire:target='registroclasificacion' class="disabled:opacity-60" class="mt-4">Notificar
                                     </x-jet-button>
                                 </div>
-                                @break
-                              @case(3)
-
-                              @break
-                              @case(4)
-
-                              @break
-
-                                    @default
-                                    <div class="text-center">
-                                        <x-jet-button id="confirmaction" wire:click='registroclasificacion'  wire:loading.attr='disabled' wire:target='registroclasificacion' class="disabled:opacity-60" class="mt-4">Notificar
-                                        </x-jet-button>
-                                    </div>
-                                @endswitch
-
                         </div>
                  </div>
             </div>
     </div>
   </div>
-</div>
-@push('scripts')
+  @push('scripts')
 <script>
     Livewire.on('select2', function() {
         $('.Selector').on('change', function(e){
@@ -225,4 +203,24 @@
        });
 </script>
 @endpush
+  {{-- Modal para Visualizar las imagenes --}}
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="overflow-scroll d-block">
+                        @isset($solicitude->imagen)
+                            <img src="{{asset('storage/Reclamos/'.trim($solicitude->imagen))}}" rel="noreferrer noopener" class="card-img-top">
+                        @endisset
+                    </div>
 
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

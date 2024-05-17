@@ -92,9 +92,9 @@
         footer {
             position: fixed;
             bottom: 0cm;
-            left: 0cm;
+            left: 0.5cm;
             right: 0cm;
-            /* height: 1cm; */
+            height: 1cm; 
             text-align: left;
             line-height: 10px;
         }
@@ -105,13 +105,13 @@
   <body>
     <header>
         <img src="img/logo.png" width="200">
-         <img src="img/hgs.png" width="500">
+         <img src="img/Maquila.png" width="650">
 
          {{-- <div class="naranja pb-4">
             <label><strong>Verificar el cumplimiento de criterios de orden y limpieza en almacén</strong></label>
           </div>  --}}
     </header>
-     <p class="naranja" style="font-size: 14px">Verificación del cumplimiento de prácticas higiénicas en el personal</p>
+     <p class="naranja" style="font-size: 14px">Verificación del cumplimiento de prácticas higiénicas en el personal de maquila</p>
     {{--<hr class="grosor"/> --}}
 
     <div class="text-center pt-1 m-2">
@@ -149,11 +149,11 @@
 
                 <td align="left" class="border border-dark" style="font-size:12px;">
                     <strong>
-                   Solicitud:
+                   Proveedor:
                     </strong>
                 </td>
                 <td colspan="" class="border border-dark text-center" style="font-size:12px;">
-                    {{$PDFPROVEEDOR->solicitud}}-{{$PDFPROVEEDOR->proveedores}}
+                    {{$PDFPROVEEDOR->solicitud}}-{{$PDFPROVEEDOR->Proveedor}}
                 </td>
             </tr>
     </table>
@@ -168,24 +168,24 @@
             Cumple(2)
         </td>
         <td colspan="2" align="center" class="border border-dark" style="font-size:12px;">
-            Cumple parcialmente(1)
+            No cumple(1)
         </td>
         <td align="center" class="border border-dark" style="font-size:12px;">
-            No cumple(0)
+            No aplica(0)
         </td>
 
     </tr>
-    {{-- <tr>
+    <tr>
         <td class="border border-dark" style="font-size:12px;" align="center">
-            El items evaluado se cumple en su totalidad. No se evidencia incumplimiento alguno (0 hallazgos).
+            Cuando el personal evaluado no presenta ninguna observación en el item.
         </td>
         <td colspan="2" class="border border-dark" style="font-size:12px;" align="center">
-            El items evaluado se cumple de forma parcial y se evidencia un bajo número de incumplimientos (1-2 hallazgos).
+           Cuando se requiera realizar una corrección al personal evaluado.
         </td>
         <td class="border border-dark" style="font-size:12px;" align="center">
-            El items evaluado se cumple de forma parcial y se evidencia un número significativo de incumplimientos (3 hallazgos o más).
+           Cuando el contexto de criterio de evaluación no es pertinente a la persona evaluada.
         </td>
-    </tr> --}}
+    </tr>
     <tr class="cabecera " align="center">
         <td colspan="4" class="border border-dark" style="font-size:14px;"><strong>Calificación</strong></td>
     </tr>
@@ -214,21 +214,23 @@
             1. Uniforme completo y limpio.
         </td>
         <td class="border border-start-0" style="font-size:12px;">
-            4. Uñas cortas, limpias y sin esmalte.
+            5. Botas limpias.
+           
         </td>
         <td class="border border-end-0" style="font-size:12px;">
-            7. No usa perfume.
+           
+            9. No usa accesorios (aretes, cadenas, anillo, etc).
         </td>
     </tr>
     <tr>
         <td class="border border-start-0" style="font-size:12px;">
-            2. Cabello correctamente peinado.
+            2. Cabello recogido y/o amarrado.
         </td>
         <td class="border border-start-0" style="font-size:12px;">
-           5. Botas limpias y lustrada.
+            6. Rostro sin maquillaje.
         </td>
         <td class="border border-end-0" style="font-size:12px;">
-           8. Manos  limpias y sin heridas.
+            10. Uniforme en buen estado.
         </td>
     </tr>
     <tr>
@@ -236,19 +238,21 @@
             3. Uso correcto de cofia.
         </td>
         <td class="border border-start-0" style="font-size:12px;">
-            6. Rostro sin maquillaje.
+            
+            7. No usa perfume.
         </td>
         <td class="border border-end-0" style="font-size:12px;">
-            9. No usa accesorios (aretes, cadenas, anillo, etc).
+            11. Casco/ cofia en buen estado.
         </td>
     </tr>
      <tr>
         <td class="border border-start-0" style="font-size:12px;">
-            10. Uniforme en buen estado.
+            4. Uñas cortas, limpias y sin esmalte.
         </td>
 
         <td class="border border-start-0" style="font-size:12px;">
-            11. Casco/ cofia en buen estado.
+            
+            8. Manos limpias y  sin heridas.
         </td>
 
         <td class="border border-end-0" style="font-size:12px;">
@@ -256,7 +260,7 @@
         </td>
      </tr>
      <tr>
-        <td colspan="3" class="border border-end-0 text-center" style="font-size:12px;">
+        <td colspan="3" class="border border-start-0 border-end-0 text-center" style="font-size:12px;">
             13. Hace uso de guantes cuando corresponda.
         </td>
      </tr>
@@ -264,15 +268,15 @@
   <table width="100%" class="border border-dark" cellspacing="0" cellpadding="3">
     <thead>
     <tr class="cabecera" align="center">
-        <td rowspan="2" class="border border-dark"></td>
+        <td></td>
         <td colspan="14" class="border border-dark" style="font-size:13px;"><strong>Parámetros de evaluación</strong></td>
         <td rowspan="2" colspan="4" class="border border-dark"></td>
     </tr>
     <tr class="cabecera" align="center">
-    <td colspan="9" class="border border-dark" style="font-size:13px;"><strong>Higiene personal</strong></td>
-    <td colspan="3" class="border border-dark" style="font-size:13px;"><strong>Uniforme</strong></td>
-    <td colspan="2" class="border border-dark" style="font-size:13px;"><strong>Durante el trabajo</strong></td>
-    </tr>
+        <td colspan="9" class="border border-dark" style="font-size:13px;"><strong>Higiene personal</strong></td>
+        <td colspan="3" class="border border-dark" style="font-size:13px;"><strong>Uniforme</strong></td>
+        <td colspan="3" class="border border-dark" style="font-size:13px;"><strong>Durante el trabajo</strong></td>
+        </tr>
 
     <tr>
         <td class="border border-dark cabecera" style="font-size:12px;" align="center"><strong> Personal </strong></td>
@@ -525,13 +529,14 @@
 
               @endif
 
+              
             <td align="center" class="border border-dark" style="font-size:10px;">
-                 {{$PDFRESPONSABLES->muc1}} @isset($PDFRESPONSABLES->mbl1) - @endisset {{$PDFRESPONSABLES->mbl1}}@isset($PDFRESPONSABLES->mcl1) - @endisset {{$PDFRESPONSABLES->mcl1}}@isset($PDFRESPONSABLES->mcp1) - @endisset  {{$PDFRESPONSABLES->mcp1}}@isset($PDFRESPONSABLES->mna1) - @endisset {{$PDFRESPONSABLES->mna1}}@isset($PDFRESPONSABLES->mul1) - @endisset {{$PDFRESPONSABLES->mul1}}
-                 @isset($PDFRESPONSABLES->mnp1) - @endisset{{$PDFRESPONSABLES->mnp1}}@isset($PDFRESPONSABLES->mml1) - @endisset {{$PDFRESPONSABLES->mml1}}@isset($PDFRESPONSABLES->mnaa1) - @endisset {{$PDFRESPONSABLES->mnaa1}} @isset($PDFRESPONSABLES->mub1) - @endisset {{$PDFRESPONSABLES->mub1}}@isset($PDFRESPONSABLES->mcb1) - @endisset {{$PDFRESPONSABLES->mcb1}}@isset($PDFRESPONSABLES->mbe1) - @endisset {{$PDFRESPONSABLES->mbe1}}@isset($PDFRESPONSABLES->mhg1) - @endisset {{$PDFRESPONSABLES->mhg1}}
+                {{$PDFRESPONSABLES->muc1}} {{$PDFRESPONSABLES->mbl1}} {{$PDFRESPONSABLES->mcl1}}  {{$PDFRESPONSABLES->mcp1}} {{$PDFRESPONSABLES->mna1}} {{$PDFRESPONSABLES->mul1}}
+                {{$PDFRESPONSABLES->mnp1}} {{$PDFRESPONSABLES->mml1}} {{$PDFRESPONSABLES->mnaa1}} {{$PDFRESPONSABLES->mub1}} {{$PDFRESPONSABLES->mcb1}} {{$PDFRESPONSABLES->mbe1}} {{$PDFRESPONSABLES->mhg1}}
             </td>
             <td align="center" class="border border-dark" style="font-size:10px;">
-                {{$PDFRESPONSABLES->muc2}} @isset($PDFRESPONSABLES->mbl2) - @endisset {{$PDFRESPONSABLES->mbl2}}@isset($PDFRESPONSABLES->mcl2) - @endisset {{$PDFRESPONSABLES->mcl2}}@isset($PDFRESPONSABLES->mcp2) - @endisset  {{$PDFRESPONSABLES->mcp2}}@isset($PDFRESPONSABLES->mna2) - @endisset {{$PDFRESPONSABLES->mna2}}@isset($PDFRESPONSABLES->mul2) - @endisset {{$PDFRESPONSABLES->mul2}}
-                 @isset($PDFRESPONSABLES->mnp2) - @endisset{{$PDFRESPONSABLES->mnp2}}@isset($PDFRESPONSABLES->mml2) - @endisset {{$PDFRESPONSABLES->mml2}}@isset($PDFRESPONSABLES->mnaa2) - @endisset {{$PDFRESPONSABLES->mnaa2}} @isset($PDFRESPONSABLES->mub2) - @endisset {{$PDFRESPONSABLES->mub2}}@isset($PDFRESPONSABLES->mcb2) - @endisset {{$PDFRESPONSABLES->mcb2}}@isset($PDFRESPONSABLES->mbe2) - @endisset {{$PDFRESPONSABLES->mbe2}}@isset($PDFRESPONSABLES->mhg2) - @endisset {{$PDFRESPONSABLES->mhg2}}
+                {{$PDFRESPONSABLES->muc2}} {{$PDFRESPONSABLES->mbl2}} {{$PDFRESPONSABLES->mcl2}}  {{$PDFRESPONSABLES->mcp2}} {{$PDFRESPONSABLES->mna2}} {{$PDFRESPONSABLES->mul2}}
+                {{$PDFRESPONSABLES->mnp2}} {{$PDFRESPONSABLES->mml2}} {{$PDFRESPONSABLES->mnaa2}} {{$PDFRESPONSABLES->mub2}} {{$PDFRESPONSABLES->mcb2}} {{$PDFRESPONSABLES->mbe2}} {{$PDFRESPONSABLES->mhg2}}
             </td>
             <td align="center" class="border border-dark" style="font-size:10px;">
                 {{-- {{$Hgs->uc3}} {{$Hgs->bl3}} {{$Hgs->cl3}}  {{$Hgs->cp3}} {{$Hgs->na3}} {{$Hgs->ul3}}--}}
@@ -562,7 +567,11 @@
         Porcentaje de cumplimiento
      </td>
      <td rowspan="2" colspan="3" class="border border-dark text-center" style="font-size:12px;">
-      <strong>{{round($Valor_total)}}%</strong>
+      <strong>
+      @php
+        echo round($contar / $PDFresponsable->count()*100).'%';
+      @endphp
+      </strong>
      </td>
  </tr>
  <tr>
@@ -580,18 +589,16 @@
 </table>
 
 
-       {{-- <footer>
-        <p class="fw-bold">FCME-0174
-            Rev. 02 </p>
-       </footer> --}}
+       <footer>
+        <p class="fw-bold">FCME-0138 Rev.3 </p>
+       </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-
+    
     <script type="text/php">
         if ( isset($pdf) ) {
             $pdf->page_script('
                 $font = $fontMetrics->get_font("Arial, Helvetica, sans-serif", "normal");
-                $pdf->text(270, 820, "Pág $PAGE_NUM de $PAGE_COUNT", $font, 10);
+                $pdf->text(370, 570, "Pág $PAGE_NUM de $PAGE_COUNT", $font, 10);
             ');
         }
 	</script>
