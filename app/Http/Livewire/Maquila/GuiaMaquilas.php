@@ -96,11 +96,16 @@ class GuiaMaquilas extends Component
     function GuardarComponente()
     {
       foreach ($this->Api as $values) {
+        foreach ($values['lots'] as $key) {
+          $fecha = $key['value'];
+        }
        $Componente = Compomente_picking::create([
         'cabecera_id' => $this->Inf->id,
         'sku' => $values['sku'],
         'descripcion' => $values['description'],
         'cantidad' => $values['totalQuantity'],
+        'empaque' => $values['measure'],
+        'fecha_vencimiento' => $fecha,
        ]);
       }
       $guias = DB::table('guia_remicions')

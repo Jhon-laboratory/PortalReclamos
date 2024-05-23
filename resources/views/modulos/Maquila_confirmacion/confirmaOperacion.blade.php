@@ -48,7 +48,7 @@
                                             <label for="exampleFormControlInput1"
                                                 class="form-label text-lead-500">N° de Guia</label>
                                             <div class="text-orange-500 fw-bold fs-6">
-                                              {{ $Maquila->GuiaMaquilas->n_guia }}
+                                              {{ $Maquila->Guias->n_guia }}
                                             </div>
                                         </div>
                                     </div>
@@ -127,6 +127,18 @@
                                         </div>
                                     </div>
 
+                                    @isset($Maquila->asn_infor)
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">N° ASN</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                               {{ $Maquila->asn_infor }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @endisset
+
                                     @if ($Maquila->solicitud == 'Trabajo x hora')
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
@@ -190,7 +202,28 @@
                                     <div class="ms-4">
 
                                         <table class="table w-100 text-green-400">
-                                            <thead>
+                                               @if ($Maquila->solicitud == 'Trabajo x hora')
+                                               <thead>
+                                                <th>Sku</th>
+                                                <th>Descripción</th>
+                                                <th>Cantidad Avances</th>
+                                            </thead>
+                                            <tbody>
+                                                @foreach ($Maquila->Guias->Trabajoxhora_avances as $xhoras )
+                                                <tr>
+                                                    <td style="color: black">
+                                                    {{ $xhoras->ComponentedeAvances->sku }}
+                                                    </td>
+                                                    <td style="color: black">
+                                                    {{ $xhoras->ComponentedeAvances->descripcion }}
+                                                    </td>
+                                                    <td style="color: black">
+                                                      {{ $xhoras->avances }}
+                                                    </td>
+                                                </tr>
+                                               @endforeach
+                                               @else
+                                               <thead>
                                                 <th>Cantidad</th>
                                                 <th>Empaque</th>
                                                 <th>Fecha de vencimiento</th>
@@ -210,6 +243,7 @@
 
                                                 </tr>
                                             @endforeach
+                                            @endif
                                         </tbody>
                                         </table>
                                         <div class="col-sm-12 col-md-12 pb-2">

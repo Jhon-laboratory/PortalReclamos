@@ -136,7 +136,7 @@ class VistaMaquila extends Component
     {
         $this->Inf = Cabecera::find(decrypt($id));
 
-        $this->actividadRealizada = Tarifario::where('servicio_maquila_id', 2)->where('estado', 1)->get();
+        $this->actividadRealizada = Tarifario::where('servicio_maquila_id', 9)->where('estado', 1)->get();
     }
 
     public function updatedSkus($id)
@@ -155,7 +155,7 @@ class VistaMaquila extends Component
 
         foreach ($filtro as $value) {
             $this->fechas = $value->fecha;
-            $this->avance = $value->avance_cantidad;
+            $this->avance = $value->avances;
      }
 
       $validarAvance = $this->validate([
@@ -331,6 +331,17 @@ class VistaMaquila extends Component
        'n_guia' => $this->guias,
        'estado' => 4,
        ]);
+
+       $Guis = Guia_remicion::find($this->datosguias->id);
+
+       foreach ($Guis->Trabajoxhora_avances as $key ) {
+        $datosjson[] = json_encode([
+            'sku' => $key->ComponentedeAvances->sku,
+            'avances' => $key->avances,
+            'fecha_vencimiento' => $key->fecha,
+            'n_guia' =>$key->Guias->n_guia,
+          ]);
+        }
 
     $GuiasRemi = Compomente_picking::select('at.*')
     ->join('avance_trabajoxhoras as at', 'compomente_pickings.id', '=', 'at.compomente_picking_id')

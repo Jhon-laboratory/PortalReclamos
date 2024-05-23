@@ -159,6 +159,9 @@
      Cantidad
     </th>
     <th class="border-2 border-dark text-center">
+     Empaque
+    </th>
+    <th class="border-2 border-dark text-center">
     Fecha de vencimiento
     </th>
 </tr>
@@ -172,6 +175,9 @@
      </td>
      <td class="border-2 border-dark text-center">
      {{$Infor->cantidad}}
+     </td>
+     <td class="border-2 border-dark text-center">
+     {{$Infor->empaque}}
      </td>
      <td class="border-2 border-dark text-center">
      {{$Infor->fecha_vencimiento}}
@@ -235,6 +241,9 @@
     <th class="border-2 border-dark text-center">
         Cantidad Recibido
     </th>
+    <th class="border-2 border-dark text-center">
+     Empaque
+    </th>
 </tr>
 @foreach ( $pdf->Componente_infor as $Comoponentes )
 <tr>
@@ -246,6 +255,9 @@
  </td>
  <td class="border-2 border-dark text-center">
     {{$Comoponentes->cantidad}}
+ </td>
+ <td class="border-2 border-dark text-center">
+    {{$Comoponentes->empaque}}
  </td>
 </tr>
 @endforeach

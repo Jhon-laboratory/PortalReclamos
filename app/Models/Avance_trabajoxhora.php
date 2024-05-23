@@ -15,4 +15,14 @@ class Avance_trabajoxhora extends Model
         'avances',
         'fecha',
     ];
+
+    public function Guias()
+    {
+      return $this->belongsTo(Guia_remicion::class, 'guia_remicion_id');
+    }
+
+    public function ComponentedeAvances()
+    {
+      return $this->belongsTo(Compomente_picking::class, 'compomente_picking_id');
+    }
 }

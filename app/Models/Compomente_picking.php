@@ -14,6 +14,7 @@ class Compomente_picking extends Model
       'sku',
       'descripcion',
       'cantidad',
+      'empaque',
       'fecha_vencimiento'
     ];
 

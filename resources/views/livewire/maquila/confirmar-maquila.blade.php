@@ -23,7 +23,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="x_panel">
                             <div class="x_title">
-                                <h2>Guia de Remisión Confirmación Operación a Maquila</h2>
+                                <h2>Guia de Remisión Confirmación Operación a Maquila </h2>
                                 <div class="clearfix"></div>
                             </div>
 
@@ -223,11 +223,11 @@
                                                 <th>Sku</th>
                                                 <th>Descripción</th>
                                                 <th>Cantidad</th>
+                                                <th>Empaque</th>
                                                 @if ($Inf->solicitud == 'Trabajo x hora')
-
+                                                 <td>Fecha de vencimiento</td>
                                                 @else
                                                 <th>Cantidad Recibida</th>
-                                                <th>Empaque</th>
                                                 @endif
                                             </thead>
                                             <tbody>
@@ -243,6 +243,12 @@
                                                      {{-- @if ($Componente->cantidad <> $Componente->Recibido->cantidad_confirmada) --}}
                                                      <td style="color: black">
                                                         {{ $Componente->cantidad }}
+                                                    </td>
+                                                    <td style="color: black">
+                                                        {{ $Componente->empaque }}
+                                                    </td>
+                                                    <td style="color: black">
+                                                        {{ $Componente->fecha_vencimiento }}
                                                     </td>
                                                      {{-- @endif --}}
 

@@ -93,6 +93,11 @@ class Cabecera extends Model
         return $this->belongsTo(Guia_remicion::class,'id' ,'cabecera_id');
     }
 
+    function GuiasAvances()
+    {
+        return $this->belongsTo(Guia_remicion::class,'id' ,'cabecera_id')->where('estado', 5);
+    }
+
     function Guias()
     {
         return $this->belongsTo(Guia_remicion::class,'id' ,'cabecera_id')->where('estado', 4);

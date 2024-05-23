@@ -205,6 +205,7 @@
                                                 <th>Sku</th>
                                                 <th>Descripción</th>
                                                 <th>Cantidad</th>
+                                                <td>Empaque</td>
                                                 <th>Fecha de vencimiento</th>
                                             </thead>
                                             <tbody>
@@ -221,7 +222,12 @@
                                                     {{ $api['totalQuantity'] }}
                                                     </td>
                                                     <td style="color: black">
-                                                        {{-- {{ $Component->fecha }} --}}
+                                                    {{ $api['measure'] }}
+                                                    </td>
+                                                    <td style="color: black">
+                                                    @foreach ( $api['lots'] as $fecha )
+                                                        {{ $fecha['value'] }}
+                                                    @endforeach
                                                     </td>
                                                 </tr>
                                              @endforeach

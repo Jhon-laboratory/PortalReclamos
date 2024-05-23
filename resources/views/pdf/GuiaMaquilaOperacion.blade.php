@@ -145,7 +145,36 @@
 
     <h2 class="text-center mt-5"><strong> Entrega de Avances </strong></h2></td>
 
-
+@if ($Go->Cabecera->solicitud == 'Trabajo x hora')
+<table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
+<tr>
+    <th class="border-2 border-dark text-center">
+        Id
+    </th>
+    <th class="border-2 border-dark text-center">
+        Sku
+    </th>
+    <th class="border-2 border-dark text-center">
+        Descripción
+    </th>
+    <th class="border-2 border-dark text-center">
+        Cantidad Avances
+    </th>
+    <th class="border-2 border-dark text-center">
+        Fecha de registro
+    </th>
+</tr>
+@foreach ($Go->Trabajoxhora_avances as $Codigo )
+    <tr>
+    <td class="border-2 border-dark text-center">{{$Codigo->ComponentedeAvances->id}}</td>
+    <td class="border-2 border-dark text-center">{{$Codigo->ComponentedeAvances->sku}}</td>
+    <td class="border-2 border-dark text-center">{{ $Codigo->ComponentedeAvances->descripcion }}</td>
+    <td class="border-2 border-dark text-center">{{ $Codigo->avances }}</td>
+    <td class="border-2 border-dark text-center">{{ $Codigo->fecha }}</td>
+    </tr>
+@endforeach
+</table>
+@else
 <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
 <tr>
     <th class="border-2 border-dark text-center">
@@ -171,6 +200,8 @@
     </tr>
 @endforeach
 </table>
+@endif
+
 
 {{--  @isset($Go->GuiaMaquilas->confirmafirma->name)
 
@@ -206,6 +237,7 @@
     {{--  @endisset
     </tr>
 @endforeach  --}}
+<table>
 @isset($Go->GuiaMaquilas->observacion)
         <tr>
             <th class="border-2 border-dark text-center">

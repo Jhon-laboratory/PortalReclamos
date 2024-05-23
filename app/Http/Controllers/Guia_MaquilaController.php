@@ -31,7 +31,11 @@ class Guia_MaquilaController extends Controller
     public function ConfirmaOperacion($id)
     {
       $Maquila = Cabecera::find(decrypt($id));
-      $Avance = Guia_remicion::where('cabecera_id', decrypt($id))->get();
+      $Avance = Guia_remicion::where('n_guia', $Maquila->Guias->n_guia)->get();
+    //   foreach ($Avance as $key ) {
+    //     $hola = $key->Trabajoxhora_avances[0];
+    //   }
+    //   dd($hola->avances);
       return view('modulos.Maquila_confirmacion.confirmaOperacion', compact('Maquila'));
     }
      /**
@@ -72,13 +76,11 @@ class Guia_MaquilaController extends Controller
     public function InformeAvance($id)
     {
         $ia = Cabecera::find(decrypt($id));
-        // foreach ($ia->Componente_infor as $value) {
-        //     foreach ($value->Tarifarios as  $values) {
-        //         $valor[] = $values->actividad;
-        //     }
-
-        // }
-        // dd($valor);
+        //  dd($ia->GuiasAvances->Trabajoxhora_avances);
+        //  foreach ($ia->GuiasAvances->Trabajoxhora_avances as $key) {
+        //    $valores[] = $key;
+        //  }
+        //  dd($valores);
 
         $ipdf = PDF::loadView('pdf.InformeAvance', compact('ia'));
 
@@ -182,6 +184,7 @@ class Guia_MaquilaController extends Controller
      */
     public function update(Request $request, $id)
     {
+
       $Actualizar = DB::table('guia_remicions')
       ->where('id', $id)
       ->update(['user_id' => auth()->user()->id,

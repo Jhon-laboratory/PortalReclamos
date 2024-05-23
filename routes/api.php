@@ -19,4 +19,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::apiResource('/trabajo-x-hora', apiMaquilaController::class)->middleware('validate-api-key');
+Route::apiResource('/trabajo-x-hora', apiMaquilaController::class);

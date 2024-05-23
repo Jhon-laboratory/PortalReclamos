@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use App\Http\Resources\ApiMaquilaCollection;
+use App\Models\Compomente_picking;
+use App\Models\Guia_remicion;
 
 class ApiMaquilaController extends Controller
 {
@@ -18,9 +20,29 @@ class ApiMaquilaController extends Controller
      */
     public function index()
     {
-        $TrabajoxHora = Cabecera::where('estado', 2)->where('solicitud', 'Trabajo x hora')->get();
+         $Guias = Guia_remicion::find(69);
 
-        return new ApiMaquilaCollection($TrabajoxHora);
+
+           $api = [
+             'ot' => $Guias->Cabecera->codigo,
+             'cliente' => $Guias->Cabecera->Clientes->social_reason,
+             'proveedor' => $Guias->Cabecera->Proveedores->social_reason,
+             'n_guia' => $Guias->n_guia,
+             'receiptDetails' =>[]
+           ];
+
+           foreach ($Guias->Trabajoxhora_avances as $key) {
+            $detalle = [
+           'sku' => $key->ComponentedeAvances->sku,
+           'cantidad' => $key->avances,
+           'fecha_vencimiento' => $key->ComponentedeAvances->fecha_vencimiento,
+           'empaque' => $key->ComponentedeAvances->empaque,
+            ];
+
+            $api['receiptDetails'][] = $detalle;
+     }
+
+         return response()->json([$api]);
     }
 
     /**
@@ -68,7 +90,7 @@ class ApiMaquilaController extends Controller
             'fecha'  => $datos->fecha,
             'Guias' => $datos->GuiaMaquilas->n_guia
         ]);
-      dd($opciones);
+
         try {
             $respuesta = $cliente->request('POST', $url, $opciones);
             $datosRespuesta = $respuesta->getBody()->getContents();

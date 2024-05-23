@@ -256,18 +256,18 @@
     <th class="border-2 border-dark text-center">
      Cantidad
     </th>
-    <th class="border-2 border-dark text-center">
+    <!-- <th class="border-2 border-dark text-center">
      Actividades
     </th>
     <th class="border-2 border-dark text-center">
       Cantidad de Avances
-    </th>
+    </th> -->
     <th class="border-2 border-dark text-center">
     Cantidad Restante
     </th>
-    <th class="border-2 border-dark text-center">
+    <!-- <th class="border-2 border-dark text-center">
         N° Guias
-    </th>
+    </th> -->
 </tr>
 @foreach ( $ia->Componente_infor as $Componente )
 <tr>
@@ -280,16 +280,16 @@
     <td class="border-2 border-dark text-center">
       {{$Componente->cantidad}}
     </td>
-    <td class="border-2 border-dark text-center" style="font-size: 11px;">
+    {{-- <td class="border-2 border-dark text-center" style="font-size: 11px;">
     @foreach ( $Componente->Tarifarios as $activi )
       {{$activi->actividad}},
     @endforeach
     </td>
-    <td class="border-2 border-dark text-center">
+    <td class="border-2 border-dark text-center" style="font-size: 11px;">
       @foreach ($Componente->Avances_Trabajoxhora as $avance)
           <p>{{$avance->avances}}, {{$avance->fecha}}</p>
       @endforeach
-    </td>
+    </td> --}}
     <td class="border-2 border-dark text-center">
     @php
       $valor1 = $Componente->cantidad;
@@ -303,9 +303,11 @@
       echo $valor1 - $suma;
     @endphp
     </td>
-    <td class="border-2 border-dark text-center">
-
-    </td>
+    {{-- <td class="border-2 border-dark text-center" style="font-size: 11px;">
+      @foreach ($Componente->Avances_Trabajoxhora as $guias )
+         {{ $guias->Guias->n_guia}}
+      @endforeach
+    </td> --}}
 </tr>
 @endforeach
 </table>
@@ -368,6 +370,77 @@
     </tr>
     @endforeach
    </table>
+@endif
+
+@if ($ia->solicitud == 'Trabajo x hora')
+<table width="100%" class="pt-3" cellspacing="0" cellpadding="0" style="font-size: 13px">
+<tr>
+    <th class="border-2 border-dark text-center">
+     Sku
+    </th>
+    <th class="border-2 border-dark text-center">
+     Descripcion
+    </th>
+    <th class="border-2 border-dark text-center">
+     Cantidad
+    </th>
+    <th class="border-2 border-dark text-center">
+     Actividades
+    </th>
+    <th class="border-2 border-dark text-center">
+      Cantidad de Avances
+    </th>
+    <th class="border-2 border-dark text-center">
+      Fecha de Avances
+    </th>
+    <th class="border-2 border-dark text-center">
+    Cantidad Restante
+    </th>
+    <th class="border-2 border-dark text-center">
+        N° Guias
+    </th>
+</tr>
+@foreach ( $ia->GuiasAvances->Trabajoxhora_avances as $Componente )
+<tr>
+    <td class="border-2 border-dark text-center">
+      {{$Componente->ComponentedeAvances->sku}}
+    </td>
+    <td class="border-2 border-dark text-center" style="font-size: 11px;">
+      {{$Componente->ComponentedeAvances->descripcion}}
+    </td>
+    <td class="border-2 border-dark text-center">
+      {{$Componente->ComponentedeAvances->cantidad}}
+    </td>
+    <td class="border-2 border-dark text-center" style="font-size: 11px;">
+    @foreach ( $Componente->ComponentedeAvances->Tarifarios as $activi )
+      {{$activi->actividad}},
+    @endforeach
+    </td>
+    <td class="border-2 border-dark text-center" style="font-size: 11px;">
+      {{ $Componente->avances }}
+    </td>
+    <td class="border-2 border-dark text-center" style="font-size: 11px;">
+      {{ $Componente->fecha }}
+    </td>
+    <td class="border-2 border-dark text-center">
+    @php
+      $valor1 = $Componente->ComponentedeAvances->cantidad;
+      $suma = 0;
+      $valor = [];
+    //   foreach ($Componente as $key) {
+        if (!in_array($Componente->avances, $valor)) {
+            $suma += $Componente->avances;
+        }
+    // }
+      echo $valor1 - $suma;
+    @endphp
+    </td>
+    <td class="border-2 border-dark text-center" style="font-size: 11px;">
+         {{ $Componente->Guias->n_guia}}
+    </td>
+</tr>
+@endforeach
+</table>
 @endif
 
     <h2 class="text-center mt-5"><strong> Productividad </strong></h2>
