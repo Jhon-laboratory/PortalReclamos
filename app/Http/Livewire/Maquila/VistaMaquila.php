@@ -16,6 +16,7 @@ use App\Models\Maquila_muestreo;
 use App\Models\Maquila_novedades;
 use App\Models\Maquila_producctividade;
 use App\Models\Tarifario;
+use GuzzleHttp\Client AS Clientes;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
@@ -332,17 +333,6 @@ class VistaMaquila extends Component
        'estado' => 4,
        ]);
 
-       $Guis = Guia_remicion::find($this->datosguias->id);
-
-       foreach ($Guis->Trabajoxhora_avances as $key ) {
-        $datosjson[] = json_encode([
-            'sku' => $key->ComponentedeAvances->sku,
-            'avances' => $key->avances,
-            'fecha_vencimiento' => $key->fecha,
-            'n_guia' =>$key->Guias->n_guia,
-          ]);
-        }
-
     $GuiasRemi = Compomente_picking::select('at.*')
     ->join('avance_trabajoxhoras as at', 'compomente_pickings.id', '=', 'at.compomente_picking_id')
     ->where('compomente_pickings.cabecera_id', $this->Inf->id)
@@ -355,6 +345,54 @@ class VistaMaquila extends Component
     $actu = DB::table('avance_trabajoxhoras')
          ->whereIn('id', $ids)
          ->update(['guia_remicion_id' => $this->datosguias->id]);
+
+         $cliente = new Clientes();
+
+         $Guis = Guia_remicion::find($this->datosguias->id);
+
+         $url = "https://jorgemaquilawebapitst.azurewebsites.net/api/asn/RANSA_TST_RANSA_TST_SCE_PRD_0_wmwhse3/newMaquila";
+
+         $opciones = [
+        'headers' => [
+            'Content-Type' => 'application/json',
+            'x-api-key' =>  '41852176-1698-4410-975b-c824775ffc11', // Ajusta según tus necesidades
+        ],
+       ];
+       // se crea una variable vacia para y se pone un array_push para hacer un apen si agregar todo los campos
+       $detalle = [];
+       foreach ( $Guis->Trabajoxhora_avances as $key) {
+        array_push($detalle, [
+           'codigo' => $key->ComponentedeAvances->sku,
+           'cantidad' => $key->avances,
+           'fechaVencimiento' => $key->ComponentedeAvances->fecha_vencimiento,
+           'medida' => $key->ComponentedeAvances->empaque,
+        ]);
+
+        //$opciones['receiptDetails'][] = $detalle;
+        }
+       $opciones['body'] = json_encode([
+        'ot' => $Guis->Cabecera->codigo,
+        'cliente' => $Guis->Cabecera->Clientes->social_reason,
+        'codigoProveedor' => $Guis->Cabecera->Proveedores->social_reason,
+        'fechaRecepcion' => now()->format('Y-m-d'),
+        'guia' => $Guis->n_guia,
+        'receiptDetails' =>  $detalle
+        ]);
+
+       try {
+          $respuesta = $cliente->request('POST', $url, $opciones);
+        //   dd($respuesta);
+           $datosRespuesta = $respuesta->getBody()->getContents();
+           $api1 = json_decode($datosRespuesta, true);
+          // Proceso de guardar.
+          $guardarDatos = DB::table('cabeceras')->where('id', $this->Inf->id)->update(['asn_infor' => $api1['receiptKey']]);
+
+          // Mostrar mensaje de éxito, redirigir o realizar otras acciones
+      } catch (\Exception $e) {
+          // Maneja el POST fallido:7
+        //   dd($e);
+           return response()->json(['error' => $e->getMessage()], 500);
+       }
 
      $consultar = Compomente_picking::where('cabecera_id', $this->Inf->id)->get();
 

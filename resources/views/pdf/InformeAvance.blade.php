@@ -256,10 +256,10 @@
     <th class="border-2 border-dark text-center">
      Cantidad
     </th>
-    <!-- <th class="border-2 border-dark text-center">
+     <th class="border-2 border-dark text-center">
      Actividades
     </th>
-    <th class="border-2 border-dark text-center">
+    <!--<th class="border-2 border-dark text-center">
       Cantidad de Avances
     </th> -->
     <th class="border-2 border-dark text-center">
@@ -278,14 +278,14 @@
       {{$Componente->descripcion}}
     </td>
     <td class="border-2 border-dark text-center">
-      {{$Componente->cantidad}}
+      {{$Componente->cantidad}} {{$Componente->empaque}}
     </td>
-    {{-- <td class="border-2 border-dark text-center" style="font-size: 11px;">
+     <td class="border-2 border-dark text-center" style="font-size: 11px;">
     @foreach ( $Componente->Tarifarios as $activi )
       {{$activi->actividad}},
     @endforeach
     </td>
-    <td class="border-2 border-dark text-center" style="font-size: 11px;">
+   {{-- <td class="border-2 border-dark text-center" style="font-size: 11px;">
       @foreach ($Componente->Avances_Trabajoxhora as $avance)
           <p>{{$avance->avances}}, {{$avance->fecha}}</p>
       @endforeach
@@ -378,65 +378,65 @@
     <th class="border-2 border-dark text-center">
      Sku
     </th>
-    <th class="border-2 border-dark text-center">
+    <!-- <th class="border-2 border-dark text-center">
      Descripcion
-    </th>
+    </th> -->
     <th class="border-2 border-dark text-center">
      Cantidad
     </th>
-    <th class="border-2 border-dark text-center">
+    <!-- <th class="border-2 border-dark text-center">
      Actividades
-    </th>
+    </th> -->
     <th class="border-2 border-dark text-center">
       Cantidad de Avances
     </th>
     <th class="border-2 border-dark text-center">
       Fecha de Avances
     </th>
-    <th class="border-2 border-dark text-center">
+    <!-- <th class="border-2 border-dark text-center">
     Cantidad Restante
-    </th>
+    </th> -->
     <th class="border-2 border-dark text-center">
         N° Guias
     </th>
 </tr>
-@foreach ( $ia->GuiasAvances->Trabajoxhora_avances as $Componente )
+@foreach ($comp as $componestes )
 <tr>
     <td class="border-2 border-dark text-center">
-      {{$Componente->ComponentedeAvances->sku}}
+        {{$componestes->sku}}
     </td>
-    <td class="border-2 border-dark text-center" style="font-size: 11px;">
-      {{$Componente->ComponentedeAvances->descripcion}}
-    </td>
+    <!-- <td class="border-2 border-dark text-center" style="font-size: 11px;">
+    </td> -->
     <td class="border-2 border-dark text-center">
-      {{$Componente->ComponentedeAvances->cantidad}}
+    {{$componestes->cantidad}} {{ $componestes->empaque }}
     </td>
-    <td class="border-2 border-dark text-center" style="font-size: 11px;">
-    @foreach ( $Componente->ComponentedeAvances->Tarifarios as $activi )
+    {{-- <td class="border-2 border-dark text-center" style="font-size: 11px;">
+    @foreach ( $Componente->Cabecera->Componente_infor->Tarifarios as $activi )
       {{$activi->actividad}},
     @endforeach
+    </td> --}}
+    <td class="border-2 border-dark text-center" style="font-size: 11px;">
+    {{$componestes->avances}}
     </td>
     <td class="border-2 border-dark text-center" style="font-size: 11px;">
-      {{ $Componente->avances }}
+    {{$componestes->fecha}}
     </td>
-    <td class="border-2 border-dark text-center" style="font-size: 11px;">
-      {{ $Componente->fecha }}
-    </td>
-    <td class="border-2 border-dark text-center">
+    {{-- <td class="border-2 border-dark text-center">
     @php
-      $valor1 = $Componente->ComponentedeAvances->cantidad;
+       $resultado = $componestes->cantidad;
+      $valor1 = $resultado;
       $suma = 0;
       $valor = [];
     //   foreach ($Componente as $key) {
-        if (!in_array($Componente->avances, $valor)) {
-            $suma += $Componente->avances;
+        if (!in_array($componestes->avances, $valor)) {
+            $suma += $componestes->avances;
         }
     // }
       echo $valor1 - $suma;
     @endphp
-    </td>
+    </td> --}}
     <td class="border-2 border-dark text-center" style="font-size: 11px;">
-         {{ $Componente->Guias->n_guia}}
+         {{ $componestes->n_guia}}
     </td>
 </tr>
 @endforeach

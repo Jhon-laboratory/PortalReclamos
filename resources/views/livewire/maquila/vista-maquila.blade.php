@@ -252,7 +252,11 @@
                                             <div class="col-sm-12 col-md-6">
                                             <div class="text-center rounded">
                                                @if ($Inf->solicitud == 'Trabajo x hora')
+                                               @if (!is_null($Inf->Pasoapaso->imagen))
                                                <img src="{{ asset('storage/PasoapasoTrabajoxhora/'.trim($Inf->Pasoapaso->imagen)) }}" class="card-img-top"  style="width: 60%; height:60%;" alt="imagen paso a paso">
+                                               @else
+                                                <p>No hay Imagenes</p>
+                                               @endif
                                                @else
                                               <img src="{{ asset('storage/Pasoapaso/'.trim($Inf->Pasoapaso->imagen)) }}" class="card-img-top"  style="width: 60%; height:60%;" alt="imagen paso a paso">
                                               @endif

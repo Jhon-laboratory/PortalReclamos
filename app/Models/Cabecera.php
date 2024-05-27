@@ -95,7 +95,14 @@ class Cabecera extends Model
 
     function GuiasAvances()
     {
-        return $this->belongsTo(Guia_remicion::class,'id' ,'cabecera_id')->where('estado', 5);
+
+        return $this->hasMany(Guia_remicion::class,'cabecera_id')->whereIn('estado', [4,5]);
+
+        // return $this->select('cp.sku', 'cp.empaque', 'atr.avances', 'atr.fecha', 'gr.n_guia')
+        //             ->join('guia_remicions as gr', 'cabeceras.id', '=', 'gr.cabecera_id')
+        //             ->join('avance_trabajoxhoras as atr', 'gr.id', '=', 'atr.guia_remicion_id')
+        //             ->join('compomente_pickings as cp', 'atr.compomente_picking_id', '=', 'cp.id')
+        //             ->whereIn('gr.estado', [4,5]);
     }
 
     function Guias()

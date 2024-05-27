@@ -26,17 +26,18 @@ class ApiMaquilaController extends Controller
            $api = [
              'ot' => $Guias->Cabecera->codigo,
              'cliente' => $Guias->Cabecera->Clientes->social_reason,
-             'proveedor' => $Guias->Cabecera->Proveedores->social_reason,
-             'n_guia' => $Guias->n_guia,
+             'codigoproveedor' => $Guias->Cabecera->Proveedores->social_reason,
+             'fechaRecepcion' => now()->format('Y-m-d'),
+             'guia' => $Guias->n_guia,
              'receiptDetails' =>[]
            ];
-
+         // se crea el array para poder iterar y obtener lso datos obtenidos.
            foreach ($Guias->Trabajoxhora_avances as $key) {
             $detalle = [
-           'sku' => $key->ComponentedeAvances->sku,
+           'codigo' => $key->ComponentedeAvances->sku,
            'cantidad' => $key->avances,
-           'fecha_vencimiento' => $key->ComponentedeAvances->fecha_vencimiento,
-           'empaque' => $key->ComponentedeAvances->empaque,
+           'fechaVencimiento' => $key->ComponentedeAvances->fecha_vencimiento,
+           'medida' => $key->ComponentedeAvances->empaque,
             ];
 
             $api['receiptDetails'][] = $detalle;

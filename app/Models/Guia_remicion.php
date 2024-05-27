@@ -73,7 +73,7 @@ class Guia_remicion extends Model
 
     function Trabajoxhora_avances()
     {
-       return $this->hasMany(Avance_trabajoxhora::class, 'guia_remicion_id');
+       return $this->hasMany(Avance_trabajoxhora::class,'id','guia_remicion_id');
     }
 
 }
