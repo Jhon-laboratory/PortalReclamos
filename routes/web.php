@@ -58,6 +58,8 @@ use App\Http\Livewire\Higiene\FormularioHigieneProveedor;
 use App\Http\Controllers\CodigoFactorconversionController;
 use App\Http\Controllers\Dissatisfaction_serviceController;
 use App\Http\Controllers\Guia_Confirmacion_MaquilaController;
+use App\Http\Livewire\Componentes\ComponenteProgramacion;
+use App\Http\Livewire\Maquila\ConfirmarOperacion;
 
 /*
 |--------------------------------------------------------------------------
@@ -161,11 +163,12 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
         Route::get('firma-electronica', FirmaUsuario::class)->name('crear.firma');
         Route::get('Actividad-maquila/{id}', VistaMaquila::class)->name('Maquila.Actividad');
         Route::put('Actualizar-datos/{id}',[Guia_MaquilaController::class, 'CerrarActividad'])->name('Sustento.cierre');
-        Route::get('Confirmar-Operacion/{id}', [Guia_MaquilaController::class, 'ConfirmaOperacion'])->name('Confirmar.Operacion.Maquila');
+        Route::get('Confirmar-Operacion/{id}', ConfirmarOperacion::class)->name('Confirmar.Operacion.Maquila');
         Route::get('Guias-confirmacion-operacion/{id}',[Guia_MaquilaController::class, 'GuiaoperacionConfirmar'])->name('Guia.confirmacion.maquila');
         Route::get('Guia-remision-Maquila/{id}', [Guia_MaquilaController::class, 'GuiaRemicion'])->name('pdf.guia.operacion');
         Route::get('Reporte-Muestreo-maquila/{id}', [Guia_MaquilaController::class, 'ReporteMuestreo'])->name('Reporte.muestreo.maquila');
         Route::get('Informe-Avance-Maquila/{id}', [Guia_MaquilaController::class, 'InformeAvance'])->name('Informe.avances.maquila');
+        Route::get('Editar-Programacion/{id}', ComponenteProgramacion::class)->name('Programacion.Produccion');
         Route::get('Eliminar-actividad/{id}',[TarifarioMaquilaController::class, 'EliminarActividad'])->name('Actividad.eliminar');
 
          //Rutas de Check list de pasillos.

@@ -70,7 +70,7 @@ class Clasificaciones extends Component
         ->join('cities as c', 'w.city_id', '=', 'c.id')
         ->join('countries as cu', 'c.country_id', '=','cu.id')
         ->where('cu.id', auth()->user()->Employee->warehouse->city->country->id)
-        ->WhereIn('e.position_id', [4,5,14,15,16,17,18,19,24])->get();  //Una consulta a la tabla de users y se asocia con el employee para hacer el filtro por cargo.
+        ->WhereIn('e.position_id', [4,5,14,15,16,17,18,19,24,10])->get();  //Una consulta a la tabla de users y se asocia con el employee para hacer el filtro por cargo.
          $this->Generals = Causal_general::where('country_id', auth()->user()->Employee->warehouse->city->country->id)->get();
         $this->solicitude = Solicitude::find(decrypt($solicitude));
         $this->Cliente = Client::all();

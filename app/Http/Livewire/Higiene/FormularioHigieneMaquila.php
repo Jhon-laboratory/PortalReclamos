@@ -215,8 +215,14 @@ class FormularioHigieneMaquila extends Component
             Mail::to(['nchango@dprissa.com','sbustos@dprissa.com','kandrade@dprissa.com','OcortezH@ransa.net'])->cc(['RguerreroL@ransa.net','smontenegrot@ransa.net','EGananR@ransa.net'])->send(new notificarMaquila($this->Infor_ph));
             break;
             case 'Seryproc':
-            Mail::to(['seryproc@gmail.com','OcortezH@ransa.net'])->cc(['RguerreroL@ransa.net','smontenegrot@ransa.net', 'EGananR@ransa.net'])->send(new notificarMaquila($this->Infor_ph));
-                break;
+             if ($this->Infor_ph->Almacen == 'Bodega Gye') {
+              Mail::to(['seryproc@gmail.com','OcortezH@ransa.net'])->cc(['RguerreroL@ransa.net','smontenegrot@ransa.net', 'EGananR@ransa.net'])->send(new notificarMaquila($this->Infor_ph));
+             } else {
+              Mail::to(['stevemontenegro_9@hotmail.com'])->cc(['smontenegrot@ransa.net'])->send(new notificarMaquila($this->Infor_ph));
+              // Mail::to(['amontenegrog@ransa.net'])->cc(['RguerreroL@ransa.net','smontenegrot@ransa.net', 'EGananR@ransa.net', 'ksinalina@ransa.net'])->send(new notificarMaquila($this->Infor_ph));
+             }
+            break;
+
             default:
             # code...
             break;

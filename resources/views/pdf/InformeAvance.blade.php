@@ -459,6 +459,12 @@
             Hora de Inicio
         </th>
         <th class="border-2 border-dark text-center">
+            Hora Fin
+        </th>
+        <th class="border-2 border-dark text-center">
+           Horas
+        </th>
+        <th class="border-2 border-dark text-center">
             Cantidad Personal
         </th>
         <th class="border-2 border-dark text-center">
@@ -469,9 +475,6 @@
          </th>
          <th class="border-2 border-dark text-center">
             cantidad Personal
-        </th>
-        <th class="border-2 border-dark text-center">
-            Hora Fin
         </th>
         <th class="border-2 border-dark text-center">
             Fecha de registro
@@ -491,19 +494,35 @@
             {{ $Programa->hora_inicio->format('H:i') }}
         </td>
         <td class="border-2 border-dark text-center">
+            {{ $Programa->hora_fin->format('H:i') }}
+        </td>
+        <td class="border-2 border-dark text-center">
+        @php
+            $inicio = new DateTime($Programa->hora_inicio);
+            $fin = new DateTime($Programa->hora_fin);
+            $total = $inicio->diff($fin);
+            echo $total->format('%H:%I');
+        @endphp
+        </td>
+        <td class="border-2 border-dark text-center">
             {{ $Programa->n_persona_1 }}
         </td>
         <td class="border-2 border-dark text-center">
+            @if ($Programa->hora_pausa == null)
+
+            @else
             {{ $Programa->hora_pausa->format('H:i')}}
+            @endif
         </td>
         <td class="border-2 border-dark text-center">
+            @if ($Programa->hora_reinicio == null)
+
+            @else
             {{ $Programa->hora_reinicio->format('H:i') }}
+            @endif
         </td>
         <td class="border-2 border-dark text-center">
             {{ $Programa->n_persona_2 }}
-        </td>
-        <td class="border-2 border-dark text-center">
-            {{ $Programa->hora_fin->format('H:i') }}
         </td>
         <td class="border-2 border-dark text-center">
             {{ $Programa->created_at->format('Y-m-d') }}
@@ -640,9 +659,14 @@
         <td class="border-2 border-dark text-center">
             {{ $Novedades->observacion }}
         </td>
+        @if (empty($Novedades->imagen))
+        <td class="border-2 border-dark text-center">No hay Imagen</td>
+        @else
         <td class="border-2 border-dark text-center">
             <img src="{{ public_path('storage/NovedadMaquila/').trim($Novedades->imagen) }}" width="200" alt=" Imagen Novedad">
         </td>
+        @endif
+
     </tr>
     @empty
          <tr>

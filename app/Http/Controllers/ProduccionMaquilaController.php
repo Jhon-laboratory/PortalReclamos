@@ -80,7 +80,8 @@ class ProduccionMaquilaController extends Controller
      */
     public function edit($id)
     {
-
+      $Edit_Programacion = Cabecera::find(decrypt($id));
+      return view('modulos.Listado_avanceMaquila.Programacion', compact('Edit_Programacion'));
     }
 
     /**

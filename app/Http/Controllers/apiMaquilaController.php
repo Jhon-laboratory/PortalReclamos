@@ -20,7 +20,7 @@ class ApiMaquilaController extends Controller
      */
     public function index()
     {
-         $Guias = Guia_remicion::find(69);
+         $Guias = Guia_remicion::find(83);
 
 
            $api = [
@@ -32,7 +32,7 @@ class ApiMaquilaController extends Controller
              'receiptDetails' =>[]
            ];
          // se crea el array para poder iterar y obtener lso datos obtenidos.
-           foreach ($Guias->Trabajoxhora_avances as $key) {
+           foreach ($Guias->xhoras_avances as $key) {
             $detalle = [
            'codigo' => $key->ComponentedeAvances->sku,
            'cantidad' => $key->avances,

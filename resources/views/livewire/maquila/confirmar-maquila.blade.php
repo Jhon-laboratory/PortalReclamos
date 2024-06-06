@@ -23,7 +23,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="x_panel">
                             <div class="x_title">
-                                <h2>Guia de Remisión Confirmación Operación a Maquila </h2>
+                                <h2>Guia de Remisión Confirmación Operación a Maquila</h2>
                                 <div class="clearfix"></div>
                             </div>
 
@@ -191,6 +191,7 @@
                                                 <th>Sku</th>
                                                 <th>Descripción</th>
                                                 <th>Cantidad</th>
+                                                <th>Empaque</th>
                                                 <th>Cantidad Recibida</th>
                                             </thead>
                                             <tbody>
@@ -205,6 +206,9 @@
                                                      @if ($Component->cantidad <> $Component->Recibido->cantidad_confirmada)
                                                      <td style="color: black">
                                                         {{ $Component->cantidad }}
+                                                    </td>
+                                                    <td>
+                                                    {{ $Component->empaque }}
                                                     </td>
 
                                                     <td>

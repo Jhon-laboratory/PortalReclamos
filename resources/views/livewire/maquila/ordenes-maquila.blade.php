@@ -413,15 +413,16 @@
                                    <tr>
                                     <td>
                                        <div class="form-floating">
-                                           <select class="form-select rounded input @error('sku') is-invalid @enderror" style="width: 180px" wire:model.defer='actividades.{{ $index }}.sku' wire:model='sku.{{ $index }}'  placeholder="Sku" igd="floatingSelect">
-                                            <option value="">Seleccionar</option>
+                                           <input class="form-control rounded input @error('sku') is-invalid @enderror" style="width: 180px" wire:model='actividades.{{ $index }}.sku' wire:model.enter='sku.{{ $index }}' placeholder="Sku" igd="floatingSelect">
+                                           {{-- <select name="" id=""  wire:model.enter='skus.{{ $index }}'>
+                                             <option value="">Seleccionar</option>
                                             @if(!is_null($GuardarCabecera))
-                                            @foreach ($codigoComp as $codi )
+                                            @foreach ($descripciones as $codi )
                                                 <option value="{{ $codi->id }}">{{ $codi->codigo }}</option>
                                             @endforeach
                                                 @else
                                             @endif
-                                           </select>
+                                           </select> --}}
                                            <label for="floatingSelect" class="text-lead-500">sku</label>
                                        </div>
                                     </td>
@@ -618,9 +619,17 @@
                                 </div>
                                 </div>
                             </fieldset>
-                            @if (!is_null($GuardarProgramcion) || !is_null($GuardarCabecera))
-                            <div class="mt-3">
-                                <button class="btn btn-sm bg-green-500 text-white" wire:click='Enviar' wire:loading.attr='disabled' wire:target='Enviar' class="disabled:opacity-60"> Enviar </button>
+                            @if (!is_null($GuardarProgramcion) && !is_null($GuardarCabecera))
+                            <div class="mt-5">
+                            <button class="btn btn-sm bg-green-500 text-white" wire:click='Enviar' wire:loading.attr='disabled' wire:target='Enviar' class="disabled:opacity-60">
+                                <div wire:loading>
+                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                    <span >Loading...</span>
+                                    </div>
+                                    <div wire:loading.remove>
+                                        Enviar
+                                    </div>
+                                </button>
                             </div>
                             @else
 

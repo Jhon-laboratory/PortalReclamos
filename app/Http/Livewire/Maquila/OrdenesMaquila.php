@@ -171,9 +171,27 @@ class OrdenesMaquila extends Component
     function GuardarDatos()
     {
         foreach ($this->actividades as $actividad) {
+        $skus[] = $actividad['sku'];
+        }
+       $valor_sku = Codigo_fconversione::whereIn('codigo', $skus)->get();
+       foreach ($valor_sku as $value) {
+        $ids[] = $value->id;
+       }
+        // dd($ids);
+
+        foreach ($this->actividades as $actividad) {
+             $valores1[] =   $this->GuardarCabecera->id;
+             $valores2 =   $ids;
+             $valores3[] =   $actividad['cantidades'];
+             $valores4[] =   $actividad['fechas'] ?? null;
+             $valores5[] =   $actividad['empa'];
+             $valores6[] =   $actividad['precio'] ?? null;
+         }
+          dd($valores1,$valores2,$valores3,$valores4,$valores5,$valores6);
+        foreach ($this->actividades as $actividad) {
            $this->Produccion = Produccione::create([
               'cabecera_id' => $this->GuardarCabecera->id,
-              'codigo_fconversione_id' => $actividad['sku'],
+              'codigo_fconversione_id' => $ids,
               'cantidad' => $actividad['cantidades'],
             //   'descripcion' => $actividad['descripcion'],
               'fecha' => $actividad['fechas'] ?? null,
@@ -259,7 +277,12 @@ class OrdenesMaquila extends Component
 
        Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net', 'OcortezH@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionClienteMaquila($this->GuardarCabecera->id));
        Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionOperacionMaquila($this->GuardarCabecera->id));
-       Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionMaquila($this->GuardarCabecera->id));
+       if ($this->GuardarCabecera->proveedor == 1) {
+        Mail::to('nchango@dprissa.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionMaquila($this->GuardarCabecera->id));
+       }else {
+        # code...
+       }
+
 
        $this->emit('alert', 'Enviado Satisfactoriamente');
 
@@ -293,12 +316,11 @@ class OrdenesMaquila extends Component
 
         public function updatedsku($id)
         {
-            $this->descripciones = Codigo_fconversione::where('id', $id)->where('estado',1)->get();
+            $this->descripciones = Codigo_fconversione::where('codigo', $id)->where('estado',1)->get();
         }
 
-
-    public function render()
-    {
+       public function render()
+       {
         if (isset($this->GuardarCabecera->id)) {
             $this->skus = Produccione::where('cabecera_id', $this->GuardarCabecera->id)->get();
         } else {

@@ -614,26 +614,33 @@
                              <div class="table-responsive">
                             <table class="table w-100">
                              <tbody>
+                             @foreach ( $Productividad as $index => $Productividads )
                                 <tr>
                                     <td class="text-center">
                                         <div class="form-floating">
-                                            <input class="form-control rounded @error('hora_Inicio') is-invalid @enderror" wire:model.defer="hora_Inicio" placeholder="Hora de Inicio" type="time" id="floatingInput">
+                                            <input class="form-control rounded @error('hora_Inicio') is-invalid @enderror" wire:model="Productividad.{{ $index }}.hora_Inicio" placeholder="Hora de Inicio" type="time" id="floatingInput">
                                            <label for="floatingInput" class="text-lead-500">Hora de Inicio</label>
                                         </div>
                                     </td>
-                                    <td class="text-center">
+                                    <!-- <td class="text-center">
                                         <div class="form-floating">
                                             <input class="form-control rounded @error('hora_pausa') is-invalid @enderror" wire:model.defer="hora_pausa" placeholder="Hora Pausa" type="time" id="floatingInput">
                                               <label for="floatingSelect" class="text-lead-900">Hora Pausa</label>
                                         </div>
-                                    </td>
-                                    <td>
+                                    </td>-->
+                                    <td class="text-center">
                                         <div class="form-floating">
-                                            <input class="form-control rounded @error('personas1') is-invalid @enderror" wire:model.defer="personas1" style="width: 400px" placeholder="N° de Persona" type="number" id="floatingInput">
-                                           <label for="floatingInput" class="text-lead-500">N° de Persona</label>
+                                            <input class="form-control rounded @error('Hora_fin') is-invalid @enderror" wire:model="Productividad.{{ $index }}.Hora_fin" placeholder="Hora Fin" type="time" id="floatingInput">
+                                              <label for="floatingSelect" class="text-lead-900">Hora fin</label>
                                         </div>
                                     </td>
                                     <td>
+                                        <div class="form-floating">
+                                            <input class="form-control rounded @error('personas1') is-invalid @enderror" wire:model="Productividad.{{ $index }}.personas1" style="width: auto" placeholder="N° de Persona" type="number" id="floatingInput">
+                                           <label for="floatingInput" class="text-lead-500">N° de Persona</label>
+                                        </div>
+                                    </td>
+                                    <!--<td>
                                         <div class="form-floating">
                                             <input class="form-control rounded @error('avancce1') is-invalid @enderror" wire:model.defer="avance1" style="width: 400px" placeholder="Cantidad avance" type="number" id="floatingInput">
                                            <label for="floatingInput" class="text-lead-500">Cantidad avance</label>
@@ -646,31 +653,33 @@
                                             <input class="form-control rounded @error('hora_reinicio') is-invalid @enderror" wire:model.defer="hora_reinicio"  placeholder="Hora Reinicio" type="time" id="floatingInput">
                                            <label for="floatingInput" class="text-lead-500">Hora reinicio</label>
                                         </div>
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('Hora_fin') is-invalid @enderror" wire:model.defer="Hora_fin" placeholder="Hora Fin" type="time" id="floatingInput">
-                                              <label for="floatingSelect" class="text-lead-900">Hora fin</label>
-                                        </div>
-                                    </td>
-                                    <td>
+                                    </td>-->
+
+                                    <!-- <td>
                                         <div class="form-floating">
                                             <input class="form-control rounded @error('personal2') is-invalid @enderror" wire:model.defer="personal2" style="width: 400px" placeholder="N° de Persona" type="number" id="floatingInput">
                                            <label for="floatingInput" class="text-lead-500">N° de Persona</label>
                                         </div>
-                                    </td>
+                                    </td> -->
                                     <td>
                                         <div class="form-floating">
-                                            <input class="form-control rounded @error('avancce2') is-invalid @enderror" wire:model.defer="avance2" style="width: 400px" placeholder="Cantidad avance" type="number" id="floatingInput">
+                                            <input class="form-control rounded @error('avancce2') is-invalid @enderror" wire:model="Productividad.{{ $index }}.avance2" style="width: auto" placeholder="Cantidad avance" type="number" id="floatingInput">
                                            <label for="floatingInput" class="text-lead-500">Cantidad avance</label>
                                         </div>
                                     </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-danger mt-3" wire:click.prevent='QuitarProductividad({{ $index }})'>Eliminar</button>
+                                    </td>
                                 </tr>
+                                @endforeach
                              </tbody>
                             </table>
                              </div>
                              </div>
-                             <div class="col-md-12 col-sm-12 d-flex justify-content-end mt-3">
+                             <div class="col-md-6 col-sm-6">
+                                <button class="btn btn-sm" wire:click.prevent='CamposProductividad'><i class="fa-solid fa-plus" style="color: #27b050;"></i> Agregar campos</button>
+                             </div>
+                             <div class="col-md-6 col-sm-6 d-flex justify-content-end">
                                 <button class="btn btn-sm bg-green-500 text-white" wire:click='GuardarProductividad' wire:loading.attr='disabled' wire:target='GuardarProductividad' class="disabled:opacity-60">Guardar</button>
                               </div>
                                 </fieldset>

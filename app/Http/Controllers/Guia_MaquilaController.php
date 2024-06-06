@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Cabecera;
-use App\Models\Guia_remicion;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use PDF;
+use GuzzleHttp\Client;
+use App\Events\MyEvent;
+use App\Models\Cabecera;
+use Illuminate\Http\Request;
+use App\Models\Guia_remicion;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Console\View\Components\Alert;
 
 class Guia_MaquilaController extends Controller
 {
@@ -18,7 +22,11 @@ class Guia_MaquilaController extends Controller
     public function index()
     {
         //
-       $Cabecera = Guia_remicion::whereIn('estado', [1,2,4])->get();
+        $clients = auth()->user()->Employee->clients;
+        foreach ($clients as $value) {
+            $cliente[] = $value->id;
+        }
+       $Cabecera = Guia_remicion::whereIn('client_id', $cliente)->whereIn('estado', [1,2,4])->orWhereIn('estado_maquila', [1,2,3])->get();
 
        return view('modulos.Guias_Maquila.index', compact('Cabecera'));
     }
@@ -30,12 +38,12 @@ class Guia_MaquilaController extends Controller
      */
     public function ConfirmaOperacion($id)
     {
-      $Maquila = Cabecera::find(decrypt($id));
-      $Avance = Guia_remicion::where('n_guia', $Maquila->Guias->n_guia)->get();
+    //   $Maquila = Cabecera::find(decrypt($id));
+      $Maquila = Guia_remicion::find(decrypt($id));
     //   foreach ($Avance as $key ) {
     //     $hola = $key->Trabajoxhora_avances[0];
     //   }
-    //   dd($hola->avances);
+    //   dd($Avance);
       return view('modulos.Maquila_confirmacion.confirmaOperacion', compact('Maquila'));
     }
      /**
@@ -184,16 +192,9 @@ class Guia_MaquilaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
 
-      $Actualizar = DB::table('guia_remicions')
-      ->where('id', $id)
-      ->update(['user_id' => auth()->user()->id,
-        'observacion' => $request->Observacion,
-        'estado' => 5]);
-
-        return redirect()->route('adm.Guias.Maquila.index');
     }
 
     /**

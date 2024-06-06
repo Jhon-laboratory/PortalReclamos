@@ -46,6 +46,15 @@ class VistaMaquila extends Component
         ]
     ];
 
+    public $Productividad = [
+        [
+            'hora_Inicio' => '',
+            'personas1' => '',
+            'avance2' => '',
+            'Hora_fin' => '',
+        ]
+    ];
+
     public  $guias;
     public $datosguias;
     public $Programacion;
@@ -69,14 +78,14 @@ class VistaMaquila extends Component
 
 
     public $Inf;
-    public $hora_Inicio;
-    public $hora_pausa;
-    public $personas1;
-    public $hora_reinicio;
-    public $Hora_fin;
-    public $personal2;
-    public $avance1;
-    public $avance2;
+    // public $hora_Inicio;
+    // public $hora_pausa;
+    // public $personas1;
+    // public $hora_reinicio;
+    // public $Hora_fin;
+    // public $personal2;
+    // public $avance1;
+    // public $avance2;
 
 //    variables de muestreo
     public $empaque1;
@@ -89,16 +98,16 @@ class VistaMaquila extends Component
     public $cantidad_reprocesado;
     public $empaque4;
 
-    protected $rules = [
-        'hora_Inicio'=> 'required',
-        'hora_pausa'=> 'required',
-        'personas1'=> 'required',
-        'hora_reinicio'=> 'required',
-        'Hora_fin'=> 'required',
-        'personal2'=> 'required',
-        'avance1'=> 'required',
-        'avance2'=>  'required',
-    ];
+    // protected $rules = [
+    //     'hora_Inicio'=> 'required',
+    //     'hora_pausa'=> 'required',
+    //     'personas1'=> 'required',
+    //     'hora_reinicio'=> 'required',
+    //     'Hora_fin'=> 'required',
+    //     'personal2'=> 'required',
+    //     'avance1'=> 'required',
+    //     'avance2'=>  'required',
+    // ];
 
     public function CamposAvances()
     {
@@ -106,10 +115,26 @@ class VistaMaquila extends Component
         [
             'cantidades' => '',
             'cjun' => '',
-            // 'lotes' => '',
             'fecha' => '',
         ];
     }
+
+    public function CamposProductividad()
+    {
+      $this->Productividad[] =
+      [
+        'hora_Inicio' => '',
+        'personas1' => '',
+        'avance2' => '',
+        'Hora_fin' => '',
+      ];
+    }
+
+    public function QuitarProductividad($index)
+    {
+        unset($this->Productividad[$index]);
+    }
+
     public function QuitarCampos($index)
     {
         unset($this->Avances[$index]);
@@ -215,6 +240,7 @@ class VistaMaquila extends Component
             // 'lote' => $Avance['lotes']
          ]);
         }
+       $actualizar = DB::table('programaciones')->where('id', $this->Programacion)->update(['datacheck' => now()]);
 
         $this->emit('render()');
 
@@ -246,20 +272,22 @@ class VistaMaquila extends Component
 
     public function GuardarProductividad()
     {
-        $CamposProductividad = $this->validate();
+        // $CamposProductividad = $this->validate();
 
+        foreach ($this->Productividad as $Productividads) {
         $Guardarhoras = Maquila_producctividade::create([
             'cabecera_id'=> $this->Inf->id,
             'programacione_id' => $this->Programacion,
-            'hora_inicio' =>$CamposProductividad['hora_Inicio'],
-            'hora_pausa' =>$CamposProductividad['hora_pausa'],
-            'n_persona_1' =>$CamposProductividad['personas1'],
-            'avance1' => $CamposProductividad['avance1'],
-            'hora_reinicio' =>$CamposProductividad['hora_reinicio'],
-            'hora_fin'=>$CamposProductividad['Hora_fin'],
-            'n_persona_2' =>$CamposProductividad['personal2'],
-            'avance2' => $CamposProductividad['avance2'],
+            'hora_inicio' =>$Productividads['hora_Inicio'],
+            // 'hora_pausa' =>$Productividads['hora_pausa'],
+            'n_persona_1' =>$Productividads['personas1'],
+            // 'avance1' => $Productividads['avance1'],
+            // 'hora_reinicio' =>$Productividads['hora_reinicio'],
+            'hora_fin'=>$Productividads['Hora_fin'],
+            // 'n_persona_2' =>$CamposProductividad['personal2'],
+             'avance2' => $Productividads['avance2'],
         ]);
+    }
 
         $this->emit('mensaje', 'Se Guardo exitosamente');
     }
@@ -360,7 +388,7 @@ class VistaMaquila extends Component
        ];
        // se crea una variable vacia para y se pone un array_push para hacer un apen si agregar todo los campos
        $detalle = [];
-       foreach ( $Guis->Trabajoxhora_avances as $key) {
+       foreach ( $Guis->xhoras_avances as $key) {
         array_push($detalle, [
            'codigo' => $key->ComponentedeAvances->sku,
            'cantidad' => $key->avances,
@@ -385,7 +413,7 @@ class VistaMaquila extends Component
            $datosRespuesta = $respuesta->getBody()->getContents();
            $api1 = json_decode($datosRespuesta, true);
           // Proceso de guardar.
-          $guardarDatos = DB::table('cabeceras')->where('id', $this->Inf->id)->update(['asn_infor' => $api1['receiptKey']]);
+          $guardarDatos = DB::table('guia_remicions')->where('id', $this->datosguias->id)->update(['asn' => $api1['receiptKey']]);
 
           // Mostrar mensaje de éxito, redirigir o realizar otras acciones
       } catch (\Exception $e) {

@@ -24,7 +24,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="x_panel">
                         <div class="x_title">
-                            <h2>listado Guia de remicion de la Operación a Maquila</h2>
+                            <h2>Listado Guia de remicion de la Operación a Maquila</h2>
                             <div class="clearfix"></div>
                         </div>
                         <div class="x_content">
@@ -52,7 +52,18 @@
                                         <td>{{ $Cabeceras->Cabecera->Proveedores->social_reason }}</td>
                                         <td>{{ $Cabeceras->Cabecera->fecha }}</td>
                                         <td>
+                                        @if ($Cabeceras->Cabecera->client_id == 2)
+                                            @switch($Cabeceras->estado_maquila)
+                                                @case(2)
+                                                <span class="bg-orange-500 p-1 rounded text-white">Abierta</span>
+                                                    @break
+                                                    @case(1)
+                                                 <span class="bg-orange-500 p-1 rounded text-white">Abierta</span>
+                                                    @break
+                                                @default
 
+                                            @endswitch
+                                            @else
                                             @switch($Cabeceras->estado)
                                                 @case(2)
                                                 <span class="bg-lead-500 p-1 rounded text-white">En confirmación</span>
@@ -72,6 +83,7 @@
                                                 @default
 
                                             @endswitch
+                                            @endif
                                         </td>
                                         <td>
                                             <div class="btn-group btn-group-sm" role="group">
@@ -82,7 +94,7 @@
                                                     <a href="{{ route('adm.Operacion.Maquila', encrypt($Cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
                                                         @break
                                                         @case(4)
-                                                        <a href="{{ route('adm.Confirmar.Operacion.Maquila', encrypt($Cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                        <a href="{{ route('adm.Confirmar.Operacion.Maquila', encrypt($Cabeceras->id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
                                                         @break
                                                         @case(5)
                                                         <a href="{{ route('adm.Guia.confirmacion.maquila', encrypt($Cabeceras->id)) }}" target="_blank" class="btn btn-orange-500 text-white border"><i class="fa fa-file-pdf"></i></a>
