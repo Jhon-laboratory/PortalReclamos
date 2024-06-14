@@ -55,6 +55,10 @@ class OrdenesMaquila extends Component
     public $Imagenes;
     public $codigoComp;
     public $descripciones;
+     public $cantidades;
+     public $empa;
+     public $fechas;
+     public $precio;
     // public $proceso;
     public $descrip;
     public $GuardarCabecera;
@@ -78,6 +82,7 @@ class OrdenesMaquila extends Component
     public $ean14;
     public $guardarproceso;
     public $guia;
+    public $fc;
 
     public $open = false;
 
@@ -93,6 +98,7 @@ class OrdenesMaquila extends Component
         'cjun' => 'required',
         'pvp' => 'required',
         'codigo' => 'required',
+        'fc' => 'required',
         'fecha' => 'required|date',
     ];
 
@@ -155,6 +161,7 @@ class OrdenesMaquila extends Component
         'ean14' => $Validarcabeera['ean14'],
         'fecha' => $Validarcabeera['fecha'],
         'client_id' => $Validarcabeera['cliente'],
+        'fc' => $Validarcabeera['fc'],
         'codigo_fconversione_id' => $Validarcabeera['codigo'],
         'pvp'=> $Validarcabeera['pvp'],
         'estado' => 1,
@@ -170,37 +177,84 @@ class OrdenesMaquila extends Component
 
     function GuardarDatos()
     {
-        foreach ($this->actividades as $actividad) {
-        $skus[] = $actividad['sku'];
-        }
-       $valor_sku = Codigo_fconversione::whereIn('codigo', $skus)->get();
-       foreach ($valor_sku as $value) {
-        $ids[] = $value->id;
-       }
-        // dd($ids);
+    //     foreach ($this->actividades as $actividad) {
+    //     $skus[] = $actividad['sku'];
+    //     }
+    //    $valor_sku = Codigo_fconversione::whereIn('codigo', $skus)->get();
+    //    foreach ($valor_sku as $value) {
+    //     $ids[] = $value->id;
+    //    }
+    //     // dd($ids);
 
-        foreach ($this->actividades as $actividad) {
-             $valores1[] =   $this->GuardarCabecera->id;
-             $valores2 =   $ids;
-             $valores3[] =   $actividad['cantidades'];
-             $valores4[] =   $actividad['fechas'] ?? null;
-             $valores5[] =   $actividad['empa'];
-             $valores6[] =   $actividad['precio'] ?? null;
-         }
-          dd($valores1,$valores2,$valores3,$valores4,$valores5,$valores6);
-        foreach ($this->actividades as $actividad) {
+    //     foreach ($this->actividades as $actividad) {
+    //          $valores1[] =   $this->GuardarCabecera->id;
+    //          $valores2 =   $ids;
+    //          $valores3[] =   $actividad['cantidades'];
+    //          $valores4[] =   $actividad['fechas'] ?? null;
+    //          $valores5[] =   $actividad['empa'];
+    //          $valores6[] =   $actividad['precio'] ?? null;
+    //      }
+    //       dd($valores1,$valores2,$valores3,$valores4,$valores5,$valores6);
+    // foreach ($this->actividades as $actividad) {
+    //     $this->Produccion = Produccione::create([
+    //        'cabecera_id' => $this->GuardarCabecera->id,
+    //        'codigo_fconversione_id' => $actividad['sku'],
+    //        'cantidad' => $actividad['cantidades'],
+    //        'fecha' => $actividad['fechas'] ?? null,
+    //        'empaque' => $actividad['empa'],
+    //         'precio' => $actividad['precio'] ?? null
+    //       ]);
+    //  }
+
+    //  $this->emit('alert', 'Se registro exitosamente');
+
+        // foreach ($this->actividades as $actividad) {
+        $validarsku = $this->validate([
+            'sku' => 'required',
+            'cantidades' => 'nullable',
+            'fechas' => 'nullable',
+            'empa' => 'nullable',
+            'precio' => 'nullable'
+        ]);
+        $skuDoble = Produccione::where('cabecera_id', $this->GuardarCabecera->id)->get();
+        $skus = null;
+        foreach ($skuDoble as $value) {
+          $skus[] =  $value->codigo_fconversione_id;
+        }
+        $valor[] = $validarsku['sku'];
+        $valoresDoble = 0;
+        for ($i=0; $i <count($valor) ; $i++) {
+            if ($skus == null) {
+                # code...
+            } else {
+               for ($x=0; $x <count($skus) ; $x++) {
+                if ($valor[$i] == $skus[$x]) {
+                    $valoresDoble = 1;
+                } else {
+                    # code...
+                }
+
+               }
+            }
+
+        }
+        if ($valoresDoble == 1) {
+            $this->emit('Error', 'Verificar estar Ingresando un codigo ya existente.');
+        } else {
            $this->Produccion = Produccione::create([
               'cabecera_id' => $this->GuardarCabecera->id,
-              'codigo_fconversione_id' => $ids,
-              'cantidad' => $actividad['cantidades'],
-            //   'descripcion' => $actividad['descripcion'],
-              'fecha' => $actividad['fechas'] ?? null,
-              'empaque' => $actividad['empa'],
-               'precio' => $actividad['precio'] ?? null
+              'codigo_fconversione_id' => $validarsku['sku'],
+              'cantidad' => $validarsku['cantidades'],
+              'fecha' => $validarsku['fechas'] ?? null,
+              'empaque' => $validarsku['empa'],
+               'precio' => $validarsku['precio'] ?? null
              ]);
-        }
+
+             $this->reset('sku', 'cantidades', 'fechas', 'empa', 'precio');
+        // }
 
         $this->emit('alert', 'Se registro exitosamente');
+    }
     }
 
 
@@ -269,16 +323,17 @@ class OrdenesMaquila extends Component
         'cabecera_id' => $this->GuardarCabecera->id,
         'n_guia' => $this->guia,
         'estado' => 1,
+        'client_id' => $this->GuardarCabecera->client_id,
        ]);
 
         $hgs = DB::table('cabeceras')
        ->where('id', $this->GuardarCabecera->id)
        ->update(['estado' => 2]);
 
-       Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net', 'OcortezH@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionClienteMaquila($this->GuardarCabecera->id));
-       Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionOperacionMaquila($this->GuardarCabecera->id));
-       if ($this->GuardarCabecera->proveedor == 1) {
-        Mail::to('nchango@dprissa.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionMaquila($this->GuardarCabecera->id));
+       Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionClienteMaquila($this->GuardarCabecera->id));
+       Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionOperacionMaquila($this->GuardarCabecera->id));
+       if ($this->GuardarCabecera->supplier_id == 1) {
+        Mail::to('nchango@dprissa.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionMaquila($this->GuardarCabecera->id));
        }else {
         # code...
        }
@@ -316,7 +371,7 @@ class OrdenesMaquila extends Component
 
         public function updatedsku($id)
         {
-            $this->descripciones = Codigo_fconversione::where('codigo', $id)->where('estado',1)->get();
+            $this->descripciones = Codigo_fconversione::where('id', $id)->where('estado',1)->get();
         }
 
        public function render()
@@ -332,9 +387,11 @@ class OrdenesMaquila extends Component
             $this->codigoComp = Codigo_fconversione::where('client_id', $this->GuardarCabecera->client_id )->where('estado', 1)->get();
         }
 
-         $this->code = Cabecera::generate_unique_code(7);
+         $this->code = Cabecera::generate_unique_code(8);
 
           $this->dispatchBrowserEvent('initSelect1');
+
+          $this->dispatchBrowserEvent('initSelect2');
 
         return view('livewire.maquila.ordenes-maquila');
     }

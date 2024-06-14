@@ -33,7 +33,7 @@ class ProduccionMaquilaController extends Controller
         if (auth()->user()->userable_type == "App\Models\Supplier") {
          $CabecerasCierre = Cabecera::whereIn('estado', [4,5])->where('supplier_id', Auth::user()->Supplier->id)->get();
         } else {
-          $CabecerasCierre = Cabecera::whereIn('estado', [4,5])->get();
+          $CabecerasCierre = Cabecera::whereIn('estado', [3,4,5])->get();
         }
 
         return view('modulos.Listado_avanceMaquila.index', compact('CabecerasCierre'));

@@ -211,7 +211,7 @@ class FormularioHigieneMaquila extends Component
       $this->emit('alert','Muchas gracias, el correo te llegara en cual quiere momento.');
 
       switch ($this->Infor_ph->Proveedor) {
-        case 'Dprissa':
+            case 'Dprissa':
             Mail::to(['nchango@dprissa.com','sbustos@dprissa.com','kandrade@dprissa.com','OcortezH@ransa.net'])->cc(['RguerreroL@ransa.net','smontenegrot@ransa.net','EGananR@ransa.net'])->send(new notificarMaquila($this->Infor_ph));
             break;
             case 'Seryproc':
@@ -221,6 +221,9 @@ class FormularioHigieneMaquila extends Component
               Mail::to(['stevemontenegro_9@hotmail.com'])->cc(['smontenegrot@ransa.net'])->send(new notificarMaquila($this->Infor_ph));
               // Mail::to(['amontenegrog@ransa.net'])->cc(['RguerreroL@ransa.net','smontenegrot@ransa.net', 'EGananR@ransa.net', 'ksinalina@ransa.net'])->send(new notificarMaquila($this->Infor_ph));
              }
+            break;
+            case 'Bussinespoint':
+                Mail::to(['stevemontenegro_9@hotmail.com'])->cc(['smontenegrot@ransa.net'])->send(new notificarMaquila($this->Infor_ph));
             break;
 
             default:

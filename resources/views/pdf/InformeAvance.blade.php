@@ -181,13 +181,13 @@
             Cliente
         </th>
         <th class="border-2 border-dark text-center">
-            Actividad
-        </th>
-        <th class="border-2 border-dark text-center">
             Codigo
         </th>
         <th class="border-2 border-dark text-center">
-            Cantidad
+            Actividad
+        </th>
+        <th class="border-2 border-dark text-center">
+            Fc
         </th>
       </tr>
 
@@ -196,23 +196,27 @@
             {{ $ia->Clientes->social_reason }}
         </td>
         <td class="border-2 border-dark text-center">
+            {{ $ia->CodigoF->codigo }}
+        </td>
+        <td class="border-2 border-dark text-center">
             {{--  style="white-space: pre-line;"  --}}
             @foreach ( $ia->Tarifarios as $Activid )
                 {{ $Activid->actividad }}
             @endforeach
         </td>
         <td class="border-2 border-dark text-center">
-            {{ $ia->CodigoF->codigo }}
+
         </td>
-        <td class="border-2 border-dark text-center" style="background-color: #fff316">
-           {{ $ia->cantidad }} {{ $ia->cj_un }}
-        </td>
+
       </tr>
       <tr>
         <th class="border-2 border-dark text-center">
+            Cantidad
+        </th>
+        <th class="border-2 border-dark text-center">
             Ean 13
         </th>
-        <th colspan="2" class="border-2 border-dark text-center">
+        <th class="border-2 border-dark text-center">
             Ean 14
         </th>
         <th class="border-2 border-dark text-center">
@@ -223,10 +227,13 @@
         </td>  --}}
       </tr>
       <tr>
+      <td class="border-2 border-dark text-center" style="background-color: #fff316">
+           {{ $ia->cantidad }} {{ $ia->cj_un }}
+        </td>
         <td class="border-2 border-dark text-center">
             {{ $ia->ean13 }}
          </td>
-         <td colspan="2" class="border-2 border-dark text-center">
+         <td class="border-2 border-dark text-center">
             {{ $ia->ean14 }}
            </td>
            <td class="border-2 border-dark text-center" style="background-color: #fff316">

@@ -48,6 +48,9 @@ class ConfirmarOperacion extends Component
           ->update(['user_id' => auth()->user()->id,
             'observacion' => $this->Observacion,
             'estado' => 5]);
+
+            //Generar un aviso de correo de las guias ya firmada para el cliente y proveedor y operacion.
+
             return redirect()->route('adm.Guias.Maquila.index');
         }
 

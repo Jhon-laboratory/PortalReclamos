@@ -21,7 +21,7 @@ class Guia_MaquilaController extends Controller
      */
     public function index()
     {
-        //
+        //filtro por cliente para la solicitud de maquila.
         $clients = auth()->user()->Employee->clients;
         foreach ($clients as $value) {
             $cliente[] = $value->id;
@@ -57,7 +57,7 @@ class Guia_MaquilaController extends Controller
 
         $pdfs = PDF::loadView('pdf.GuiaRemicion_operacion', compact('pdf'));
 
-        return $pdfs->stream("{$pdf->GuiaMaquilas->n_guia}.pdf");
+        return $pdfs->stream("$pdf->GuiaMaquilas->n_guia.pdf");
     }
 
 

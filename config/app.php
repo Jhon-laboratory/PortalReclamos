@@ -181,6 +181,7 @@ return [
         Illuminate\Translation\TranslationServiceProvider::class,
         Illuminate\Validation\ValidationServiceProvider::class,
         Illuminate\View\ViewServiceProvider::class,
+        Intervention\Image\ImageServiceProvider::class,
 
 
 
@@ -189,6 +190,7 @@ return [
          */
          Yajra\DataTables\DataTablesServiceProvider::class,
          Maatwebsite\Excel\ExcelServiceProvider::class,
+
         //  Livewire\Excel\LivewireExcelServiceProvider::class,
 
         /*
@@ -219,6 +221,7 @@ return [
     'aliases' => Facade::defaultAliases()->merge([
         'DataTables' => Yajra\DataTables\Facades\DataTables::class,
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
+         'Image' => Intervention\Image\Facades\Image::class,
         // 'LivewireExcel' => Livewire\Excel\LivewireExcel::class,
         // 'ExampleClass' => App\Example\ExampleClass::class,
     ])->toArray(),

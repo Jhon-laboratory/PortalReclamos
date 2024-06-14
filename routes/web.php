@@ -56,6 +56,7 @@ use App\Http\Controllers\NotificationserviceController;
 use App\Http\Livewire\Higiene\FormularioHigieneMaquila;
 use App\Http\Livewire\Higiene\FormularioHigieneProveedor;
 use App\Http\Controllers\CodigoFactorconversionController;
+use App\Http\Controllers\Correo_clienteController;
 use App\Http\Controllers\Dissatisfaction_serviceController;
 use App\Http\Controllers\Guia_Confirmacion_MaquilaController;
 use App\Http\Livewire\Componentes\ComponenteProgramacion;
@@ -156,6 +157,7 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
         Route::resource('Guia-confirmacion-Maquila', Guia_Confirmacion_MaquilaController::class)->except(['show'])->parameters(['Confirmacion-Maquila'=>'Guia_confirmacion_Maquila'])->names('Guias.confirmacion.maquila');
         Route::resource('Guias-remicion', Guia_MaquilaController::class)->except(['show'])->parameters(['Guias-remicion' => 'Guias-remiciones'])->names('Guias.Maquila');
         Route::resource('listado-Guias-Maquila', ListadoGuiasMaquilaController::class)->except(['show'])->parameters(['Listado-Guias' => 'Guias-Listado'])->names('Listado.guias.maquila');
+        Route::resource('Correo-Cliente', Correo_clienteController::class)->except(['show'])->parameters(['Correo-client' => 'Correo-clientes'])->names('Correo.clientes');
         Route::get('Trabajo Maquila', OrdenesMaquila::class)->name('Maquila.trabajo');
         Route::get('Trabajo-por-hora', TrabajoPorhoraOrden::class)->name('orden.trabajoPorHora');
         Route::get('Confirmacion-Maquila/{id}', ConfirmarMaquila::class)->name('Confirmar.Maquila');

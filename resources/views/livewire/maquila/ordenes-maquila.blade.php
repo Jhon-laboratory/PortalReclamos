@@ -89,14 +89,14 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 col-md-6">
+                            <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
                                     <label for="floatingInput" class="text-lead-500">Ean13</label>
                                      <p style="color: black">{{ $GuardarCabecera->ean13 }}</p>
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 col-md-6">
+                            <div class="col-sm-12 col-md-3">
                                 <div class="mb-3">
                                     <label for="floatingInput" class="text-lead-500">Ean14</label>
                                     <p style="color: black">{{ $GuardarCabecera->ean14 }}</p>
@@ -123,6 +123,13 @@
                                     <label for="descripcion" class="form-label fs-6 text-lead-500">Descripción:</label>
                                      <p style="color: black">{{ $GuardarCabecera->CodigoF->descripcion }}</p>
                                 </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-3" >
+                                <div class="mb-3">
+                                    <label for="" class="text-lead-900">Fc</label>
+                                    <p style="color: black">{{ $GuardarCabecera->fc }}</p>
+                                  </div>
                             </div>
 
                             <div class="col-sm-12 col-md-3">
@@ -303,6 +310,12 @@
                                 </div>
                             </div>
 
+                            <div class="col-sm-12 col-md-3" >
+                                <div class="mb-3">
+                                    <label for="" class="text-lead-900">Fc</label>
+                                     <input type="number" class="form-control rounded input @error('fc') is-invalid @enderror" wire:model.defer="fc">
+                                  </div>
+                            </div>
 
                             <div class="col-sm-12 col-md-3" >
                                 <div class="mb-3" wire:ignore>
@@ -408,73 +421,66 @@
 
                                             @endif
                                 <table class="table table-striped">
-                                 <tbody>
-                                    @foreach ($actividades as $index => $actividad )
+                                    <tr>
+                                        <td class="text-center">Sku</td>
+                                        <td class="text-center">Cantidad</td>
+                                        <td class="text-center">Empaque</td>
+                                        <td class="text-center">fecha vencimiento</td>
+                                        <td class="text-center">pvp</td>
+                                    </tr>
                                    <tr>
                                     <td>
-                                       <div class="form-floating">
-                                           <input class="form-control rounded input @error('sku') is-invalid @enderror" style="width: 180px" wire:model='actividades.{{ $index }}.sku' wire:model.enter='sku.{{ $index }}' placeholder="Sku" igd="floatingSelect">
-                                           {{-- <select name="" id=""  wire:model.enter='skus.{{ $index }}'>
+                                           <!-- <input class="form-control rounded input @error('sku') is-invalid @enderror" style="width: 180px" wire:model='actividades..sku' wire:model.enter='sku. placeholder="Sku" igd="floatingSelect"> -->
+                                           <select class="form-select selectCodigo" id=""  wire:model='sku'>
                                              <option value="">Seleccionar</option>
                                             @if(!is_null($GuardarCabecera))
-                                            @foreach ($descripciones as $codi )
+                                            @foreach ($codigoComp as $codi )
                                                 <option value="{{ $codi->id }}">{{ $codi->codigo }}</option>
                                             @endforeach
                                                 @else
                                             @endif
-                                           </select> --}}
-                                           <label for="floatingSelect" class="text-lead-500">sku</label>
-                                       </div>
-                                    </td>
-                                    <td>
-                                        {{--  <div class="form-floating">  --}}
-                                            {{--  <label for="floatingInput" class="text-lead-500" style="width: 180px" wire:model.defer='actividades.{{ $index }}.descripcion'>Descripción</label>  --}}
+                                           </select>
 
+                                    </td>
 
-                                            {{--  <input class="form-control rounded input @error('descripcion') is-invalid @enderror" style="width: 180px" wire:model.defer='actividades.{{ $index }}.descripcion' placeholder="Descripción" type="text" igd="floatingInput">  --}}
-                                            {{--  <label for="floatingInput" class="text-lead-500">Descripción</label>  --}}
-                                        {{--  </div>  --}}
+                                    <td>
+                                        <!-- <div class="form-floating"> -->
+                                            <input class="form-control rounded input @error('cantidades') is-invalid @enderror" style="width: auto" wire:model.defer='cantidades' placeholder="cantidad" type="number" igd="floatingInput">
+                                            <!-- <label for="floatingInput" class="text-lead-500">Cantidad</label>
+                                        </div> -->
                                     </td>
                                     <td>
-                                        <div class="form-floating">
-                                            <input class="form-control rounded input @error('cantidades') is-invalid @enderror" style="width: 180px" wire:model.defer='actividades.{{ $index }}.cantidades' placeholder="cantidad" type="number" igd="floatingInput">
-                                            <label for="floatingInput" class="text-lead-500">Cantidad</label>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-floating">
-                                            <select class="form-select input @error('empa') is-invalid @enderror" wire:model.defer='actividades.{{ $index }}.empa' style="width:150px" igd="floatingSelect">
+                                        <!-- <div class="form-floating"> -->
+                                            <select class="form-select input @error('empa') is-invalid @enderror" wire:model.defer='empa' style="width:auto" igd="floatingSelect">
                                                 <option selected>Seleccionar</option>
                                                 <option value="CJ">Caja</option>
                                                 <option value="UN">Unidad</option>
                                                 <option value="Display">Display</option>
                                               </select>
-                                              <label for="floatingSelect" class="text-lead-900">Empaque</label>
-                                        </div>
+                                              <!-- <label for="floatingSelect" class="text-lead-900">Empaque</label>
+                                        </div> -->
                                     </td>
                                     <td>
-                                        <div class="form-floating">
-                                            <input class="form-control rounded input @error('fechas') is-invalid @enderror" style="width: 180px" wire:model.defer='actividades.{{ $index }}.fechas' placeholder="Fecha de vencimiento" type="date" igd="floatingInput">
-                                            <label for="floatingInput" class="text-lead-500">Fecha de vencimiento</label>
-                                        </div>
+                                        <!-- <div class="form-floating"> -->
+                                            <input class="form-control rounded input @error('fechas') is-invalid @enderror" style="width: auto" wire:model.defer='fechas' placeholder="Fecha de vencimiento" type="date" igd="floatingInput">
+                                            <!-- <label for="floatingInput" class="text-lead-500">Fecha de vencimiento</label>
+                                        </div> -->
                                     </td>
                                     <td>
-                                        <div class="form-floating">
-                                            <input class="form-control rounded input @error('precio') is-invalid @enderror" style="width: 180px" wire:model.defer='actividades.{{ $index }}.precio' placeholder="Precio unitario" type="number" igd="floatingInput">
-                                            <label for="floatingInput" class="text-lead-500">Precio unitario</label>
-                                        </div>
+                                        <!-- <div class="form-floating"> -->
+                                            <input class="form-control rounded input @error('precio') is-invalid @enderror" style="width: auto" wire:model.defer='precio' placeholder="Precio unitario" type="number" igd="floatingInput">
+                                            <!-- <label for="floatingInput" class="text-lead-500">Precio unitario</label>
+                                        </div> -->
                                     </td>
-                                    <td>
-                                        <button class="btn btn-sm btn-danger" wire:click.prevent='QuitarCampos({{ $index }})'>Eliminar</button>
-                                    </td>
+                                    <!-- <td>
+                                        <button class="btn btn-sm btn-danger" wire:click.prevent='QuitarCampos()'>Eliminar</button>
+                                    </td> -->
                                    </tr>
-                                   @endforeach
-                                 </tbody>
                                 </table>
 
-                                    <div class="col-md-6">
+                                    <!-- <div class="col-md-6">
                                     <button class="btn btn-sm" wire:click='agregarcampo()'><i class="fa-solid fa-plus" style="color: #27b050;"></i> Agregar campos</button>
-                                    </div>
+                                    </div> -->
                                     <div class="col-md-6 d-flex justify-content-end">
                                     <button class="btn btn-sm bg-green-500 text-white" wire:click='GuardarDatos' wire:loading.attr='disabled' wire:target='GuardarDatos' class="disabled:opacity-60">Guardar</button>
                                     </div>
@@ -506,7 +512,7 @@
                                       <td>{{ $Sku->precio }}</td>
                                       <td>
                                         <div class="btn-group btn-group-sm " role="group" aria-label="">
-                                            <button class="btn btn-md bg-orange-500 text-white" wire:click.prevent="$set('open', true)"><i class="fa-solid fa-pen"></i></button>
+                                            <!-- <button class="btn btn-md bg-orange-500 text-white" wire:click.prevent="$set('open', true)"><i class="fa-solid fa-pen"></i></button> -->
                                             <button class="btn btn-md btn-danger"><i class="fa-solid fa-trash"></i></button>
                                         </div>
                                       </td>
@@ -619,7 +625,7 @@
                                 </div>
                                 </div>
                             </fieldset>
-                            @if (!is_null($GuardarProgramcion) && !is_null($GuardarCabecera))
+                            @if (!is_null($GuardarProgramcion) && !is_null($GuardarCabecera) && !is_null($GuardarProgramcion))
                             <div class="mt-5">
                             <button class="btn btn-sm bg-green-500 text-white" wire:click='Enviar' wire:loading.attr='disabled' wire:target='Enviar' class="disabled:opacity-60">
                                 <div wire:loading>
@@ -684,6 +690,14 @@ $('.select2').on('change', function(e){
 });
 </script>
 <script>
+document.addEventListener('initSelect2', function() {
+$('.selectCodigo').select2();
+$('.selectCodigo').on('change', function(e){
+@this.set('sku', e.target.value);
+});
+});
+</script>
+<script>
    Livewire.on('alert', function(message){
    Swal.fire({
   position: "top-end",
@@ -693,5 +707,12 @@ $('.select2').on('change', function(e){
   timer: 1200
 });
 });
+Livewire.on('Error', function(message){
+    Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: message,
+});
+ });
 </script>
 @endpush

@@ -142,7 +142,7 @@ class GuiaMaquilas extends Component
        $this->emit('mensaje', 'Guardado Correctamente');
 
        if ($this->Inf->supplier_id = 1) {
-        Mail::to('nchango@dprissa.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net'])->send(new NotificacionConfirmacionMaquila($this->Inf->id));
+        Mail::to('Stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionConfirmacionMaquila($this->Inf->id));
        } else {
         # code...
        }

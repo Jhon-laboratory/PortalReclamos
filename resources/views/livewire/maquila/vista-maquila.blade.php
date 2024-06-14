@@ -565,6 +565,9 @@
                                                 <th>
                                                     fecha de Vencimiento
                                                 </th>
+                                                <th>
+                                                    Acción
+                                                </th>
                                             </tr>
                                             @if (!is_null($this->ValorPrevio))
                                                 @foreach ($ValorPrevio as $Avances )
@@ -578,6 +581,9 @@
                                                     </td>
                                                     <td>
                                                         {{ $Avances->fecha_vencimiento }}
+                                                    </td>
+                                                    <td>
+                                                      <button class="btn btn-sm btn-danger mt-3" wire:click='Eliminar_Anaces({{$Avances->id}})'>Eliminar</button>
                                                     </td>
                                                 </tr>
                                                     @else
@@ -839,7 +845,7 @@
                                 <tr>
                                   <td>
                                     <div class="form-floating">
-                                        <select class="form-select input @error('Sku') is-invalid @enderror" wire:model='Sku' style="width: 150px" id="floatingSelect">
+                                        <select class="form-select input @error('Sku') is-invalid @enderror" wire:model.defer='Sku' style="width: 150px" id="floatingSelect">
                                             <option selected>Seleccionar</option>
                                             @if ($Inf->solicitud == 'Trabajo x hora')
                                             @foreach ($ComponenteAvances as $skus )
@@ -856,13 +862,13 @@
                                   </td>
                                     <td>
                                         <div class="form-floating">
-                                            <input class="form-control rounded @error('cantidad') is-invalid @enderror" style="width: 120px" name="" wire:model='canti' placeholder="Cantidad" type="number" id="floatingInput">
+                                            <input class="form-control rounded @error('cantidad') is-invalid @enderror" style="width: 120px" name="" wire:model.defer='canti' placeholder="Cantidad" type="number" id="floatingInput">
                                            <label for="floatingInput" class="text-lead-500">Cantidad</label>
                                         </div>
                                     </td>
                                     <td>
                                         <div class="form-floating">
-                                            <select class="form-select input @error('Empaque') is-invalid @enderror" wire:model='empaque' style="width: 150px" id="floatingSelect">
+                                            <select class="form-select input @error('Empaque') is-invalid @enderror" wire:model.defer='empaque' style="width: 150px" id="floatingSelect">
                                                 <option selected>Seleccionar</option>
                                                 <option value="CJ">Caja</option>
                                                 <option value="UN">Unidad</option>
@@ -873,7 +879,7 @@
                                     </td>
                                     <td>
                                         <div class="form-floating">
-                                            <select class="form-select input @error('estado') is-invalid @enderror" wire:model='estado' style="width: 150px" id="floatingSelect">
+                                            <select class="form-select input @error('estado') is-invalid @enderror" wire:model.defer='estado' style="width: 150px" id="floatingSelect">
                                                 <option selected>Seleccionar</option>
                                                 <option value="Mal estado">Mal estado</option>
                                                 <option value="Reprocesados">Reprocesados</option>
@@ -885,13 +891,13 @@
 
                                     <td>
                                         <div class="form-floating">
-                                            <textarea class="form-control rounded" style="width: 320px" placeholder="Observación" wire:model='observacion' id="floatingTextarea"></textarea>
+                                            <textarea class="form-control rounded" style="width: 320px" placeholder="Observación" wire:model.defer='observacion' id="floatingTextarea"></textarea>
                                             <label for="floatingTextarea" class="text-lead-500">Observación</label>
                                         </div>
                                     </td>
 
                                     <td>
-                                        <input class="form-control rounded @error('imagen') is-invalid @enderror" style="width: 300px" name="" wire:model='imagenes' wire:key='{{ $imagenkey }}' type="file">
+                                        <input class="form-control rounded @error('imagenes') is-invalid @enderror" style="width: 300px" name="" wire:model='imagenes' wire:key='{{ $imagenkey }}' type="file" accept="image/*">
                                     </td>
 
                                     {{--  <td>
@@ -902,7 +908,7 @@
                                 </table>
                                 </div>
                                 <div class="col-md-12 col-sm-12 d-flex justify-content-end mt-3">
-                                    <button class="btn btn-sm bg-green-500 text-white" wire:click='GuardarNovedad' wire:loading.attr='disabled' wire:target='GuardarNovedad' class="disabled:opacity-60">Guardar</button>
+                                    <button class="btn btn-sm bg-green-500 text-white" wire:click='GuardarNovedad' wire:loading.attr='disabled' wire:target='GuardarNovedad, imagenes' class="disabled:opacity-60">Guardar</button>
                                   </div>
                                </div>
                                {{--  <div class="col-md-6">
@@ -959,6 +965,13 @@ Livewire.on('mensaje', function(message){
    showConfirmButton: false,
    timer: 1200
  });
+ });
+ Livewire.on('Error', function(message){
+    Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: message,
+});
  });
 </script>
 @endpush

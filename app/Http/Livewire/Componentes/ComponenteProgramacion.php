@@ -5,6 +5,7 @@ namespace App\Http\Livewire\Componentes;
 use Livewire\Component;
 use App\Models\Cabecera;
 use App\Models\Programacione;
+use Illuminate\Support\Facades\DB;
 
 class ComponenteProgramacion extends Component
 {
@@ -35,6 +36,15 @@ class ComponenteProgramacion extends Component
         $this->Programa_edit = $Programa_edit;
 
         $this->abrir = true;
+    }
+    // Botton que elimina el Dia de Programacion que se requiere.
+    function EliminarProgramacion($id)
+    {
+        $elimanarProgrmacion = DB::table('programaciones')->where('id', $id)->delete();
+
+        $this->emit('crear','Se a Elimnido el dia Programcion Correctamente');
+
+        return redirect()->route('adm.Programacion.Produccion', encrypt($this->Edit_Programacion->id));
     }
 
     public function Crear_programacion()

@@ -18,6 +18,7 @@ class Guia_remicion extends Model
         'cantidad',
         'observacion',
         'estado',
+        'client_id'
     ];
 
     public static function generateUniqueGuia($length)

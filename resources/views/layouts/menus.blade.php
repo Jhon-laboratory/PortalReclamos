@@ -166,6 +166,7 @@
 
                    <li><a><i class="fa fa-file-invoice-dollar"></i> Actividades Maquila <span class="fa fa-chevron-down"></span></a>
                     <ul class="nav child_menu">
+                        <li><a href="{{ route('adm.Correo.clientes.index') }}">Correos - Comunicados</a></li>
                         <li><a href="{{ route('adm.codigo.fc.index') }}">Codigos - Nuevos</a></li>
                         <li><a href="{{ route('adm.Maquila.servicio.index') }}">Servicio Maquila</a></li>
                         <li><a href="{{ route('adm.Tarifa.Maquila.index') }}">Actividades - Tarifario</a></li>

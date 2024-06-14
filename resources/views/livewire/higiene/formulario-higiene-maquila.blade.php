@@ -77,6 +77,7 @@
                                     <option value="">Seleccionar una opción</option>
                                     <option value="Dprissa">Dprissa</option>
                                     <option value="Seryproc">Seryproc</option>
+                                    <option value="Bussinespoint">Bussinespoint</option>
                                 </select>
                                     @error('Proveedor')
                                         <small id="ProveedorhelpId"

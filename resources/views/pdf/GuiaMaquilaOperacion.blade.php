@@ -103,6 +103,9 @@
             <th class="border-2 border-dark text-center">
                 Guia#
             </th>
+            <th class="border-2 border-dark text-center">
+            Cliente
+            </th>
         </tr>
       <tr>
         <td class="border-2 border-dark text-center">
@@ -114,24 +117,34 @@
         <td class="border-2 border-dark text-center"    >
             {{ $Go->n_guia }}
         </td>
+        <td class="border-2 border-dark text-center">
+            {{ $Go->Cabecera->Clientes->social_reason }}
+        </td>
       </tr>
       <tr>
+      <th class="border-2 border-dark text-center">
+             Codigo
+        </th>
+        <th class="border-2 border-dark text-center">
+           Descripción
+        </th>
         <th class="border-2 border-dark text-center">
             Proveedor
         </th>
-        <th class="border-2 border-dark text-center">
-            Cliente
-        </th>
+
         <th class="border-2 border-dark text-center">
             Actividad
         </th>
       </tr>
       <tr>
-        <td class="border-2 border-dark text-center">
-            {{ $Go->Cabecera->Proveedores->social_reason }}
+      <td class="border-2 border-dark text-center">
+        {{ $Go->Cabecera->CodigoF->codigo }}
         </td>
         <td class="border-2 border-dark text-center">
-            {{ $Go->Cabecera->Clientes->social_reason }}
+          {{ $Go->Cabecera->CodigoF->descripcion }}
+        </td>
+        <td class="border-2 border-dark text-center">
+            {{ $Go->Cabecera->Proveedores->social_reason }}
         </td>
         <td class="border-2 border-dark text-center">
             {{--  style="white-space: pre-line;"  --}}

@@ -273,18 +273,18 @@
                                 </fieldset>
                                 @if ($Inf->solicitud == "Trabajo x hora")
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click='GuardarComponente' class="mt-4">Confirmar Acciones
+                                    <x-jet-button wire:click='GuardarComponente' wire:loading.attr='disabled' wire:target='GuardarComponente' class="disabled:opacity-60" class="mt-4">Confirmar Acciones
                                     </x-jet-button>
                                 </div>
                                 @if ($Inf->Clientes->social_reason == "QUALA ECUADOR S.A.")
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click='EntregaQuala' class="mt-4">Confirmar Acción
+                                    <x-jet-button wire:click='EntregaQuala' wire:loading.attr='disabled' wire:target='EntregaQuala' class="disabled:opacity-60" class="mt-4">Confirmar Acción
                                     </x-jet-button>
                                 </div>
                                 @endif
                                 @else
                                 <div class="text-center">
-                                    <x-jet-button id="confirmaction" wire:click='saveSignature' class="mt-4">Confirmar Acciones
+                                    <x-jet-button wire:click='saveSignature' wire:loading.attr='disabled' wire:target='saveSignature' class="disabled:opacity-60" class="mt-4">Confirmar Acciones
                                     </x-jet-button>
                                 </div>
                                 @endif

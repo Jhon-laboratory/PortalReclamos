@@ -20,7 +20,11 @@ class ListadoGuiasMaquilaController extends Controller
              $query->where('supplier_id', Auth::user()->Supplier->id);
             })->get();
         } else {
-            $listado = Guia_remicion::whereIn('estado', [3, 5])->get();
+        $clients = auth()->user()->Employee->clients;
+        foreach ($clients as $value) {
+            $cliente[] = $value->id;
+        }
+            $listado = Guia_remicion::whereIn('estado', [3, 5])->whereIn('client_id', $cliente)->get();
         }
         return view('modulos.ListadoGuiasMaquila.index', compact('listado'));
     }

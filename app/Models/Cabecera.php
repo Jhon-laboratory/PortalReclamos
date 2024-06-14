@@ -5,7 +5,7 @@ namespace App\Models;
 use App\Http\Livewire\Maquila\GuiaMaquilas;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use PhpParser\Node\Expr\Cast;
+use InvalidArgumentException;
 
 class Cabecera extends Model
 {
@@ -23,6 +23,7 @@ class Cabecera extends Model
         'fecha',
         'client_id',
         'pvp',
+        'fc',
         'tarifario_id',
         'codigo_fconversione_id',
         'estado',
@@ -32,19 +33,40 @@ class Cabecera extends Model
 
     public static function generate_unique_code($length)
     {
-        $characters = '0123456789aqwertyuiopsdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM';
-
-        $code = 'OT-';
-        for ($i = 2; $i < $length; $i++) {
-            $code .= $characters[rand(0, strlen($characters) - 1)];
+        if (!is_int($length) || $length <= 0) {
+            throw new InvalidArgumentException('La longitud del código debe ser un número entero positivo.');
         }
-        $Verificar = Cabecera::where('codigo', $code)->first();
-      if ($Verificar) {
-          return self::generate_unique_code(7);
-      } else {
-          return $code;
 
-      }
+        // Start with an initial base number (adjust as needed)
+        $baseNumber = 00000; // Example: Start with 10,000
+        $OrdenT = 'OT-';
+        do {
+            // Increment the base number for uniqueness
+            $baseNumber++;
+
+            // Convert to string and pad with leading zeros if necessary
+            $numero = str_pad((string) $baseNumber, $length, '0', STR_PAD_LEFT);
+
+            $OrdenT = "OT-" . $numero;
+
+            // Check for uniqueness in the database using a query scope or custom logic
+            $exists = Cabecera::where('codigo', $OrdenT)->exists();
+        } while ($exists);
+
+        return $OrdenT;
+    //     $characters = '0123456789aqwertyuiopsdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM';
+
+    //     $code = 'OT-';
+    //     for ($i = 2; $i < $length; $i++) {
+    //         $code .= $characters[rand(0, strlen($characters) - 1)];
+    //     }
+    //     $Verificar = Cabecera::where('codigo', $code)->first();
+    //   if ($Verificar) {
+    //       return self::generate_unique_code(7);
+    //   } else {
+    //       return $code;
+
+    //   }
 
     }
 

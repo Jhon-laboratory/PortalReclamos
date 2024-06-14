@@ -154,6 +154,9 @@
                                     <label for="exampleFormControlInput1"
                                         class="form-label text-lead-500">Cantidad de Avances</label>
                                     <div class="text-orange-500 fs-6">
+                                        @if (!is_null($Edit_Programacion->AvancesMaquila))
+
+                                        @else
                                         @php
                                         foreach($Edit_Programacion->AvancesMaquila as $avance){
                                           $cantidad[] = $avance->Cantidad_avance;
@@ -161,6 +164,7 @@
                                         }
                                         echo array_sum($cantidad). " " .$cajas;
                                        @endphp
+                                        @endif
                                         </div>
                                 </div>
                             </div>
@@ -201,9 +205,14 @@
                                         {{ $Programa_edit->fecha }}
                                         </td>
                                         <td>
+                                        <div class="btn-group btn-group-sm" role="group">
                                         <button class="btn btn-orange-500 text-white border" wire:click="EditProgramacion({{$Programa_edit}})">
                                          <i class="fa-solid fa-pen"></i>
                                        </button>
+                                       <button class="btn btn-danger text-white border" wire:click="EliminarProgramacion({{ $Programa_edit->id }})">
+                                                <i class="fa fa-trash-can"></i>
+                                       </button>
+                                        </div>
                                         </td>
                                     </tr>
                                     @endforeach

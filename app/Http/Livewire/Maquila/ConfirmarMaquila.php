@@ -110,6 +110,8 @@ class ConfirmarMaquila extends Component
         ->update(['estado' => 3]);
     }
 
+    // aqui le debe llegar ah la operacion, proveedor, cliente.
+
       Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net', 'OcortezH@ransa.net'])->send(new NotificacionGuiasConfirmada($this->Inf->id));
 
      $this->emit('mensaje', 'Guardado exitosamente');
