@@ -157,6 +157,15 @@
                                                 </div>
                                         </div>
                                     </div>
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">Descripción</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                                {{ $Inf->CodigoF->descripcion }}
+                                                </div>
+                                        </div>
+                                    </div>
                                      @endif
 
 
@@ -200,6 +209,7 @@
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Detalles de compomentes</legend>
                                         <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Detalles de compomentes</legend>
                                     <div class="ms-4">
+                                        <div class="table-responsive">
                                         <table class="table w-100 text-green-400">
                                             <thead>
                                                 <th>Sku</th>
@@ -262,6 +272,9 @@
                                                         {{ $Component->cantidad }}
                                                     </td>
                                                     <td style="color: black">
+                                                      {{ $Component->empaque }}
+                                                    </td>
+                                                    <td style="color: black">
                                                         {{ $Component->fecha }}
                                                     </td>
                                                 </tr>
@@ -269,6 +282,7 @@
                                            @endif
                                         </tbody>
                                         </table>
+                                        </div>
                                     </div>
                                 </fieldset>
                                 @if ($Inf->solicitud == "Trabajo x hora")

@@ -82,4 +82,9 @@ class Guia_remicion extends Model
        return $this->hasMany(Avance_trabajoxhora::class,'id','guia_remicion_id');
     }
 
+    function ReposicionesNovedades()
+    {
+        return $this->hasMany(Maquila_novedades::class, 'guia_remicion_id');
+    }
+
 }

@@ -6,6 +6,8 @@ use GuzzleHttp\Client;
 use Livewire\Component;
 use App\Models\Guia_remicion;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NotificacionGuiasAvances;
 
 class ConfirmarOperacion extends Component
 {
@@ -50,6 +52,7 @@ class ConfirmarOperacion extends Component
             'estado' => 5]);
 
             //Generar un aviso de correo de las guias ya firmada para el cliente y proveedor y operacion.
+            Mail::to('SMontenegroT@ransa.net')->cc('OcortezH@ransa.net')->send(new NotificacionGuiasAvances($this->Maquila->id));
 
             return redirect()->route('adm.Guias.Maquila.index');
         }

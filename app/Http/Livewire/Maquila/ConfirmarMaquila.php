@@ -6,6 +6,7 @@ use App\Mail\NotificacionGuiasCompleta;
 use App\Mail\NotificacionGuiasConfirmada;
 use App\Models\Cabecera;
 use App\Models\Confirmacion_maquila;
+use Illuminate\Support\Arr;
 use App\Models\Guia_remicion;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -111,8 +112,20 @@ class ConfirmarMaquila extends Component
     }
 
     // aqui le debe llegar ah la operacion, proveedor, cliente.
+    foreach ($this->Inf->Proveedores->users as $correo) {
+        $correos = $correo->email;
+      }
+      foreach ($this->Inf->Clientes->employees as $Responsables) {
+        $Operacion = $Responsables->users;
+        foreach ($Operacion as $usuarios) {
+           $CorreOperacion[] = $usuarios->email;
+        }
+      }
+      $array = [$CorreOperacion, "OcortezH@ransa.net"];
 
-      Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net', 'EGananR@ransa.net', 'OcortezH@ransa.net'])->send(new NotificacionGuiasConfirmada($this->Inf->id));
+      $correoCopia = Arr::flatten($array);
+
+      Mail::to([$correos])->cc($correoCopia)->send(new NotificacionGuiasConfirmada($this->Inf->id));
 
      $this->emit('mensaje', 'Guardado exitosamente');
 

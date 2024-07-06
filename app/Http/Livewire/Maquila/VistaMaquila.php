@@ -23,6 +23,7 @@ use Intervention\Image\Facades\Image;
 use App\Mail\NotificacionGuiasAvances;
 use App\Models\Maquila_producctividade;
 use App\Mail\NotificacionInformeClienteMaquila;
+use Illuminate\Support\Arr;
 
 class VistaMaquila extends Component
 {
@@ -32,7 +33,6 @@ class VistaMaquila extends Component
         [
          'cantidades' => '',
          'cjun' => '',
-         'lotes' => '',
          'fecha' => '',
          ]
     ];
@@ -77,6 +77,10 @@ class VistaMaquila extends Component
     public $datoavance;
     public $fechas;
     public $avance;
+    public $Guardarhoras;
+    public $Guardar;
+    public $guardarMuestreo;
+    public $ids;
 
 
     public $Inf;
@@ -133,9 +137,9 @@ class VistaMaquila extends Component
       ];
     }
 
-    public function QuitarProductividad($index)
+    public function QuitarProductividad($indexs)
     {
-        unset($this->Productividad[$index]);
+        unset($this->Productividad[$indexs]);
     }
 
     public function QuitarCampos($index)
@@ -163,7 +167,8 @@ class VistaMaquila extends Component
 
     public function mount($id)
     {
-        $this->Inf = Cabecera::find(decrypt($id));
+        $this->ids = $id;
+        // $this->Inf = Cabecera::find(decrypt($id));
 
         $this->actividadRealizada = Tarifario::where('servicio_maquila_id', 9)->where('estado', 1)->get();
     }
@@ -233,7 +238,6 @@ class VistaMaquila extends Component
        if ($this->Programacion == null) {
         $this->emit('Error','Verificar por favor si tiene el check del dia de Programación.');
        } else {
-
         $Verificacion = Avance_maquila_temp::where('cabecera_id', $this->Inf->id)->where('programacion_id', $this->Programacion)->where('user_id', auth()->user()->id)->get();
         $fecha_vencimiento = null;
         foreach ($Verificacion as $validar) {
@@ -245,7 +249,7 @@ class VistaMaquila extends Component
 
         // Se valida las fechas de vencimiento para que recorra si hay alguna que coicida si coincide me da 1 si no queda como cero.
         $variable1 = 0;
-        for ($i=0; $i <count( $Avances_fecha) ; $i++) {
+        for ($i=0; $i <count($Avances_fecha) ; $i++) {
             if ($fecha_vencimiento == null) {
                 # code...
             } else {
@@ -263,21 +267,20 @@ class VistaMaquila extends Component
             $this->emit('Error','Verificar por favor esta ingresando un avance con la misma fecha de vencimiento anterior.');
         } else {
         foreach ($this->Avances as $Avance) {
-         $Guardar = Avance_maquila_temp::create([
+         $this->Guardar = Avance_maquila_temp::create([
             'cabecera_id' => $this->Inf->id,
             'user_id' => auth()->user()->id,
             'programacion_id' => $this->Programacion,
             'empaque' => $Avance['cjun'],
             'avance_cantidad' => $Avance['cantidades'],
             'fecha_vencimiento' => $Avance['fecha'],
-            // 'lote' => $Avance['lotes']
          ]);
         }
        $actualizar = DB::table('programaciones')->where('id', $this->Programacion)->update(['datacheck' => now()]);
 
-        $this->emit('render()');
-
         $this->emit('mensaje', 'Se Guardo exitosamente');
+
+        // return redirect()->bank();
 
         }
     }
@@ -285,9 +288,11 @@ class VistaMaquila extends Component
 
     public function Eliminar_Anaces($Avances_id)
     {
-      $eliminar_id = Avance_maquila_temp::find($Avances_id);
-      $eliminar_id->delete();
+      DB::table('avance_maquila_temps')->where('id', $Avances_id)->delete();
+
       $this->emit('mensaje','Se elimino Correctamente');
+
+    //   return redirect()->route('adm.Maquila.Actividad', encrypt($this->Inf->id));
     }
 
     // public function GuardarAvances()
@@ -316,9 +321,33 @@ class VistaMaquila extends Component
     public function GuardarProductividad()
     {
         // $CamposProductividad = $this->validate();
-
+     if ($this->Inf->solicitud == "Trabajo x hora") {
         foreach ($this->Productividad as $Productividads) {
-        $Guardarhoras = Maquila_producctividade::create([
+            $this->Guardarhoras = Maquila_producctividade::create([
+                'cabecera_id'=> $this->Inf->id,
+                // 'programacione_id' => $this->Programacion,
+                'hora_inicio' =>$Productividads['hora_Inicio'],
+                // 'hora_pausa' =>$Productividads['hora_pausa'],
+                'n_persona_1' =>$Productividads['personas1'],
+                // 'avance1' => $Productividads['avance1'],
+                // 'hora_reinicio' =>$Productividads['hora_reinicio'],
+                'hora_fin'=>$Productividads['Hora_fin'],
+                // 'n_persona_2' =>$CamposProductividad['personal2'],
+                 'avance2' => $Productividads['avance2'],
+            ]);
+        }
+
+            $this->emit('mensaje', 'Se Guardo exitosamente');
+
+            // return redirect()->bank();
+
+     } else {
+
+      if ($this->Programacion == null) {
+        $this->emit('Error','Verificar por favor si tiene el check del dia de Programación.');
+      } else {
+        foreach ($this->Productividad as $Productividads) {
+        $this->Guardarhoras = Maquila_producctividade::create([
             'cabecera_id'=> $this->Inf->id,
             'programacione_id' => $this->Programacion,
             'hora_inicio' =>$Productividads['hora_Inicio'],
@@ -331,8 +360,13 @@ class VistaMaquila extends Component
              'avance2' => $Productividads['avance2'],
         ]);
     }
-
         $this->emit('mensaje', 'Se Guardo exitosamente');
+
+        // return redirect()->bank();
+    //    }
+      }
+
+     }
     }
 
     public function GuardarMuestreo()
@@ -349,8 +383,10 @@ class VistaMaquila extends Component
             'empaque4' => 'nullable'
 
         ]);
-
-        $guardarMuestreo = Maquila_muestreo::create([
+        if ($this->Programacion == null) {
+            $this->emit('Error','Verificar por favor si tiene el check del dia de Programación.');
+          } else {
+        $this->guardarMuestreo = Maquila_muestreo::create([
          'cabecera_id'=> $this->Inf->id,
          'programacione_id' => $this->Programacion,
          'cantidad_muestra' => $camposMuestro['cantidad_muestra'],
@@ -366,10 +402,10 @@ class VistaMaquila extends Component
 
         $this->emit('mensaje', 'Se Guardo exitosamente');
     }
+    }
 
     public function GuardarNovedad()
     {
-
           $validarNovedad = $this->validate([
            'imagenes' => 'image|nullable',
            'Sku' => 'required',
@@ -377,6 +413,11 @@ class VistaMaquila extends Component
            'empaque' => 'required',
            'estado' => 'required',
           ]);
+
+          if ($this->Programacion == null) {
+            $this->emit('Error','Verificar por favor si tiene el check del dia de Programación.');
+          } else {
+
             if (!is_null($this->imagenes)) {
                 $nombre = Str::random(10) . $validarNovedad['imagenes']->getClientOriginalName();
                 $ruta = storage_path() . '\app\public\NovedadMaquila/' . $nombre;
@@ -402,6 +443,7 @@ class VistaMaquila extends Component
         $this->imagenkey = rand();
 
         $this->emit('mensaje', 'Se Guardo exitosamente');
+    }
     }
 
     function EnviarTrabajoxhora()
@@ -524,13 +566,62 @@ class VistaMaquila extends Component
 
     function EnviarYregistarguia()
     {
-       $this->guias = Guia_remicion::generateUniqueGuia(8);
-       $this->datosguias = Guia_remicion::create([
-       'cabecera_id' => $this->Inf->id,
-       'n_guia' => $this->guias,
-       'estado' => 4,
-       'client_id' => $this->Inf->client_id,
-      ]);
+        if ($this->Programacion == null) {
+            $this->emit('Error','Verificar por favor si tiene el check del dia de Programación.');
+          } else {
+        $datosAvance = Avance_maquila_temp::where('programacion_id', $this->Programacion)->where('cabecera_id', $this->Inf->id)->where('user_id', auth()->user()->id)->get();
+        $Avance = null;
+        foreach ($datosAvance as $value1) {
+        $Avance = $value1->id;
+        }
+        if ($Avance == null) {
+          $this->emit('Error','No Tienes ningun Avance por favor registrar uno.');
+        } else {
+          $datosProductividad = Maquila_producctividade::where('programacione_id', $this->Programacion)->where('cabecera_id', $this->Inf->id)->get();
+          $Productividades = null;
+          foreach ($datosProductividad as $value2) {
+            $Productividades = $value2->id;
+          }
+          if ($Productividades == null) {
+            $this->emit('Error','No ha registrado ningun corte.');
+          } else {
+            $datosMuestreos = Maquila_muestreo::where('programacione_id', $this->Programacion)->where('cabecera_id', $this->Inf->id)->get();
+            $Muestreo = null;
+            foreach ($datosMuestreos as $value3) {
+              $Muestreo = $value3->id;
+            }
+            if ($Muestreo == null) {
+              $this->emit('Error','No ha registrado el Reporte de Muestreo.');
+            } else {
+          $datoNovedades = Maquila_novedades::where('programacione_id', $this->Programacion)->where('cabecera_id', $this->Inf->id)->get();
+          $Novedades = null;
+          foreach ($datoNovedades as $value4) {
+           $Novedades[]= $value4->id;
+          }
+        if ($Novedades == null) {
+
+        }else {
+            $this->guias = Guia_remicion::generateUniqueGuia(8);
+            $datosguiasNovedad = Guia_remicion::create([
+            'cabecera_id' => $this->Inf->id,
+            'n_guia' => $this->guias,
+            'estado' => 6,
+            'client_id' => $this->Inf->client_id,
+           ]);
+
+         $GuiasNovedad = Maquila_novedades::select('*')
+        ->where('cabecera_id', $this->Inf->id)
+        ->where('programacione_id', $this->Programacion)
+        ->whereDate('created_at', now()->format('Y-m-d'))->get();
+
+          foreach ($GuiasNovedad as $value) {
+              $ids[] = $value->id;
+          }
+          $Novedades = DB::table('maquila_novedades')
+          ->whereIn('id', $ids)
+          ->update(['guia_remicion_id' => $datosguiasNovedad->id]);
+
+        }
 
     $tablaTemp = Avance_maquila_temp::where('cabecera_id', $this->Inf->id)->where('user_id', auth()->user()->id)->get();
 
@@ -560,6 +651,14 @@ class VistaMaquila extends Component
     $this->emit('Error','Verificar por favor estas ingresando un valor mas alto que el inicial.');
 
     } else {
+
+      $this->guias = Guia_remicion::generateUniqueGuia(8);
+      $this->datosguias = Guia_remicion::create([
+      'cabecera_id' => $this->Inf->id,
+      'n_guia' => $this->guias,
+      'estado' => 4,
+      'client_id' => $this->Inf->client_id,
+     ]);
 
     for ($i=0; $i <count($todo) ; $i++) {
        $cabecera_id = $todo[$i];
@@ -597,8 +696,21 @@ class VistaMaquila extends Component
          ->where('id', $this->Inf->id)
          ->update(['estado' => 5]);
 
-         Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionInformeClienteMaquila($this->Inf->id));
-         Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionGuiasAvances($this->Inf->id));
+            // aqui le debe llegar ah la operacion, proveedor, cliente.
+            foreach ($this->Inf->Proveedores->users as $correo) {
+                $correos = $correo->email;
+            }
+            foreach ($this->Inf->Clientes->employees as $Responsables) {
+                $Operacion = $Responsables->users;
+                foreach ($Operacion as $usuarios) {
+                $CorreOperacion[] = $usuarios->email;
+                }
+            }
+            $array = [$CorreOperacion, "OcortezH@ransa.net"];
+
+            $correoCopia = Arr::flatten($array);
+         Mail::to('stevemontenegro_9@hotmail.com')->cc($correoCopia)->send(new NotificacionInformeClienteMaquila($this->Inf->id));
+         Mail::to([$correos])->cc($correoCopia)->send(new NotificacionGuiasAvances($this->Inf->id));
 
          $this->emit('mensaje', 'Enviado sastifactoriamente');
 
@@ -613,19 +725,38 @@ class VistaMaquila extends Component
           ->where('id', $this->Inf->id)
           ->update(['estado' => 4]);
 
-          Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionInformeClienteMaquila($this->Inf->id));
-          Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionGuiasAvances($this->Inf->id));
+            // aqui le debe llegar ah la operacion, proveedor, cliente.
+            foreach ($this->Inf->Proveedores->users as $correo) {
+                $correos = $correo->email;
+            }
+            foreach ($this->Inf->Clientes->employees as $Responsables) {
+                $Operacion = $Responsables->users;
+                foreach ($Operacion as $usuarios) {
+                $CorreOperacion[] = $usuarios->email;
+                }
+            }
+            $array = [$CorreOperacion, "OcortezH@ransa.net"];
+
+            $correoCopia = Arr::flatten($array);
+
+          Mail::to('stevemontenegro_9@hotmail.com')->cc($correoCopia)->send(new NotificacionInformeClienteMaquila($this->Inf->id));
+          Mail::to([$correos])->cc($correoCopia)->send(new NotificacionGuiasAvances($this->datosguias->id));
 
           $this->emit('mensaje', 'Enviado sastifactoriamente');
 
           return redirect()->route('adm.vista.Maquila.index');
      }
     }
-
+   }
+   }
+  }
+  }
     }
 
     public function render()
     {
+        $this->Inf = Cabecera::find(decrypt($this->ids));
+
         // dd($this->Programacion);
         if (isset($this->Programacion)) {
         $this->ValorPrevio = Avance_maquila_temp::where('cabecera_id', $this->Inf->id)->where('programacion_id', $this->Programacion)->get();
@@ -640,9 +771,8 @@ class VistaMaquila extends Component
             // dd($dias);
         $this->total = (array_sum($valor) - $dias);
          }
-
-        } else {
-            # code...
+        }else {
+            $this->total = 0;
         }
 
         $this->ComponenteAvances = Compomente_picking::where('cabecera_id', $this->Inf->id)->get();

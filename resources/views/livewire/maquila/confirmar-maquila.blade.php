@@ -131,7 +131,7 @@
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
-                                                class="form-label text-lead-500">Codigo a crear</label>
+                                                class="form-label text-lead-500">Solicitud</label>
                                             <div class="text-orange-500 fw-bold fs-6">
                                                 {{ $Inf->solicitud }}
                                                 </div>
@@ -144,6 +144,16 @@
                                                 class="form-label text-lead-500">Codigo a crear</label>
                                             <div class="text-orange-500 fw-bold fs-6">
                                                 {{ $Inf->CodigoF->codigo }}
+                                                </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">Descripción</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                                {{ $Inf->CodigoF->descripcion }}
                                                 </div>
                                         </div>
                                     </div>
@@ -185,6 +195,7 @@
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Detalles de compomentes</legend>
                                         <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Detalles de compomentes</legend>
                                     <div class="ms-4">
+                                        <div class="table-responsive">
                                         @if (!is_null($this->valor))
                                         <table class="table w-100 text-green-400">
                                             <thead>
@@ -292,9 +303,8 @@
                                             <label class="form-label text-orange-500">Observaciones:</label>
                                             <textarea name="" wire:model.defer='Observacion' id="" class="form-control"></textarea>
                                         </div>
-
-
                                         @endif
+                                     </div>
                                     </div>
                                 </fieldset>
                                 @if (!is_null($this->valor))

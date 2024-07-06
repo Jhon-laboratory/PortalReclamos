@@ -16,7 +16,7 @@ class ListadoGuiasMaquilaController extends Controller
     public function index()
     {
         if (auth()->user()->userable_type == "App\Models\Supplier") {
-            $listado = Guia_remicion::whereIn('estado', [3, 5])->wherehas('Cabecera', function($query){
+            $listado = Guia_remicion::whereIn('estado', [3, 5, 9])->wherehas('Cabecera', function($query){
              $query->where('supplier_id', Auth::user()->Supplier->id);
             })->get();
         } else {
@@ -24,7 +24,7 @@ class ListadoGuiasMaquilaController extends Controller
         foreach ($clients as $value) {
             $cliente[] = $value->id;
         }
-            $listado = Guia_remicion::whereIn('estado', [3, 5])->whereIn('client_id', $cliente)->get();
+            $listado = Guia_remicion::whereIn('estado', [3, 5, 9])->whereIn('client_id', $cliente)->get();
         }
         return view('modulos.ListadoGuiasMaquila.index', compact('listado'));
     }

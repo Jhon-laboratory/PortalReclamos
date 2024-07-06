@@ -1,7 +1,7 @@
-<div>
 @push('styles')
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@3.0.1/dist/css/multi-select-tag.css">
 @endpush
+<div>
     <div class="right_col" role="main">
         <div class="">
             <div class="page-title">
@@ -35,8 +35,6 @@
                                     </li> --}}
                                 </ul>
                                 <div class="clearfix"></div>
-                            </div>
-                            <div id="previewsimg">
                             </div>
                             <div class="x_content">
                                 <fieldset class="border border-2 mt-3">
@@ -185,7 +183,7 @@
                                 <fieldset class="border border-2 mt-3">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Detalles de compomentes</legend>
                                         <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Detalles de compomentes</legend>
-                                    <div class="ms-4">
+                                       <div class="ms-4">
                                         <div class="table-responsive">
                                         <table class="table w-100 text-green-400">
                                             <thead>
@@ -249,8 +247,8 @@
                                             <div class="col-sm-12 col-md-6">
                                                <p style="white-space: pre-line; color:black; font-size: 15px">{{ $Inf->Pasoapaso->descripcion }}</p>
                                             </div>
-                                            <div class="col-sm-12 col-md-6">
-                                            <div class="text-center rounded">
+                                            <div class="col-sm-12 col-md-6 text-center rounded">
+
                                                @if ($Inf->solicitud == 'Trabajo x hora')
                                                @if (!is_null($Inf->Pasoapaso->imagen))
                                                <img src="{{ asset('storage/PasoapasoTrabajoxhora/'.trim($Inf->Pasoapaso->imagen)) }}" class="card-img-top"  style="width: 60%; height:60%;" alt="imagen paso a paso">
@@ -258,9 +256,12 @@
                                                 <p>No hay Imagenes</p>
                                                @endif
                                                @else
+                                               @if (!is_null($Inf->Pasoapaso->imagen))
                                               <img src="{{ asset('storage/Pasoapaso/'.trim($Inf->Pasoapaso->imagen)) }}" class="card-img-top"  style="width: 60%; height:60%;" alt="imagen paso a paso">
+                                              @else
+                                                <p>No hay Imagenes</p>
+                                               @endif
                                               @endif
-                                            </div>
                                         </div>
                                     </div>
                                         </table>
@@ -276,7 +277,7 @@
                                 <fieldset class="border border-2 mt-3">
                                     <legend class="rounded w-50 d-none d-sm-block float-none bg-lead-500 text-white ps-5 ms-4">Programación del Supervisor</legend>
                                         <legend class="rounded float-none d-sm-none bg-lead-500 text-white fs-6 p-1">Programación del Supervisor</legend>
-                                    <div class="ms-4">
+                                       <div class="ms-4">
                                         <div class="table-responsive">
                                         <table class="table w-100 text-green-400">
                                             <thead>
@@ -351,7 +352,7 @@
                                         Avances
                                     </th>
                                  </tr>
-                                 {{-- @foreach ($Inf->Componente_infor as $Componente) --}}
+
                                  <tr>
                                   <td>
                                     <select class="form-select rounded" style="width: auto;" wire:model="Skus" name="" id="Skus">
@@ -371,7 +372,6 @@
 
                                         @endif
                                     </label>
-                                    {{-- {{$Componente->descripcion}} --}}
                                   </td>
                                   <td>
                                   <label for="" class="form-label">
@@ -383,7 +383,6 @@
 
                                         @endif
                                     </label>
-                                    {{-- {{$Componente->cantidad}} --}}
                                   </td>
                                   <td>
                                   <label for="" class="form-label">
@@ -395,7 +394,6 @@
 
                                         @endif
                                     </label>
-                                    {{-- {{$Componente->fecha_vencimiento}} --}}
                                   </td>
                                   <td>
                                     <div wire:ignore>
@@ -410,52 +408,44 @@
                                   <td>
                                     <input type="text" style="width: auto;" wire:model.defer='datoavance' class="form-control rounded">
                                   </td>
-                                  {{-- @if ($Actividades == '36')
-                                  <td>
-                                    <input type="time" class="form-control rounded">
-                                  </td>
-                                  @else
-
-                                  @endif --}}
                                   </tr>
-                                 {{-- @endforeach --}}
-                                 <div>
-                                </div>
-                                 </table>
-                                 </div>
-                                 </div>
-
-                                 <div class="col-md-12 col-sm-6 d-flex justify-content-end">
-                                <button class="btn btn-sm bg-green-500 text-white" wire:click='GuardarAvanceTrabajoxhora' wire:loading.attr='disabled' wire:target='GuardarAvanceTrabajoxhora' class="disabled:opacity-60">Guardar</button>
-                                </div>
                                 @else
+
+                                <thead>
+                                <tr>
+                                    <td>
+                                        Cantidad Avances
+                                    </td>
+                                    <td>
+                                        Empaque
+                                    </td>
+                                    <td>
+                                        Fecha de vencimiento
+                                    </td>
+                                    <td>
+                                        Acción
+                                    </td>
+                                </tr>
+                                </thead>
+
                                 <tbody>
                                 @foreach ( $Avances as $index => $Avance )
                                 <tr>
                                     <td class="text-center">
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('codigo') is-invalid @enderror" style="width: 180px" wire:model='Avances.{{ $index }}.cantidades' placeholder="Cantidad de avances" type="number" id="floatingInput">
-                                           <label for="floatingInput" class="text-lead-500">Cantidad de avances</label>
-                                        </div>
+                                        <input class="form-control rounded" style="width: auto" wire:model='Avances.{{ $index }}.cantidades' placeholder="Cantidad de avances" type="number">
                                     </td>
 
                                     <td class="text-center">
-                                        <div class="form-floating">
-                                            <select class="form-select input @error('Empaque') is-invalid @enderror" wire:model='Avances.{{ $index }}.cjun' style="width: 230px" id="floatingSelect">
-                                                <option selected>Seleccionar una opcion</option>
-                                                <option value="Caja">Caja</option>
-                                                <option value="Unidad">Unidad</option>
-                                                <option value="Display">Display</option>
-                                              </select>
-                                              <label for="floatingSelect" class="text-lead-900">Empaque</label>
-                                        </div>
+                                        <select class="form-select" wire:model='Avances.{{ $index }}.cjun' style="width: auto">
+                                            <option selected>Seleccionar una opcion</option>
+                                            <option value="Caja">Caja</option>
+                                            <option value="Unidad">Unidad</option>
+                                            <option value="Display">Display</option>
+                                          </select>
                                     </td>
 
                                      <td>
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('fecha') is-invalid @enderror" wire:model='Avances.{{ $index }}.fecha' style="width: 180px" placeholder="Fecha de Vencimiento" type="date" id="floatingInput">
-                                           <label for="floatingInput" class="text-lead-500">Fecha de Vencimiento</label>
-                                        </div>
+                                            <input class="form-control rounded " wire:model='Avances.{{ $index }}.fecha' style="width: auto" placeholder="Fecha de Vencimiento" type="date" >
                                     </td>
 
                                     <td>
@@ -463,13 +453,16 @@
                                     </td>
                                 </tr>
                                 @endforeach
-                             </tbody>
-                             <div>
+                                </tbody>
+                             @endif
+                             </table>
                              </div>
-                            </table>
                              </div>
-                             </div>
-
+                             @if ($Inf->solicitud == 'Trabajo x hora')
+                             <div class="col-md-12 col-sm-6 d-flex justify-content-end">
+                                <button class="btn btn-sm bg-green-500 text-white" wire:click='GuardarAvanceTrabajoxhora' wire:loading.attr='disabled' wire:target='GuardarAvanceTrabajoxhora' class="disabled:opacity-60">Guardar</button>
+                            </div>
+                             @else
                              <div class="col-md-6 col-sm-6">
                                 <button class="btn btn-sm" wire:click.prevent='CamposAvances'><i class="fa-solid fa-plus" style="color: #27b050;"></i> Agregar campos</button>
                              </div>
@@ -583,9 +576,8 @@
                                                         {{ $Avances->fecha_vencimiento }}
                                                     </td>
                                                     <td>
-                                                      <button class="btn btn-sm btn-danger mt-3" wire:click='Eliminar_Anaces({{$Avances->id}})'>Eliminar</button>
+                                                      <button class="btn btn-sm btn-danger mt-3" wire:click.prevent='Eliminar_Anaces({{$Avances->id}})'>Eliminar</button>
                                                     </td>
-                                                </tr>
                                                     @else
 
                                                     @endif
@@ -610,7 +602,6 @@
                                             </table>
                                           </div>
                                         </div>
-
                                 </fieldset>
 
                                 <fieldset class="border border-2 mt-3">
@@ -619,66 +610,46 @@
                              <div class="ms-4">
                              <div class="table-responsive">
                             <table class="table w-100">
-                             <tbody>
-                             @foreach ( $Productividad as $index => $Productividads )
+                                <thead>
+                                    <tr>
+                                    <th>
+                                      Hora Inicio
+                                    </th>
+                                    <th>
+                                        Hora fin
+                                    </th>
+                                    <th>
+                                        N° Persona
+                                    </th>
+                                    <th>
+                                        Cantidad de Avance
+                                    </th>
+                                    <th>
+                                        Acción
+                                    </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                             @foreach ( $Productividad as $indexs => $Productividads )
                                 <tr>
                                     <td class="text-center">
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('hora_Inicio') is-invalid @enderror" wire:model="Productividad.{{ $index }}.hora_Inicio" placeholder="Hora de Inicio" type="time" id="floatingInput">
-                                           <label for="floatingInput" class="text-lead-500">Hora de Inicio</label>
-                                        </div>
+                                       <input class="form-control rounded" wire:model="Productividad.{{ $indexs }}.hora_Inicio" placeholder="Hora de Inicio" type="time">
                                     </td>
-                                    <!-- <td class="text-center">
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('hora_pausa') is-invalid @enderror" wire:model.defer="hora_pausa" placeholder="Hora Pausa" type="time" id="floatingInput">
-                                              <label for="floatingSelect" class="text-lead-900">Hora Pausa</label>
-                                        </div>
-                                    </td>-->
                                     <td class="text-center">
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('Hora_fin') is-invalid @enderror" wire:model="Productividad.{{ $index }}.Hora_fin" placeholder="Hora Fin" type="time" id="floatingInput">
-                                              <label for="floatingSelect" class="text-lead-900">Hora fin</label>
-                                        </div>
+                                        <input class="form-control rounded" wire:model="Productividad.{{ $indexs }}.Hora_fin" placeholder="Hora Fin" type="time">
                                     </td>
                                     <td>
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('personas1') is-invalid @enderror" wire:model="Productividad.{{ $index }}.personas1" style="width: auto" placeholder="N° de Persona" type="number" id="floatingInput">
-                                           <label for="floatingInput" class="text-lead-500">N° de Persona</label>
-                                        </div>
-                                    </td>
-                                    <!--<td>
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('avancce1') is-invalid @enderror" wire:model.defer="avance1" style="width: 400px" placeholder="Cantidad avance" type="number" id="floatingInput">
-                                           <label for="floatingInput" class="text-lead-500">Cantidad avance</label>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('hora_reinicio') is-invalid @enderror" wire:model.defer="hora_reinicio"  placeholder="Hora Reinicio" type="time" id="floatingInput">
-                                           <label for="floatingInput" class="text-lead-500">Hora reinicio</label>
-                                        </div>
-                                    </td>-->
-
-                                    <!-- <td>
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('personal2') is-invalid @enderror" wire:model.defer="personal2" style="width: 400px" placeholder="N° de Persona" type="number" id="floatingInput">
-                                           <label for="floatingInput" class="text-lead-500">N° de Persona</label>
-                                        </div>
-                                    </td> -->
-                                    <td>
-                                        <div class="form-floating">
-                                            <input class="form-control rounded @error('avancce2') is-invalid @enderror" wire:model="Productividad.{{ $index }}.avance2" style="width: auto" placeholder="Cantidad avance" type="number" id="floatingInput">
-                                           <label for="floatingInput" class="text-lead-500">Cantidad avance</label>
-                                        </div>
+                                        <input class="form-control rounded" wire:model="Productividad.{{ $indexs }}.personas1" style="width: auto" placeholder="N° de Persona" type="number">
                                     </td>
                                     <td>
-                                        <button class="btn btn-sm btn-danger mt-3" wire:click.prevent='QuitarProductividad({{ $index }})'>Eliminar</button>
+                                        <input class="form-control rounded" wire:model="Productividad.{{ $indexs }}.avance2" style="width: auto" placeholder="Cantidad avance" type="number">
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-danger mt-3" wire:click.prevent='QuitarProductividad({{ $indexs }})'>Eliminar</button>
                                     </td>
                                 </tr>
                                 @endforeach
-                             </tbody>
+                                </tbody>
                             </table>
                              </div>
                              </div>
@@ -829,10 +800,11 @@
                                 </div>
                                 </table>
                               </div>
+                             </div>
                               <div class="col-md-12 col-sm-12 d-flex justify-content-end mt-3">
                                 <button class="btn btn-sm bg-green-500 text-white" wire:click='GuardarMuestreo' wire:loading.attr='disabled' wire:target='GuardarMuestreo' class="disabled:opacity-60">Guardar</button>
                               </div>
-                             </div>
+
                                 </fieldset>
 
                                 <fieldset class="border border-2 mt-3">
@@ -841,7 +813,6 @@
                              <div class="ms-4">
                                 <div class="table-responsive">
                                 <table class="table w-100">
-                                    {{--  @foreach ( $Novedades as $index=>$Novedad )  --}}
                                 <tr>
                                   <td>
                                     <div class="form-floating">
@@ -897,23 +868,16 @@
                                     </td>
 
                                     <td>
-                                        <input class="form-control rounded @error('imagenes') is-invalid @enderror" style="width: 300px" name="" wire:model='imagenes' wire:key='{{ $imagenkey }}' type="file" accept="image/*">
+                                        <input class="form-control rounded @error('imagenes') is-invalid @enderror" style="width: 300px" wire:model.defer='imagenes' wire:key.defer='{{ $imagenkey }}' type="file" accept="image/*">
                                     </td>
-
-                                    {{--  <td>
-                                        <button class="btn btn-sm btn-danger mt-3" wire:click.prevent='EliminarCampo({{ $index }})'>Eliminar</button>
-                                    </td>  --}}
                                 </tr>
-                                {{--  @endforeach  --}}
                                 </table>
+                                </div>
                                 </div>
                                 <div class="col-md-12 col-sm-12 d-flex justify-content-end mt-3">
                                     <button class="btn btn-sm bg-green-500 text-white" wire:click='GuardarNovedad' wire:loading.attr='disabled' wire:target='GuardarNovedad, imagenes' class="disabled:opacity-60">Guardar</button>
                                   </div>
-                               </div>
-                               {{--  <div class="col-md-6">
-                                <button class="btn btn-sm" wire:click.prevent='CamposNovedad'><i class="fa-solid fa-plus" style="color: #27b050;"></i> Agregar campos</button>
-                             </div>  --}}
+
                                 </fieldset>
                                 @if ($Inf->solicitud == 'Trabajo x hora')
                                 <div class="text-center">
@@ -928,12 +892,12 @@
                                 @endif
 
                             </div>
-         </div>
-      </div>
-    </div>
-   </div>
- </div>
-</div>
+                         </div>
+                      </div>
+                    </div>
+                   </div>
+                </div>
+            </div>
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@3.0.1/dist/js/multi-select-tag.js"></script>
 <script>
@@ -945,7 +909,7 @@
   for (let index = 0; index < values.length; index++) {
       element = element.concat(values[index].value);
   }
-  //  console.log(element);
+
   @this.set('Actividades', element);
       }
   });
@@ -966,15 +930,13 @@ Livewire.on('mensaje', function(message){
    timer: 1200
  });
  });
- Livewire.on('Error', function(message){
+ Livewire.on('Error', function(messages){
     Swal.fire({
   icon: "error",
   title: "Oops...",
-  text: message,
+  text: messages,
 });
  });
 </script>
 @endpush
-
-
 

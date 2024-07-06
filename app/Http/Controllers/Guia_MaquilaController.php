@@ -26,7 +26,7 @@ class Guia_MaquilaController extends Controller
         foreach ($clients as $value) {
             $cliente[] = $value->id;
         }
-       $Cabecera = Guia_remicion::whereIn('client_id', $cliente)->whereIn('estado', [1,2,4])->orWhereIn('estado_maquila', [1,2,3])->get();
+       $Cabecera = Guia_remicion::whereIn('client_id', $cliente)->whereIn('estado', [1,2,4,6])->orWhereIn('estado_maquila', [1,2,3])->get();
 
        return view('modulos.Guias_Maquila.index', compact('Cabecera'));
     }
@@ -57,7 +57,7 @@ class Guia_MaquilaController extends Controller
 
         $pdfs = PDF::loadView('pdf.GuiaRemicion_operacion', compact('pdf'));
 
-        return $pdfs->stream("$pdf->GuiaMaquilas->n_guia.pdf");
+        return $pdfs->stream($pdf->GuiaMaquilas->n_guia.".pdf");
     }
 
 
@@ -110,7 +110,21 @@ class Guia_MaquilaController extends Controller
 
         $opdf = PDF::loadView('pdf.GuiaMaquilaOperacion', compact('Go'));
 
-        return $opdf->stream("$Go->codigo.pdf");
+        return $opdf->stream("$Go->n_guia.pdf");
+    }
+
+     /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function GuiaReposicion($id)
+    {
+      $Reposicion = Guia_remicion::find(decrypt($id));
+
+      $Repopdf = PDF::loadView('pdf.GuiaReposicion', compact('Reposicion'));
+
+      return $Repopdf->stream("$Reposicion->n_guia.pdf");
     }
 
     /**

@@ -36,8 +36,9 @@
                                     <tr>
                                         <th>ID</th>
                                         <th>Orden de Trabajo</th>
-                                        <th>N° Guia</th>
-                                        <th data-priority="1">Proveedor</th>
+                                        <th>Orden de Cliente</th>
+                                        <th data-priority="1">N° Guia</th>
+                                        <th >Proveedor</th>
                                         <th>Fecha de la Solicitud</th>
                                         <th>Estado</th>
                                         <th>Acción</th>
@@ -48,9 +49,10 @@
                                        <tr>
                                         <td>{{ $Cabeceras->id }}</td>
                                         <td> <strong>{{ $Cabeceras->Cabecera->codigo }}</strong></td>
+                                        <td><strong>{{$Cabeceras->Cabecera->otcliente}}</strong></td>
                                         <td> <strong>{{ $Cabeceras->n_guia }}</strong></td>
                                         <td>{{ $Cabeceras->Cabecera->Proveedores->social_reason }}</td>
-                                        <td>{{ $Cabeceras->Cabecera->fecha }}</td>
+                                        <td>{{ $Cabeceras->created_at->format('Y-m-d') }}</td>
                                         <td>
                                         @if ($Cabeceras->Cabecera->client_id == 2)
                                             @switch($Cabeceras->estado_maquila)
@@ -80,6 +82,9 @@
                                                     @case(5)
                                                     <span class="bg-orange-500 p-1 rounded text-white">Recibido</span>
                                                     @break
+                                                    @case(6)
+                                                    <span class="bg-lead-500 p-1 rounded text-white">Reposiciones</span>
+                                                    @break
                                                 @default
 
                                             @endswitch
@@ -98,6 +103,9 @@
                                                         @break
                                                         @case(5)
                                                         <a href="{{ route('adm.Guia.confirmacion.maquila', encrypt($Cabeceras->id)) }}" target="_blank" class="btn btn-orange-500 text-white border"><i class="fa fa-file-pdf"></i></a>
+                                                        @break
+                                                        @case(6)
+                                                        <a href="{{ route('adm.Guia.Reposicion.operacion', encrypt($Cabeceras->id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
                                                         @break
 
                                                     @default

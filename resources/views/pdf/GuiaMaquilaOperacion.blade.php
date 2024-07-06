@@ -95,7 +95,7 @@
 <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
         <tr>
             <th class="border-2 border-dark text-center">
-                Fecha
+                Fecha de solicitud
             </th>
             <th class="border-2 border-dark text-center">
                 Ot
@@ -123,33 +123,27 @@
       </tr>
       <tr>
       <th class="border-2 border-dark text-center">
-             Codigo
-        </th>
-        <th class="border-2 border-dark text-center">
-           Descripción
+            OT-Cliente
         </th>
         <th class="border-2 border-dark text-center">
             Proveedor
         </th>
 
-        <th class="border-2 border-dark text-center">
+        <th colspan="2" class="border-2 border-dark text-center">
             Actividad
         </th>
       </tr>
       <tr>
-      <td class="border-2 border-dark text-center">
-        {{ $Go->Cabecera->CodigoF->codigo }}
-        </td>
         <td class="border-2 border-dark text-center">
-          {{ $Go->Cabecera->CodigoF->descripcion }}
+          {{ $Go->Cabecera->otcliente }}
         </td>
         <td class="border-2 border-dark text-center">
             {{ $Go->Cabecera->Proveedores->social_reason }}
         </td>
-        <td class="border-2 border-dark text-center">
+        <td colspan="2" class="border-2 border-dark text-center">
             {{--  style="white-space: pre-line;"  --}}
             @foreach ( $Go->Cabecera->Tarifarios as $Activid )
-                {{ $Activid->ServiciosMaquila->name }}
+                {{ $Activid->actividad }}
             @endforeach
         </td>
       </tr>
@@ -191,7 +185,10 @@
 <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
 <tr>
     <th class="border-2 border-dark text-center">
-        Dias
+        Codigo
+    </th>
+    <th class="border-2 border-dark text-center">
+        Descripción
     </th>
     <th class="border-2 border-dark text-center">
         Cantidad
@@ -202,14 +199,23 @@
     <th class="border-2 border-dark text-center">
         Fechas de Vencimientos
     </th>
+    <th class="border-2 border-dark text-center">
+        Fc
+    </th>
+    <th class="border-2 border-dark text-center">
+      Fechas de Reporte
+    </th>
 
 </tr>
 @foreach ($Go->Avances_Maquila as $Codigos )
     <tr>
-    <td class="border-2 border-dark text-center">{{ $Codigos->Avanceactividad->dia }}</td>
+    <td class="border-2 border-dark text-center">{{ $Codigos->Cabeceras->CodigoF->codigo }}</td>
+    <td class="border-2 border-dark text-center">{{ $Codigos->Cabeceras->CodigoF->descripcion }}</td>
     <td class="border-2 border-dark text-center">{{ $Codigos->Cantidad_avance }}</td>
     <td class="border-2 border-dark text-center">{{ $Codigos->unidades_caja }}</td>
     <td class="border-2 border-dark text-center">{{ $Codigos->fecha_vencimiento }}</td>
+    <td class="border-2 border-dark text-center">{{ $Codigos->Cabeceras->CodigoF->fc }}</td>
+    <td class="border-2 border-dark text-center">{{ $Codigos->created_at->format('Y-m-d') }}</td>
     </tr>
 @endforeach
 </table>

@@ -154,8 +154,8 @@
                                     <label for="exampleFormControlInput1"
                                         class="form-label text-lead-500">Cantidad de Avances</label>
                                     <div class="text-orange-500 fs-6">
-                                        @if (!is_null($Edit_Programacion->AvancesMaquila))
-
+                                        @if ($Edit_Programacion->AvancesMaquila->count() == 0)
+                                         No hay Avances
                                         @else
                                         @php
                                         foreach($Edit_Programacion->AvancesMaquila as $avance){

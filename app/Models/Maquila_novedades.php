@@ -17,11 +17,17 @@ class Maquila_novedades extends Model
         'caj_uni',
         'estado',
         'observacion',
-        'imagen'
+        'imagen',
+        'guia_remicion_id'
     ];
 
     function ProgramacionNovedades()
     {
         return $this->hasOne(Programacione::class, 'id', 'programacione_id');
+    }
+
+    function GuiasMaquila()
+    {
+      return $this->hasOne(Guia_remicion::class,'id', 'guia_remicion_id');
     }
 }

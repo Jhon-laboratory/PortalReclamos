@@ -95,10 +95,13 @@
 <table width="100%" class="pt-3" cellspacing="0" cellpadding="3" style="font-size: 13px">
         <tr>
             <th class="border-2 border-dark text-center">
-                Fecha
+                Fecha de solicitud
             </th>
             <th class="border-2 border-dark text-center">
                 Ot
+            </th>
+            <th class="border-2 border-dark text-center">
+                Ot-Cliente
             </th>
             <th class="border-2 border-dark text-center">
                 Guia#
@@ -112,6 +115,9 @@
             {{ $pdf->codigo }}
         </td>
         <td class="border-2 border-dark text-center">
+            {{ $pdf->otcliente }}
+        </td>
+        <td class="border-2 border-dark text-center">
             {{ $pdf->GuiaMaquilas->n_guia }}
         </td>
       </tr>
@@ -122,7 +128,7 @@
         <th class="border-2 border-dark text-center">
             Cliente
         </th>
-        <th class="border-2 border-dark text-center">
+        <th colspan="2" class="border-2 border-dark text-center">
             Actividad
         </th>
       </tr>
@@ -133,10 +139,10 @@
         <td class="border-2 border-dark text-center">
             {{ $pdf->Clientes->social_reason }}
         </td>
-        <td class="border-2 border-dark text-center">
+        <td colspan="2" class="border-2 border-dark text-center">
             {{--  style="white-space: pre-line;"  --}}
             @foreach ( $pdf->Tarifarios as $Activid )
-                {{ $Activid->ServiciosMaquila->name }}
+                {{ $Activid->actividad }}
             @endforeach
         </td>
       </tr>

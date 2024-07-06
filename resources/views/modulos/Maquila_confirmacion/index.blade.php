@@ -36,8 +36,9 @@
                                     <tr>
                                         <th>ID</th>
                                         <th>Orden de Trabajo</th>
-                                        <th>N° Guia</th>
-                                        <th data-priority="1">Proveedor</th>
+                                        <th>Ot del Cliente</th>
+                                        <th data-priority="1">N° Guia</th>
+                                        <th>Proveedor</th>
                                         <th>Fecha de la Solicitud</th>
                                         <th>Estado</th>
                                         <th>Acción</th>
@@ -48,6 +49,7 @@
                                        <tr>
                                         <td>{{ $Cabeceras->id }}</td>
                                         <td> <strong>{{ $Cabeceras->Cabecera->codigo }}</strong></td>
+                                        <td><strong>{{ $Cabeceras->Cabecera->otcliente }}</strong></td>
                                         <td> <strong>{{ $Cabeceras->n_guia }}</strong></td>
                                         <td>{{ $Cabeceras->Cabecera->Proveedores->social_reason }}</td>
                                         <td>{{ $Cabeceras->Cabecera->fecha }}</td>
@@ -59,11 +61,11 @@
                                                     @case(1)
                                                  <span class="bg-orange-500 p-1 rounded text-white">Abierta</span>
                                                     @break
-                                                    <!-- @case(3)
-                                                    <span class="bg-green-500 p-1 rounded text-white">Cerrado</span>
-                                                    @break -->
                                                     @case(4)
                                                     <span class="bg-green-500 p-1 rounded text-white">Recibir</span>
+                                                    @break
+                                                    @case(8)
+                                                    <span class="bg-lead-500 p-1 rounded text-white">Confirmar Reposición</span>
                                                     @break
                                                 @default
 
@@ -71,9 +73,16 @@
                                         </td>
                                         <td>
                                             <div class="btn-group btn-group-sm" role="group">
-                                                <a href="{{ route('adm.pdf.guia.operacion', encrypt($Cabeceras->cabecera_id)) }}" target="_blank" class="btn btn-green-500 text-white border"><i class="fa fa-file-pdf"></i></a>
+                                                @switch($Cabeceras->estado)
+                                                    @case(8)
+                                                    <a href="{{ route('adm.Guia.Reposicion.Maquila', encrypt($Cabeceras->id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                        @break
 
-                                                <a href="{{ route('adm.Confirmar.Maquila', encrypt($Cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                    @default
+                                                    <a href="{{ route('adm.pdf.guia.operacion', encrypt($Cabeceras->cabecera_id)) }}" target="_blank" class="btn btn-green-500 text-white border"><i class="fa fa-file-pdf"></i></a>
+
+                                                    <a href="{{ route('adm.Confirmar.Maquila', encrypt($Cabeceras->cabecera_id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                @endswitch
                                             </div>
                                         </td>
                                        </tr>

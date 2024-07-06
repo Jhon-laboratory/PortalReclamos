@@ -33,4 +33,9 @@ class Avance_produccione extends Model
     {
         return $this->hasOne(Programacione::class, 'id', 'programacione_id');
     }
+
+    function Cabeceras()
+    {
+        return $this->belongsTo(Cabecera::class, 'cabecera_id');
+    }
 }

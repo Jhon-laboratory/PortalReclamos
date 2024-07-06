@@ -205,7 +205,7 @@
             @endforeach
         </td>
         <td class="border-2 border-dark text-center">
-
+         {{ $ia->fc }}
         </td>
 
       </tr>
@@ -644,6 +644,9 @@
         <th class="border-2 border-dark text-center">
             Imagen
         </th>
+        <th class="border-2 border-dark text-center">
+            N° Guia
+        </th>
     </tr>
         @forelse ($ia->NovedadMaquila as $Novedades )
     <tr>
@@ -670,9 +673,18 @@
         <td class="border-2 border-dark text-center">No hay Imagen</td>
         @else
         <td class="border-2 border-dark text-center">
-            <img src="{{ public_path('storage/NovedadMaquila/').trim($Novedades->imagen) }}" width="200" alt=" Imagen Novedad">
+            <img src="{{ public_path('storage/NovedadMaquila/').trim($Novedades->imagen) }}" width="150" height="150" alt=" Imagen Novedad">
         </td>
         @endif
+        <td class="border-2 border-dark text-center">
+        @if (empty($Novedades->GuiasMaquila->n_guia))
+
+        @else
+        {{-- @foreach ($Novedades->GuiasMaquila as $guias ) --}}
+            {{ $Novedades->GuiasMaquila->n_guia }}
+        {{-- @endforeach --}}
+        @endif
+        </td>
 
     </tr>
     @empty

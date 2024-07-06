@@ -61,6 +61,8 @@ use App\Http\Controllers\Dissatisfaction_serviceController;
 use App\Http\Controllers\Guia_Confirmacion_MaquilaController;
 use App\Http\Livewire\Componentes\ComponenteProgramacion;
 use App\Http\Livewire\Maquila\ConfirmarOperacion;
+use App\Http\Livewire\Maquila\GuiaReposicionMaquilaOperacion;
+use App\Http\Livewire\Maquila\GuiaReposicionOperacionaMaquila;
 
 /*
 |--------------------------------------------------------------------------
@@ -172,7 +174,10 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
         Route::get('Informe-Avance-Maquila/{id}', [Guia_MaquilaController::class, 'InformeAvance'])->name('Informe.avances.maquila');
         Route::get('Editar-Programacion/{id}', ComponenteProgramacion::class)->name('Programacion.Produccion');
         Route::get('Eliminar-actividad/{id}',[TarifarioMaquilaController::class, 'EliminarActividad'])->name('Actividad.eliminar');
-
+        //Nuevos
+        Route::get('Reposiciones-Operacion-Maquila/{id}', GuiaReposicionOperacionaMaquila::class)->name('Guia.Reposicion.operacion');
+        Route::get('Confirmacion-Maquila-Reposiciones/{id}', GuiaReposicionMaquilaOperacion::class)->name('Guia.Reposicion.Maquila');
+        Route::get('Guia-Reposicion/{id}', [Guia_MaquilaController::class, 'GuiaReposicion'])->name('Reposicion.pdf');
          //Rutas de Check list de pasillos.
           Route::resource('ChecksPasillos', PasilloController::class)->except(['show'])->parameters(['checkPasillos', 'checkPasillo'])->names('check.pasillos');
           Route::get('Eliminar/{id}',[PasilloController::class, 'Eliminar'])->name('ChecksPasillos.Eliminar');

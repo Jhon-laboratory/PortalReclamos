@@ -1222,10 +1222,10 @@
             </div>
 
             <div class="mt-2 mb-2">
-             <input type="file" wire:model="imagen_defectos" class="form-control" accept="image/*" multiple>
-             @if ($imagen_defectos)
+             <input type="file" wire:model="imagendefectos" wire:key="imageneskey" class="form-control" accept="image/*" multiple>
+             @if ($imagendefectos)
              Preview Imagen:
-             @foreach ($imagen_defectos as $imagen )
+             @foreach ($imagendefectos as $imagen )
              <img src="{{ $imagen->temporaryUrl() }}" width="80px" height="80px">
              @endforeach
             @endif
@@ -1235,7 +1235,7 @@
             <x-jet-secondary-button wire:click.prevent="$set('Abrir', false)">
                 Cancelar
             </x-jet-secondary-button>
-            <x-jet-danger-button wire:click.prevent="Defectos()" >
+            <x-jet-danger-button wire:click.prevent="Defectos" wire:loading.attr="disabled" wire:target='Defectos, imagendefectos' class="disabled:opacity-60">
                 Guardar
             </x-jet-danger-button>
         </x-slot>

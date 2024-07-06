@@ -4,7 +4,7 @@
             <a href="/" class="ps-3 d-lg-none d-md-block"><img width="30" src="{{ asset('img/icono.png') }} "
                     alt=""> </a>
             <a href="/" class="ps-3 d-none d-lg-block"><img width="200"
-                    src="{{ asset('img/logo-ransa.png') }} " alt=""> </a>
+                    src="{{ asset('img/logo.png') }} " alt=""> </a>
         </div>
 
         <div class="clearfix"></div>

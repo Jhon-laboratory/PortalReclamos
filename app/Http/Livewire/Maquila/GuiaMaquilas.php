@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Mail;
 use App\Mail\NotificacionConfirmacionMaquila;
 use App\Models\Compomente_picking;
 use App\Models\Entregaquala_temp;
+use Illuminate\Support\Arr;
 
 class GuiaMaquilas extends Component
 {
@@ -130,10 +131,10 @@ class GuiaMaquilas extends Component
     function saveSignature()
     {
 
-       $guias = DB::table('guia_remicions')
-       ->where('cabecera_id', $this->Inf->id)
-       ->update(['user_id' => auth()->user()->id,
-        'estado' => 2 ]);
+         $guias = DB::table('guia_remicions')
+         ->where('cabecera_id', $this->Inf->id)
+         ->update(['user_id' => auth()->user()->id,
+          'estado' => 2 ]);
 
         // $cabecera = DB::table('cabeceras')
         // ->where('id', $this->Inf->id)
@@ -141,11 +142,23 @@ class GuiaMaquilas extends Component
 
        $this->emit('mensaje', 'Guardado Correctamente');
 
-       if ($this->Inf->supplier_id = 1) {
-        Mail::to('Stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionConfirmacionMaquila($this->Inf->id));
-       } else {
-        # code...
+       // correos Automaticos de proveedor
+      foreach ($this->Inf->Proveedores->users as $correo) {
+        $correos = $correo->email;
+      }
+    // correos Automaticos de Operacion
+       foreach ($this->Inf->Clientes->employees as $Responsables) {
+         $Operacion = $Responsables->users;
+         foreach ($Operacion as $usuarios) {
+            $CorreOperacion[] = $usuarios->email;
+         }
        }
+
+       $array = [$CorreOperacion, "OcortezH@ransa.net"];
+
+      $correoCopia = Arr::flatten($array);
+
+        Mail::to([$correos])->cc($correoCopia)->send(new NotificacionConfirmacionMaquila($this->Inf->id));
 
        return redirect()->route('adm.Guias.Maquila.index');
     }

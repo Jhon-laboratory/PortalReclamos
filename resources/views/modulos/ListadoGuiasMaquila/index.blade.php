@@ -36,8 +36,9 @@
                                     <tr>
                                         <th>ID</th>
                                         <th>Orden de Trabajo</th>
+                                        <th data-priority="1">Orden de Cliente</th>
                                         <th>N° Guia</th>
-                                        <th data-priority="1">Proveedor</th>
+                                        <th>Proveedor</th>
                                         <th>Fecha de la Solicitud</th>
                                         <th>Estado</th>
                                         <th>Acción</th>
@@ -48,6 +49,7 @@
                                        <tr>
                                         <td>{{ $listados->id }}</td>
                                         <td> <strong>{{ $listados->Cabecera->codigo }}</strong></td>
+                                        <td> <strong>{{ $listados->Cabecera->otcliente }}</strong></td>
                                         <td> <strong>{{ $listados->n_guia }}</strong></td>
                                         <td>{{ $listados->Cabecera->Proveedores->social_reason }}</td>
                                         <td>{{ $listados->Cabecera->fecha }}</td>
@@ -59,6 +61,9 @@
                                                     @break
                                                     @case(5)
                                                     <span class="bg-orange-500 p-1 rounded text-white">Cerrado Maquila - Operación</span>
+                                                    @break
+                                                    @case(9)
+                                                    <span class="bg-lead-500 p-1 rounded text-white">Cerrado Reposición</span>
                                                     @break
                                                 @default
 
@@ -73,6 +78,9 @@
                                                         @break
                                                         @case(5)
                                                         <a href="{{ route('adm.Guia.confirmacion.maquila', encrypt($listados->id)) }}" target="_blank" class="btn btn-orange-500 text-white border"><i class="fa fa-file-pdf"></i></a>
+                                                        @break
+                                                        @case(9)
+                                                        <a href="{{route('adm.Reposicion.pdf', encrypt($listados->id))}}" target="_blank" class="btn btn-orange-500 text-white border"><i class="fa fa-file-pdf"></i></a>
                                                         @break
 
                                                     @default

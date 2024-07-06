@@ -127,7 +127,7 @@
                                         </div>
                                     </div>
 
-                                    {{-- @isset($Maquila->Guias->asn) --}}
+                                     @isset($Maquila->asn)
                                     <div class="col-sm-12 col-md-3">
                                         <div class="mb-3">
                                             <label for="exampleFormControlInput1"
@@ -137,7 +137,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    {{-- @endisset --}}
+                                     @endisset
 
                                     @if ($Maquila->Cabecera->solicitud == 'Trabajo x hora')
                                     <div class="col-sm-12 col-md-3">
@@ -156,6 +156,16 @@
                                                 class="form-label text-lead-500">Codigo a crear</label>
                                             <div class="text-orange-500 fw-bold fs-6">
                                                 {{ $Maquila->Cabecera->CodigoF->codigo }}
+                                                </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-3">
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1"
+                                                class="form-label text-lead-500">Descripción</label>
+                                            <div class="text-orange-500 fw-bold fs-6">
+                                                {{ $Maquila->Cabecera->CodigoF->descripcion }}
                                                 </div>
                                         </div>
                                     </div>

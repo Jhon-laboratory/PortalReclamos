@@ -3,23 +3,25 @@
 namespace App\Http\Livewire\Guest;
 
 use App\Models\Client;
+use App\Models\Defecto;
 use Livewire\Component;
 use App\Models\Muestreo;
+use App\Models\Aql_defecto;
+use Illuminate\Support\Str;
 use Livewire\WithFileUploads;
+use App\Models\Check_muestreo;
 use App\Models\Data_logistica;
 use App\Models\File_evidencia;
-use App\Mail\NotificacionInforme;
-use App\Models\Aql_defecto;
-use App\Models\Check_muestreo;
-use App\Models\Defecto;
-use App\Models\Evidencia_muestreo;
 use App\Models\Matriz_defecto;
-use App\Models\Defecto_transporte;
+use App\Models\Tamano_muestra;
 use App\Models\File_transporte;
 use App\Models\Niveles_estandar;
-use App\Models\Tamano_muestra;
+use App\Mail\NotificacionInforme;
+use App\Models\Defecto_transporte;
+use App\Models\Evidencia_muestreo;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Intervention\Image\Facades\Image;
 
 class Muestreos extends Component
 {
@@ -43,6 +45,7 @@ class Muestreos extends Component
     public $pedido;
     public $responsable;
     public $pvp;
+    public $imageneskey;
     public $sku;
     public $nivelesestandars = null;
     public $letratamano = null;
@@ -78,7 +81,7 @@ class Muestreos extends Component
     public $Abrir = false;
     public $skuchecklits;
     public $sku_defectos;
-    public $imagen_defectos;
+    public $imagendefectos;
     public $vr1;
     public $vr2;
     public $vr3;
@@ -232,12 +235,18 @@ class Muestreos extends Component
 
            if (!is_null($this->imagen_muestreo)) {
              foreach ($this->imagen_muestreo as $image) {
-                 $url =  $image->store('public/evidencia_muestreo');
+                $nombres = Str::random(10) . $image->getClientOriginalName();
+                $rutas = storage_path() . '\app\public/evidencia_muestreo/' . $nombres;
+                Image::make($image)
+                ->resize(800, null, function ($contraint){
+                  $contraint->aspectRatio();
+                })->save($rutas);
+                //  $url =  $image->store('public/evidencia_muestreo');
                  $files_evidecencia = File_evidencia::create([
                      'muestreo_id' => $this->Muestreos->id,
                      'evidencia_muestreo_id' => $this->Evidencias->id,
                      'data_logistica_id' => $dato['sku'],
-                     'name' => $image->hashName(),
+                     'name' => $nombres ?? null,
                  ]);
              }
          }
@@ -270,17 +279,24 @@ class Muestreos extends Component
         'observacion' => $defectos['observacion'],
       ]);
 
-      if (!is_null($this->imagen_defectos)) {
-        foreach ($this->imagen_defectos as $imagen) {
-            $url =  $imagen->store('public/evidencia_defectos');
+      if (!is_null($this->imagendefectos)) {
+        foreach ($this->imagendefectos as $imagen) {
+            $nombre = Str::random(10) . $imagen->getClientOriginalName();
+                $ruta = storage_path() . '\app\public/evidencia_defectos/' . $nombre;
+                Image::make($imagen)
+                ->resize(800, null, function ($contraint){
+                  $contraint->aspectRatio();
+                })->save($ruta);
             $files_transporte = File_transporte::create([
                 'muestreo_id' => $this->Muestreos->id,
                 'defecto_transporte_id' => $this->Transporte_defecto->id,
-                'name' => $imagen->hashName(),
+                'name' =>  $nombre ?? null,
             ]);
         }
     }
-      $this->reset('skuchecklits', 'estado', 'cantidades', 'caja_uni', 'lotes', 'observacion', 'Abrir', 'imagen_defectos');
+      $this->reset('skuchecklits', 'estado', 'cantidades', 'caja_uni', 'lotes', 'observacion', 'Abrir', 'imagendefectos');
+
+      $this->imageneskey = rand();
     }
 
     public function EnviosCorreo()
@@ -299,7 +315,7 @@ class Muestreos extends Component
                  break;
 
              default:
-             Mail::to(['vflores@quala.com.ec', 'mverduga@quala.com.ec'])->cc(['smontenegrot@ransa.net','CBozadaP@ransa.net','etenes@ransa.net','ksinalina@ransa.net', 'EGananR@ransa.net','azapatac@ransa.net', 'litazc@ransa.net'])->send(new NotificacionInforme($this->Muestreos));
+             Mail::to(['stevemontenegro_9@hotmail.com'])->cc(['smontenegrot@ransa.net'])->send(new NotificacionInforme($this->Muestreos));
                  break;
          }
            return redirect()->route('muestreo.cliente');
@@ -307,7 +323,7 @@ class Muestreos extends Component
 
     public function mount()
     {
-        $this->cliente = Client::whereIn('id',[23])->get();
+        $this->cliente = Client::whereIn('id',[2])->get();
         $this->data_logis = Data_logistica::all();
         $this->Niveles = Niveles_estandar::all();
 

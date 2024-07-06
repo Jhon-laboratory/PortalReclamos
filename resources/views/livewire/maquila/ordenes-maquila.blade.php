@@ -1,6 +1,6 @@
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/Animacion-maquila.css') }}">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@2.0.1/dist/css/multi-select-tag.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@3.0.1/dist/css/multi-select-tag.css">
 @endpush
 <div>
     <div class="right_col" role="main">
@@ -667,7 +667,7 @@
 
 </div>
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@2.0.1/dist/js/multi-select-tag.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag@3.0.1/dist/js/multi-select-tag.js"></script>
  <script>
     new MultiSelectTag('select-multiple',{
     onChange: function(values) {
@@ -676,7 +676,6 @@
 for (let index = 0; index < values.length; index++) {
     element = element.concat(values[index].value);
 }
-// console.log(element);
  @this.set('Actividad', element);
 
     }
