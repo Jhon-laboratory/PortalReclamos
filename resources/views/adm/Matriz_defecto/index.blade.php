@@ -44,9 +44,8 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                     @foreach ( $Matrices as $Matrice ) 
+                                     @foreach ( $Matrices as $Matrice )
                                     <tr>
-                                        
                                          <td>
                                            {{$Matrice->id}}
                                         </td>
@@ -54,7 +53,7 @@
                                         <td class="text-center">
                                             {{$Matrice->name}}
                                         </td>
-                                          
+
                                         <td class="text-center">
                                             {{$Matrice->marca}}
                                         </td>
@@ -67,9 +66,9 @@
                                             <a href="#" class="btn btn-orange-500 text-white border" >
                                                 <i class="fa-solid fa-pen"></i>
                                             </a>
-                                        </td> 
+                                        </td>
                                     </tr>
-                                     @endforeach 
+                                     @endforeach
                                 </tbody>
                             </table>
                         </div>

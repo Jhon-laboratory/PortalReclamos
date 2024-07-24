@@ -8437,6 +8437,24 @@ $('#Confirmacion-Actividad').DataTable({
 
 /***/ }),
 
+/***/ "./resources/js/EmployeeDistribucion.js":
+/*!**********************************************!*\
+  !*** ./resources/js/EmployeeDistribucion.js ***!
+  \**********************************************/
+/***/ (() => {
+
+$('#table_Distribucion').DataTable({
+  "language": {
+    "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+  },
+  responsive: true,
+  autoWidth: true,
+  processing: true
+  // serverSide: true,
+});
+
+/***/ }),
+
 /***/ "./resources/js/app.js":
 /*!*****************************!*\
   !*** ./resources/js/app.js ***!
@@ -8461,6 +8479,7 @@ __webpack_require__(/*! ./muestreo */ "./resources/js/muestreo.js");
 __webpack_require__(/*! ./Asignacion */ "./resources/js/Asignacion.js");
 __webpack_require__(/*! ./ConfirmacionEstibas */ "./resources/js/ConfirmacionEstibas.js");
 __webpack_require__(/*! ./user_clients */ "./resources/js/user_clients.js");
+__webpack_require__(/*! ./EmployeeDistribucion */ "./resources/js/EmployeeDistribucion.js");
 
 
 window.Alpine = alpinejs__WEBPACK_IMPORTED_MODULE_2__["default"];

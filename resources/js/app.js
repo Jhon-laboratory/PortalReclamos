@@ -9,6 +9,7 @@ require('./muestreo');
 require('./Asignacion');
 require('./ConfirmacionEstibas');
 require('./user_clients');
+require('./EmployeeDistribucion');
 
 import select2 from 'select2';
 

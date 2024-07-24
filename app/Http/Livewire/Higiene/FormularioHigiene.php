@@ -160,7 +160,7 @@ class FormularioHigiene extends Component
             $this->supervisores = User::with('Employee')->whereHas('Employee', function($query){
                 $query->WhereIn('position_id', [4])->where('warehouse_id', 1)->where('departament_id', 1);
                 })->get();
-            $this->personal = Employee::where('warehouse_id', 1)->where('departament_id', 1)->whereIn('position_id', [2,3,4])->get();
+            $this->personal = Employee::where('warehouse_id', 1)->where('departament_id', 1)->whereIn('position_id', array(2,3,4,5,6))->get();
     }
 
 

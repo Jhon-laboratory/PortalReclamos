@@ -65,9 +65,9 @@
                                     </ul>
                                 </li>
                             @endcan
-                            @can('adm.departaments.index')
+                            {{-- @can('adm.departaments.index') --}}
                                 <li><a href="{{ route('adm.departaments.index') }}">Departamentos</a></li>
-                           @endcan
+                           {{-- @endcan --}}
                             {{-- @can('adm.clients.index') --}}
                                 <li><a href="{{ route('adm.clients.index') }}">Clientes</a></li>
                             {{-- @endcan --}}
@@ -78,6 +78,9 @@
                             {{--  @can('adm.employees.index')  --}}
                                 <li><a href="{{ route('adm.employees.index') }}">Empleados</a></li>
                             {{--  @endcan  --}}
+                            <li><a href="{{ route('adm.Empleado.Distribucion.index') }}">Empleados Distribución</a></li>
+
+                            <li><a href="{{ route('adm.Placa.checklist.index') }}">Placa</a></li>
                             {{-- @can('adm.roles.index') --}}
                                 <li><a href="{{ route('adm.roles.index') }}">Roles</a></li>
                             {{-- @endcan --}}
@@ -207,6 +210,12 @@
                     <li><a><i class="fa fa-table-list"></i> Listado de Informe de Actividades <span class="fa fa-chevron-down"></span></a>
                         <ul class="nav child_menu">
                           <li><a href="{{ route('adm.Cierre.informe') }}">Informe de Actividades Cerradas</a></li>
+                    </ul>
+                    </li>
+
+                    <li><a><i class="fa fa-truck-arrow-right"></i> Solicitud de Distribución <span class="fa fa-chevron-down"></span></a>
+                        <ul class="nav child_menu">
+                          <li><a href="{{ route('adm.Distribucion.checkllist') }}">Resultados</a></li>
                     </ul>
                     </li>
 

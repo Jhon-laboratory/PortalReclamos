@@ -149,6 +149,6 @@ class ReclamoCliente extends Component
     // Es la rendiracion del formulario.
     public function render()
     {
-        return view('livewire.guest.reclamo-cliente')->layout('layouts.guest2');;
+        return view('livewire.guest.reclamo-cliente')->layout('layouts.guest2');
     }
 }

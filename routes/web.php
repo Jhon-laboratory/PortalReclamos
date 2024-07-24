@@ -38,6 +38,8 @@ use App\Http\Livewire\Higiene\FormularioHigiene;
 use App\Http\Livewire\Reclamo\Confirmaracciones;
 use App\Http\Livewire\Guest\DissatisfiedServices;
 use App\Http\Controllers\Causal_generalController;
+use App\Http\Controllers\Checklist_PlacaController;
+use App\Http\Controllers\CheckPasilloController;
 use App\Http\Controllers\Data_logisticaController;
 use App\Http\Controllers\Detalle_causalController;
 use App\Http\Controllers\Matriz_defectoController;
@@ -58,11 +60,15 @@ use App\Http\Livewire\Higiene\FormularioHigieneProveedor;
 use App\Http\Controllers\CodigoFactorconversionController;
 use App\Http\Controllers\Correo_clienteController;
 use App\Http\Controllers\Dissatisfaction_serviceController;
+use App\Http\Controllers\EmployeeDistribucionController;
 use App\Http\Controllers\Guia_Confirmacion_MaquilaController;
 use App\Http\Livewire\Componentes\ComponenteProgramacion;
+use App\Http\Livewire\Distribucion\Solicitudes as DistribucionSolicitudes;
+use App\Http\Livewire\Guest\ChecklistDistribucion;
 use App\Http\Livewire\Maquila\ConfirmarOperacion;
 use App\Http\Livewire\Maquila\GuiaReposicionMaquilaOperacion;
 use App\Http\Livewire\Maquila\GuiaReposicionOperacionaMaquila;
+use App\Models\Checklist_placa;
 
 /*
 |--------------------------------------------------------------------------
@@ -84,6 +90,7 @@ Route::get('servicio', DissatisfiedServices::class);
 Route::get('Reclamo', ReclamoCliente::class)->name('reclamo.visita');
 Route::get('Encuesta/cliente/{solicitude}', EncuentaCliente::class)->name('encuesta.cliente');
 Route::get('Muestreos cliente', Muestreos::class)->name('muestreo.cliente');
+Route::get('Checklist-Inspeccion-Transporte', ChecklistDistribucion::class)->name('Checklist.Distribucion');
 
 
 // Rutas para usuarios administrador
@@ -178,13 +185,21 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
         Route::get('Reposiciones-Operacion-Maquila/{id}', GuiaReposicionOperacionaMaquila::class)->name('Guia.Reposicion.operacion');
         Route::get('Confirmacion-Maquila-Reposiciones/{id}', GuiaReposicionMaquilaOperacion::class)->name('Guia.Reposicion.Maquila');
         Route::get('Guia-Reposicion/{id}', [Guia_MaquilaController::class, 'GuiaReposicion'])->name('Reposicion.pdf');
-         //Rutas de Check list de pasillos.
+
+        //Rutas de Check list de pasillos.
           Route::resource('ChecksPasillos', PasilloController::class)->except(['show'])->parameters(['checkPasillos', 'checkPasillo'])->names('check.pasillos');
           Route::get('Eliminar/{id}',[PasilloController::class, 'Eliminar'])->name('ChecksPasillos.Eliminar');
           Route::get('Check-Pasillo/Crear', FormularioChecklist::class)->name('Check.list');
           Route::resource('Resulta Checklist', PasilloVistaController::class)->except(['show'])->parameters(['Pasillos'=>'Pasillovista'])->names('pasillos.vista');
           Route::get('Informe /pdf /{id}',[PasilloVistaController::class, 'Informepdf'])->name('Checklist.pdf');
 
+        //Rutas de Administracion para el checklist de Distribucion.
+        Route::resource('Empleados-Distribucion', EmployeeDistribucionController::class)->except(['show'])->parameters(['employee-distribucion' => 'Distribucion-empleados'])->names('Empleado.Distribucion');
+        Route::get('Eliminar-empleado/{id}', [EmployeeDistribucionController::class, 'EliminarEmpleado'])->name('actualizar.estado');
+        Route::resource('Placa-Distribucion', Checklist_PlacaController::class)->except(['show'])->parameters(['Placa_disribucion' => 'Distribucion_Placa'])->names('Placa.checklist');
+        Route::get('Eliminar-placa/{id}', [Checklist_PlacaController::class, 'EliminarPlaca'])->name('Elimina.placa');
+        Route::get('Solicitudes-Distribucion', DistribucionSolicitudes::class)->name('Distribucion.checkllist');
+        Route::get('Reporte-checklist/{id}',[DistribucionSolicitudes::class,'PdfDistribucion'])->name('Distribucion.pdf');
 
         // Rutas para la administracion de Muestreos
         Route::resource('Nivel de especificacion estandar', Niveles_estandarController::class)->except(['show'])->parameters(['nivel' => 'nivel_estandar'])->names('Niveles');

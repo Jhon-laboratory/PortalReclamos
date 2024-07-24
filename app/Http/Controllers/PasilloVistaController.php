@@ -75,13 +75,14 @@ class PasilloVistaController extends Controller
         }
          $supervist = array_unique($superisorp);
           array_multisort($supervist);
-
-        if (isset($pdf->check_cuartobateria)) {
+        //   dd($pdf->check_cuartobateria);
+        if (!is_null($pdf->check_cuartobateria)) {
             // checklist de cuartos de bateria verificamos si esta lleno o no si no q sea null.
             foreach ($pdf->check_cuartobateria as $CuartoBateria) {
                 $superisorcB[] = $CuartoBateria->Pasillos->supervisor->name;
             }
-            if (!is_null($superisorcB)) {
+            // dd(($superisorcB));
+            if (isset($superisorcB)) {
                 $supervisbc = array_unique($superisorcB);
               array_multisort($supervisbc);
             } else {
