@@ -167,7 +167,11 @@
                                             <input type="text"
                                                 class="form-control @error('placa') is-invalid @enderror"
                                                 name="placa" id="placa" aria-describedby="placahelpId"
-                                                placeholder="Apellidos" value="{{ $employee->Placa }}">
+                                                placeholder="Placa" value=@if (!is_null($employee->Placas))
+                                                 "{{ $employee->Placas->name }}"
+                                                @else
+                                                  ""
+                                                @endif>
                                             @if ($errors->any())
                                                 @error('placa')
                                                     <small id="placahelpId"
@@ -182,8 +186,8 @@
                                             <select class="form-select" name="tipoFlota"
                                                 id="tipoFlota" value="{{$employee->tipo_flota}}">
                                                 <option >Selecciona una Tipo</option>
-                                                <option @selected( $employee->tipo_flota) value="Flota Ransa">Flota Ransa</option>
-                                                <option @selected( $employee->tipo_flota) value="Flota Tercera">Flota Tercera</option>
+                                                <option @selected($employee->tipo_flota == "Flota Ransa") value="Flota Ransa">Flota Ransa</option>
+                                                <option @selected($employee->tipo_flota == "Flota Tercera") value="Flota Tercera">Flota Tercera</option>
                                             </select>
                                             @if ($errors->any())
                                                 @error('tipoFlota')

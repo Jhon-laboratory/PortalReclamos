@@ -19,7 +19,7 @@
       1/8 - Generalidades
       <br>
     </div>
-    <div class="mb-3 mt-3">
+    {{-- <div class="mb-3 mt-3">
         <label for="fecha" class="form-label">Fecha*</label>
 
         <audio id="myAudio" controls hidden>
@@ -32,17 +32,17 @@
         @error('fecha')
         <small id="fechahelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
         @enderror
-      </div>
+      </div> --}}
 
 
       <div class="mb-3">
         <label for="tipoflota" class="form-label">Tipo de Flota*</label>
 
         <audio id="myAudio" controls hidden>
-        <source src="" type="audio/mpeg">
+        <source src="{{ asset('audios/tipo flota.mp3') }}" type="audio/mpeg">
         Tu navegador no soporta el elemento de audio.
          </audio>
-         <button class=" btn btn-sm btn-primary" wire:click=""><i class="fa-solid fa-volume-high"></i></button>
+         <button class=" btn btn-sm btn-primary" wire:click="playAudio"><i class="fa-solid fa-volume-high"></i></button>
 
         <select class="form-select @error('tipoflota') is-invalid @enderror" id="tipoflota" wire:model="tipoflota" :value="tipoflota">
           <option>-- seleccionar --</option>
@@ -56,9 +56,16 @@
 
       <div class="mb-3">
         <label for="tipocheck" class="form-label">Tipo de Check*</label>
+
+        <audio id="myAudiochecks" controls hidden>
+        <source src="{{ asset('audios/tipo de checks.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playchecks"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('tipocheck') is-invalid @enderror" id="tipocheck" wire:model.defer="tipocheck" :value="tipocheck">
           <option>-- seleccionar --</option>
-          <option value="Dario">Dario (opción para conductores)</option>
+          <option value="Diario">Diario (opción para conductores)</option>
           <option value="Aleatorios">Aleatorios (Opción para supervisores)</option>
         </select>
         @error('tipocheck')
@@ -69,6 +76,13 @@
 
       <div class="mb-3">
         <label for="CentroDistribucion" class="form-label">Centro de distribución*</label>
+
+        <audio id="myAudioCD" controls hidden>
+        <source src="{{ asset('audios/CD.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playCD"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('CentroDistribucion') is-invalid @enderror" id="CentroDistribucion" wire:model="CentroDistribucion">
           <option>-- seleccionar --</option>
            @foreach ( $Cd as $cds)
@@ -82,6 +96,13 @@
 
       <div class="mb-3">
         <label for="Nombre" class="form-label">Nombre del Conductor*</label>
+
+        <audio id="myAudioConductor" controls hidden>
+        <source src="{{ asset('audios/CONDUCTOR.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playConductor"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('Nombre') is-invalid @enderror " id="Nombre" wire:model="Nombre">
             <option>--Seleccionar--</option>
             @if(!is_null($filtorporcd))
@@ -97,19 +118,21 @@
 
       <div class="mb-3">
         <label for="placa" class="form-label">Placa del vehículo*</label>
-        <p class="form-label">
+
+        <audio id="myAudioPlaca" controls hidden>
+        <source src="{{ asset('audios/PLACA VEHICULO.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playPlaca"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('placa') is-invalid @enderror " id="placa" wire:model.defer="placa">
             <option>--Seleccionar--</option>
-            @foreach ($Placa as $Placas )
-            <option value="{{$Placas->id}}">{{$Placas->name}}</option>
-            @endforeach
-        </select>
-            {{-- @if (!is_null($Nombre))
-                @foreach ($filtroPlaca as $filcds )
-                    {{ $filcds->Placa }}
+            @if (!is_null($placasxcd))
+                @foreach ($placasxcd as $placa )
+                 <option value="{{$placa->id}}">{{ $placa->name }}</option>
                 @endforeach
-            @endif --}}
-        </p>
+            @endif
+        </select>
         @error('placa')
         <small id="placahelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
         @enderror
@@ -117,6 +140,13 @@
 
       <div class="mb-3">
         <label for="km" class="form-label">Km de salida*</label>
+
+        <audio id="myAudioKm" controls hidden>
+        <source src="{{ asset('audios/km.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playKm"><i class="fa-solid fa-volume-high"></i></button>
+
         <input type="number" class="form-control @error('km') is-invalid @enderror" id="km" wire:model.defer="km" placeholder="Solo se puede ingresar numero">
         @error('km')
         <small id="kmhelpId" class="form-text text-muted invalid-feedback">{{ $message }}</small>
@@ -125,6 +155,13 @@
 
       <div class="mb-3">
         <label for="EstadoParabrisa" class="form-label">Estado del parabrisas*</label>
+
+        <audio id="myAudioParabrisa" controls hidden>
+        <source src="{{ asset('audios/Parabrisas.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playParabrisa"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('EstadoParabrisa') is-invalid @enderror" id="EstadoParabrisa" wire:model.defer="EstadoParabrisa">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -860,5 +897,38 @@ Livewire.on('Guardado', function(message){
   text: messages,
 });
  });
+</script>
+<script>
+//   document.addEventListener('livewire:load', function () {
+      window.livewire.on('playAudio', () => {
+          const audio = document.getElementById('myAudio');
+          audio.play();
+      });
+//   });
+   window.livewire.on('playchecks', () => {
+          const audio = document.getElementById('myAudiochecks');
+          audio.play();
+      });
+
+   window.livewire.on('playCD', () => {
+       const audio = document.getElementById('myAudioCD');
+       audio.play();
+   });
+   window.livewire.on('playConductor', () => {
+       const audio = document.getElementById('myAudioConductor');
+       audio.play();
+   });
+   window.livewire.on('playPlaca', () => {
+       const audio = document.getElementById('myAudioPlaca');
+       audio.play();
+   });
+   window.livewire.on('playKm', () => {
+       const audio = document.getElementById('myAudioKm');
+       audio.play();
+   });
+   window.livewire.on('playParabrisa', () => {
+       const audio = document.getElementById('myAudioParabrisa');
+       audio.play();
+   });
 </script>
 @endpush

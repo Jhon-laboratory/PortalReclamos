@@ -61,6 +61,7 @@
                                         <th>Bodega</th>
                                         <th>Área</th>
                                         <th>Placa</th>
+                                        <th>Tipo de Flota</th>
                                         <th>F. creación</th>
                                         <th>F. actualización</th>
                                         <th>acciones</th>
@@ -91,7 +92,14 @@
                                             {{ $empleadoDistri->departament->name }}
                                         </td>
                                         <td>
-                                           {{ $empleadoDistri->Placa }}
+                                           @if (!is_null($empleadoDistri->Placas))
+                                           {{ $empleadoDistri->Placas->name }}
+                                           @else
+                                             No hay datos de placa
+                                           @endif
+                                        </td>
+                                        <td>
+                                            {{ $empleadoDistri->tipo_flota }}
                                         </td>
                                         <td>
                                             {{ $empleadoDistri->created_at }}

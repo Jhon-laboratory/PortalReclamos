@@ -9,6 +9,7 @@ use App\Mail\NotificacionOperacionMaquila;
 use App\Models\Cabecera;
 use App\Models\Client;
 use App\Models\Codigo_fconversione;
+use App\Models\Employee;
 use App\Models\Guia_remicion;
 use App\Models\Paso_a_paso;
 use App\Models\Produccione;
@@ -20,6 +21,7 @@ use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Maatwebsite\Excel\Excel;
+use Illuminate\Support\Arr;
 
 class OrdenesMaquila extends Component
 {
@@ -318,6 +320,14 @@ class OrdenesMaquila extends Component
 
     function Enviar()
     {
+        // $Inf = Cabecera::find($this->GuardarCabecera->id);
+        // foreach ($Inf->Clientes->empleado as $Responsables) {
+        //  $Operacion = $Responsables->users;
+        //  foreach ($Operacion as $usuarios) {
+        //  $CorreOperacion[] = $usuarios->email;
+        //  }
+        //  }
+        //  dd($CorreOperacion);
         $this->guia = Guia_remicion::generateUniqueGuia(8);
         $datosguias = Guia_remicion::create([
         'cabecera_id' => $this->GuardarCabecera->id,
@@ -330,7 +340,17 @@ class OrdenesMaquila extends Component
        ->where('id', $this->GuardarCabecera->id)
        ->update(['estado' => 2]);
 
-       Mail::to('stevemontenegro_9@hotmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionClienteMaquila($this->GuardarCabecera->id));
+       $Inf = Cabecera::find($this->GuardarCabecera->id);
+
+       foreach ($Inf->Clientes->empleado as $Responsables) {
+        $Operacion = $Responsables->users;
+        foreach ($Operacion as $usuarios) {
+        $CorreOperacion[] = $usuarios->email;
+        }
+        }
+        $array = [$CorreOperacion, "OcortezH@ransa.net"];
+        $correoCopia = Arr::flatten($array);
+       Mail::to('stevemontenegro_9@hotmail.com')->cc($correoCopia)->send(new NotificacionClienteMaquila($this->GuardarCabecera->id));
        Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionOperacionMaquila($this->GuardarCabecera->id));
        if ($this->GuardarCabecera->supplier_id == 1) {
         Mail::to('nchango@dprissa.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionMaquila($this->GuardarCabecera->id));

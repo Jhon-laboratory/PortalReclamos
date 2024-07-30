@@ -78,15 +78,22 @@
                             {{--  @can('adm.employees.index')  --}}
                                 <li><a href="{{ route('adm.employees.index') }}">Empleados</a></li>
                             {{--  @endcan  --}}
-                            <li><a href="{{ route('adm.Empleado.Distribucion.index') }}">Empleados Distribución</a></li>
+                            {{-- <li><a href="{{ route('adm.Empleado.Distribucion.index') }}">Empleados Distribución</a></li>
 
-                            <li><a href="{{ route('adm.Placa.checklist.index') }}">Placa</a></li>
+                            <li><a href="{{ route('adm.Placa.checklist.index') }}">Placa</a></li> --}}
                             {{-- @can('adm.roles.index') --}}
                                 <li><a href="{{ route('adm.roles.index') }}">Roles</a></li>
                             {{-- @endcan --}}
                             {{-- @can('adm.permissions.index') --}}
                                 <li><a href="{{ route('adm.permissions.index') }}">Permisos</a></li>
                             {{-- @endcan --}}
+                        </ul>
+                    </li>
+                    <li><a><i class="fa fa-whmcs"></i> Administración Transporte<span class="fa fa-chevron-down"></span></a>
+                        <ul class="nav child_menu">
+                          <li><a href="{{ route('adm.Empleado.Distribucion.index') }}">Empleados Distribución</a></li>
+
+                          <li><a href="{{ route('adm.Placa.checklist.index') }}">Placa</a></li>
                         </ul>
                     </li>
                     <li><a><i class="fa fa-spell-check"></i> Check Calidad <span class="fa fa-chevron-down"></span></a>

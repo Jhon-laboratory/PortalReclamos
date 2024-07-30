@@ -15,6 +15,8 @@ return new class extends Migration
     {
         Schema::create('checklist_placas', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('employee_id')->constrained()->onDelete('cascade');
+            $table->foreignId('warehouse_id')->constrained()->onDelete('cascade');
             $table->string('name');
             $table->string('estado');
             $table->timestamps();

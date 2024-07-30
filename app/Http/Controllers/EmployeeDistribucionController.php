@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Checklist_placa;
 use App\Models\Employee;
 use App\Models\Position;
 use App\Models\Warehouse;
@@ -19,6 +20,10 @@ class EmployeeDistribucionController extends Controller
     public function index()
     {
         $Empleados = Employee::where('position_id', 3)->where('departament_id', 2)->where('estado', 1)->get();
+        // foreach ($Empleados as $placs ) {
+        //     $valor[] = $placs->Placas;
+        // }
+        // dd($valor);
         return view('adm.EmployeeDistribucion.index', compact('Empleados'));
     }
 
@@ -64,11 +69,17 @@ class EmployeeDistribucionController extends Controller
             'warehouse_id' => $request->warehouse_id,
             'departament_id' => $request->departament_id,
             'estado' => 1,
-            'Placa' => $request->placa,
             'tipo_flota' => $request->tipoFlota,
             'parent_id' => $request->employee_id,
             'leader' => 0,
         ]);
+
+      $Placa = Checklist_placa::create([
+        'employee_id' => $employee->id,
+        'warehouse_id' => $request->warehouse_id,
+        'name' => $request->placa,
+        'estado' => 1
+      ]);
 
         return redirect()->route('adm.Empleado.Distribucion.index');
     }
@@ -113,7 +124,7 @@ class EmployeeDistribucionController extends Controller
         $validated = $request->validate([
             'name' => 'required',
             'lastname' => 'required',
-            'identification_card' => 'required|numeric|unique:App\Models\Employee,identification_card',
+            'identification_card' => 'required|numeric',
             'warehouse_id' => 'required',
             'departament_id' => 'required',
             'position' => 'nullable|string',
@@ -130,9 +141,22 @@ class EmployeeDistribucionController extends Controller
             'position_id' => $request->position_id,
             'warehouse_id' => $request->warehouse_id,
             'departament_id' => $request->departament_id,
-            'Placa' => $request->placa,
             'tipo_flota' =>$request->tipoFlota
         ]);
+
+       $verificacion = Checklist_placa::where('employee_id', $employee)->get();
+        if (count($verificacion) == 0 ) {
+        $Placa = Checklist_placa::create([
+        'employee_id' => $employee,
+        'warehouse_id' => $request->warehouse_id,
+        'name' => $request->placa,
+        'estado' => 1
+        ]);
+        } else {
+            DB::table('checklist_placas')
+            ->where('id', $employee)
+            ->update(['name' => $request->placa]);
+        }
 
         return redirect()->route('adm.Empleado.Distribucion.index');
     }

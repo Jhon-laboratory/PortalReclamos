@@ -419,13 +419,9 @@ class VistaMaquila extends Component
           } else {
 
             if (!is_null($this->imagenes)) {
-                $nombre = Str::random(10) . $validarNovedad['imagenes']->getClientOriginalName();
-                $ruta = storage_path() . '\app\public\NovedadMaquila/' . $nombre;
-                Image::make($validarNovedad['imagenes'])
-                ->resize(800, null, function ($contraint){
-                  $contraint->aspectRatio();
-                })->save($ruta);
-            };
+                $imagen = $this->imagenes->store('public/NovedadMaquila');
+                $imagene = str_replace('public/NovedadMaquila/','', $imagen);
+              };
             $guardar = Maquila_novedades::create([
             'cabecera_id' => $this->Inf->id,
             'programacione_id' => $this->Programacion,
@@ -434,7 +430,7 @@ class VistaMaquila extends Component
              'caj_uni' => $validarNovedad['empaque'],
              'estado' => $validarNovedad['estado'],
              'observacion' => $this->observacion,
-             'imagen'=> $nombre ?? null
+             'imagen'=> $imagene
         ]);
         // }
 

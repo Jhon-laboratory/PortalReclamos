@@ -95,4 +95,10 @@ class Employee extends Model
     {
         return $this->hasMany(Notification_service::class);
     }
+
+
+    public function Placas()
+    {
+      return $this->hasOne(Checklist_placa::class, 'employee_id');
+    }
 }

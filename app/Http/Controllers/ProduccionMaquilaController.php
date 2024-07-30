@@ -33,7 +33,15 @@ class ProduccionMaquilaController extends Controller
         if (auth()->user()->userable_type == "App\Models\Supplier") {
          $CabecerasCierre = Cabecera::whereIn('estado', [4,5])->where('supplier_id', Auth::user()->Supplier->id)->get();
         } else {
-          $CabecerasCierre = Cabecera::whereIn('estado', [3,4,5])->get();
+          if (auth()->user()->id == 31 || auth()->user()->id == 35 || auth()->user()->id == 2) {
+            $CabecerasCierre = Cabecera::whereIn('estado', [3,4,5])->get();
+          } else {
+            $clients = auth()->user()->Employee->clients;
+            foreach ($clients as $value) {
+                $cliente[] = $value->id;
+            }
+          $CabecerasCierre = Cabecera::whereIn('estado', [3,4,5])->whereIn('client_id', $cliente)->get();
+          }
         }
 
         return view('modulos.Listado_avanceMaquila.index', compact('CabecerasCierre'));

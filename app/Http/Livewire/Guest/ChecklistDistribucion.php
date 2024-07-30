@@ -88,10 +88,13 @@ class ChecklistDistribucion extends Component
      public $filtorporcd;
      public $filtroflota;
      public $filtroPlaca;
-     public $Placa;
+    //  public $Placa;
+     public $placasxcd;
 
     public $totalStep = 8;
     public $currentStep = 1;
+
+    public $playAudio;
 
     public function mount()
     {
@@ -99,7 +102,41 @@ class ChecklistDistribucion extends Component
 
         $this->Cd = Warehouse::whereIn('id', [6,7,8,9,10,11])->get();
 
-        $this->Placa = Checklist_placa::where('estado', 1)->get();
+        // $this->Placa = Checklist_placa::where('estado', 1)->get();
+    }
+
+    public function playAudio() {
+        $this->emit('playAudio');
+    }
+
+    public function playchecks()
+    {
+       $this->emit('playchecks');
+    }
+
+    public function playCD()
+    {
+       $this->emit('playCD');
+    }
+
+    public function playConductor()
+    {
+       $this->emit('playConductor');
+    }
+
+    public function playPlaca()
+    {
+       $this->emit('playPlaca');
+    }
+
+    public function playKm()
+    {
+       $this->emit('playKm');
+    }
+
+    public function playParabrisa()
+    {
+       $this->emit('playParabrisa');
     }
 
     public function increaseStep()
@@ -121,12 +158,14 @@ class ChecklistDistribucion extends Component
         }
     }
 
-      public function updatedCentroDistribucion($id)
-        {
-           if (!is_null($id || $this->filtroflota[0]['tipo_flota'])) {
-            $this->filtorporcd = Employee::where('warehouse_id', $id)->where('tipo_flota', $this->filtroflota[0]['tipo_flota'])->get();
-           }
-        }
+    public function updatedCentroDistribucion($id)
+      {
+         if (!is_null($id || $this->filtroflota[0]['tipo_flota'])) {
+          $this->filtorporcd = Employee::where('warehouse_id', $id)->where('tipo_flota', $this->filtroflota[0]['tipo_flota'])->get();
+         }
+         $this->placasxcd = Checklist_placa::where('warehouse_id', $id)->get();
+      }
+
 
     public function updatedNombre($id)
     {
@@ -138,7 +177,7 @@ class ChecklistDistribucion extends Component
     {
       if ($this->currentStep == 1) {
         $this->validate([
-            'fecha' => 'required|date',
+            // 'fecha' => 'required|date',
             'CentroDistribucion' => 'required|numeric',
             'tipocheck' => 'required|regex:/^[\pL\s\-]+$/u',
             'tipoflota' => 'required|regex:/^[\pL\s\-]+$/u',
@@ -219,7 +258,7 @@ class ChecklistDistribucion extends Component
        try {
         //code...
        $checklist_Distribucion = Distribucion::create([
-          'fecha' => $this->fecha,
+        //   'fecha' => $this->fecha,
           'warehouse_id' => $this->CentroDistribucion,
           'tipo_check' => $this->tipocheck,
           'tipo_flota' => $this->tipoflota,

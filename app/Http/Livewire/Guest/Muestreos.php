@@ -110,9 +110,8 @@ class Muestreos extends Component
     public $Check;
     public $dato_transporte;
     public $repeid;
-
-
-
+    public $Zens;
+    public $vive100s;
 
     protected $rules = [
         'bodega' => 'required',
@@ -255,8 +254,6 @@ class Muestreos extends Component
 
     }
 
-
-
     public function Defectos()
     {
       $defectos = $this->validate([
@@ -333,6 +330,8 @@ class Muestreos extends Component
         $this->Nutribela_defectos = Matriz_defecto::where('Marca', 'NUTRIBELA')->get();
         $this->Amper_defectos = Matriz_defecto::where('Marca', 'AMPER')->get();
         $this->Ricompleto_defectos = Matriz_defecto::where('Marca', 'RICOMPLETO')->get();
+        $this->Zens = Matriz_defecto::where('Marca', 'ZEN')->get();
+        $this->vive100s = Matriz_defecto::where('Marca', 'VIVE 100')->get();
     }
 
     public function updatedskuchecklits($id)

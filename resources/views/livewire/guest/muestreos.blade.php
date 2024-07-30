@@ -839,6 +839,12 @@
                             PDF AMPER
                     </a>
                     @break
+                    @case('ZEN')
+                    <a  class="btn btn-orange-500 border" href="{{asset('pdf/MATRIZ DE DEFECTOS ZEN.PDF')}}" target="_blank" >
+                        <i class="fa-solid fa-file-pdf"></i>
+                            PDF ZEN
+                    </a>
+                    @break
 
                 @default
                 <a  class="btn btn-orange-500 border" href="{{asset('pdf/C284 Matriz defectos UNILEVER.pdf')}}" target="_blank" >
@@ -877,6 +883,16 @@
                          @case('AMPER')
                          @foreach ($Amper_defectos as $Amper_defecto)
                          <option value="{{$Amper_defecto->id}}">{{$Amper_defecto->name}} - {{$Amper_defecto->marca}}</option>
+                          @endforeach
+                         @break
+                         @case('ZEN')
+                          @foreach ($Zens as $Zen)
+                         <option value="{{$Zen->id}}">{{$Zen->name}} - {{$Zen->marca}}</option>
+                          @endforeach
+                         @break
+                         @case('VIVE 100')
+                          @foreach ($vive100s as $Vive100)
+                         <option value="{{$Vive100->id}}">{{$Vive100->name}} - {{$Vive100->marca}}</option>
                           @endforeach
                          @break
 

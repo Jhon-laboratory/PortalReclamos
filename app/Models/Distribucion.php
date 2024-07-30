@@ -11,7 +11,7 @@ class Distribucion extends Model
     use HasFactory;
 
     protected $fillable = [
-        'fecha',
+        // 'fecha',
         'warehouse_id',
         'tipo_check',
         'tipo_flota',

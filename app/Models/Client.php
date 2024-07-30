@@ -18,6 +18,17 @@ class Client extends Model
     {
         return $this->belongsToMany(Employee::class);
     }
+
+     /**
+     * The employees that belong to the Client
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function empleado()
+    {
+        return $this->belongsToMany(Employee::class)->where('warehouse_id', 1);
+    }
+
     //relacion uno a muchos polimorficas Users
 
     public function users()

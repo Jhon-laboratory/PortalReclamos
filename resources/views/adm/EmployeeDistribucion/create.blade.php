@@ -160,7 +160,7 @@
                                             <label for="" class="form-label fs-6 text-lead-500">Placa</label>
                                             <input type="text" autocomplete="off"
                                                 class="form-control @error('placa') is-invalid @enderror" name="placa"
-                                                id="placa" aria-describedby="placahelpId" placeholder="PLaca"
+                                                id="placa" aria-describedby="placahelpId" placeholder="Placa"
                                                 value="{{ old('placa') }}">
                                             @if ($errors->any())
                                                 @error('placa')

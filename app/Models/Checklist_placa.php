@@ -10,6 +10,8 @@ class Checklist_placa extends Model
     use HasFactory;
 
     protected $fillable =[
+        'employee_id',
+        'warehouse_id',
         'name',
         'estado'
     ];
