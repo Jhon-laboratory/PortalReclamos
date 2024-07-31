@@ -101,8 +101,6 @@ class ChecklistDistribucion extends Component
         $this->currentStep = 1;
 
         $this->Cd = Warehouse::whereIn('id', [6,7,8,9,10,11])->get();
-
-        // $this->Placa = Checklist_placa::where('estado', 1)->get();
     }
 
     public function playAudio() {
@@ -137,6 +135,161 @@ class ChecklistDistribucion extends Component
     public function playParabrisa()
     {
        $this->emit('playParabrisa');
+    }
+
+    public function playRetrovisor()
+    {
+       $this->emit('playRetrovisor');
+    }
+
+    public function playLimpiaparabrisa()
+    {
+       $this->emit('playLimpiaparabrisa');
+    }
+
+    public function playCajaFuerte()
+    {
+       $this->emit('playCajaFuerte');
+    }
+
+    public function playLucesBajas()
+    {
+       $this->emit('playLucesBajas');
+    }
+
+    public function playNeblineros()
+    {
+       $this->emit('playNeblineros');
+    }
+
+    public function playLucesDirecciones()
+    {
+       $this->emit('playLucesDirecciones');
+    }
+
+    public function playLucesParqueo()
+    {
+       $this->emit('playLucesParqueo');
+    }
+
+    public function playLucesFreno()
+    {
+       $this->emit('playLucesFreno');
+    }
+
+    public function playLucesReflectivos()
+    {
+       $this->emit('playLucesReflectivos');
+    }
+
+    public function playFaros()
+    {
+       $this->emit('playFaros');
+    }
+
+    public function playFrenos()
+    {
+       $this->emit('playFrenos');
+    }
+
+    public function playFrenosEmergencia()
+    {
+       $this->emit('playFrenosEmergencia');
+    }
+
+    public function playLiquidoFreno()
+    {
+       $this->emit('playLiquidoFreno');
+    }
+
+    public function playAceiteMotor()
+    {
+       $this->emit('playAceiteMotor');
+    }
+
+    public function playLiquidoRefrigernate()
+    {
+       $this->emit('playLiquidoRefrigernate');
+    }
+
+    public function playBalloneta()
+    {
+       $this->emit('playBalloneta');
+    }
+
+    public function playBocina()
+    {
+       $this->emit('playBocina');
+    }
+
+    public function playRetro()
+    {
+        $this->emit('playRetro');
+    }
+
+    public function playLlantaEmergencia()
+    {
+        $this->emit('playLlantaEmergencia');
+    }
+
+    public function playHidraulica()
+    {
+        $this->emit('playHidraulica');
+    }
+
+    public function playCinturonSeguridad()
+    {
+        $this->emit('playCinturonSeguridad');
+    }
+
+    public function playExtintor()
+    {
+        $this->emit('playExtintor');
+    }
+
+    public function playVelocimetro()
+    {
+        $this->emit('playVelocimetro');
+    }
+
+    public function playTriangulo()
+    {
+        $this->emit('playTriangulo');
+    }
+
+    public function playCono()
+    {
+        $this->emit('playCono');
+    }
+
+    public function playLinterna()
+    {
+        $this->emit('playLinterna');
+    }
+
+    public function playMartillo()
+    {
+      $this->emit('playMartillo');
+    }
+
+    public function playLimpiezaFurgon()
+    {
+        $this->emit('playLimpiezaFurgon');
+    }
+
+    public function playLimpiezaCabina()
+    {
+        $this->emit('playLimpiezaCabina');
+    }
+
+    public function playBotiquin()
+    {
+        $this->emit('playBotiquin');
+    }
+
+    public function playResponsabilidad()
+    {
+        $this->emit('playResponsabilidad');
     }
 
     public function increaseStep()

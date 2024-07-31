@@ -706,7 +706,7 @@ class VistaMaquila extends Component
 
             $correoCopia = Arr::flatten($array);
          Mail::to('stevemontenegro_9@hotmail.com')->cc($correoCopia)->send(new NotificacionInformeClienteMaquila($this->Inf->id));
-         Mail::to([$correos])->cc($correoCopia)->send(new NotificacionGuiasAvances($this->Inf->id));
+         Mail::to([$correos])->cc($correoCopia)->send(new NotificacionGuiasAvances($this->datosguias->id));
 
          $this->emit('mensaje', 'Enviado sastifactoriamente');
 

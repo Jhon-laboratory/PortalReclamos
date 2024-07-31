@@ -174,6 +174,13 @@
 
       <div class="mb-3">
         <label for="puntociego" class="form-label">Estado del retrovisor y punto ciego*</label>
+
+        <audio id="myAudioRetrovisores" controls hidden>
+        <source src="{{ asset('audios/retrovosores.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playRetrovisor"><i class="fa-solid fa-volume-high"></i></button>
+
        <table class="table table-striped">
          <tr>
             <th>Retrovisor derecho</th>
@@ -244,6 +251,13 @@
 
       <div class="mb-3">
         <label for="estadofuncionalidad" class="form-label @error('estadofuncionalidad') is-invalid @enderror">Estado y funcionalidad de limpiaparabrisas*</label>
+
+        <audio id="myAudioLimpiaparabrisa" controls hidden>
+        <source src="{{ asset('audios/LIMPIAPARABRISA.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLimpiaparabrisa"><i class="fa-solid fa-volume-high"></i></button>
+
           <table>
         <div class="form-check">
           <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" wire:model.defer="estadofuncionalidad" value="Buen estado: Cumple con sus funciones al 100 sin presentar algun tipo de desperfecto">
@@ -271,6 +285,13 @@
 
       <div class="mb-3">
         <label for="cajafuerte" class="form-label @error('estadofuncionalidad') is-invalid @enderror">Estado de caja fuerte*</label>
+
+        <audio id="myAudioCajaFuerte" controls hidden>
+        <source src="{{ asset('audios/caja fuerte.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playCajaFuerte"><i class="fa-solid fa-volume-high"></i></button>
+
         <table>
         <div class="form-check">
           <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1" wire:model.defer="cajafuerte" value="En buenas condiciones">
@@ -309,6 +330,13 @@
       </div>
       <div class="mb-3">
         <label for="lucesbaja" class="form-label">Luces Bajas y Altas*</label>
+
+        <audio id="myAudioLucesBajas" controls hidden>
+        <source src="{{ asset('audios/luces bajas.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLucesBajas"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('lucesbaja') is-invalid @enderror" id="lucesbaja" wire:model.defer="lucesbaja">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -321,6 +349,13 @@
       </div>
       <div class="mb-3">
         <label for="neblinero" class="form-label">Neblineros*</label>
+
+        <audio id="myAudioNeblineros" controls hidden>
+        <source src="{{ asset('audios/neblinero.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playNeblineros"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('neblinero') is-invalid @enderror" id="neblinero" wire:model.defer="neblinero">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -334,6 +369,13 @@
       </div>
       <div class="mb-3">
         <label for="lucesdireccionales" class="form-label">Estado de las luces Direccionales*</label>
+
+        <audio id="myAudioLucesDirecciones" controls hidden>
+        <source src="{{ asset('audios/lucesDirecciones.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLucesDirecciones"><i class="fa-solid fa-volume-high"></i></button>
+
         <table class="table table-striped">
             <tr>
                 <th>
@@ -372,6 +414,13 @@
       </div>
       <div class="mb-3">
         <label for="luceparqueo" class="form-label">Luces de parqueo*</label>
+
+        <audio id="myAudioLucesParqueo" controls hidden>
+        <source src="{{ asset('audios/LucesParqueo.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLucesParqueo"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('luceparqueo') is-invalid @enderror" id="luceparqueo" wire:model.defer="luceparqueo">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -384,6 +433,13 @@
       </div>
       <div class="mb-3">
         <label for="lucefreno" class="form-label">Luces de freno*</label>
+
+        <audio id="myAudioLucesFreno" controls hidden>
+        <source src="{{ asset('audios/LucesFreno.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLucesFreno"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('lucefreno') is-invalid @enderror" id="lucefreno" wire:model.defer="lucefreno">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -396,6 +452,13 @@
       </div>
       <div class="mb-3">
         <label for="lucesreflectiva" class="form-label">Cinta o luces reflectivas*</label>
+
+        <audio id="myAudioLucesReflectivos" controls hidden>
+        <source src="{{ asset('audios/LucesReflectivas.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLucesReflectivos"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('lucesreflectiva') is-invalid @enderror" id="lucesreflectiva" wire:model.defer="lucesreflectiva">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -409,6 +472,13 @@
       </div>
       <div class="mb-3">
         <label for="faros" class="form-label">Estado de faros*</label>
+
+        <audio id="myAudioFaros" controls hidden>
+        <source src="{{ asset('audios/Faros.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playFaros"><i class="fa-solid fa-volume-high"></i></button>
+
         <div class="mb-2">
           <img src="{{ asset('img/checklist_distribucion_image.jpeg')}}" class="img-thumbnail" width="300" alt="Imagen de distribucion">
         </div>
@@ -461,6 +531,13 @@
     </div>
     <div class="mb-3">
         <label for="frenos" class="form-label">Estado de frenos*</label>
+
+        <audio id="myAudioFrenos" controls hidden>
+        <source src="{{ asset('audios/Frenos.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playFrenos"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('frenos') is-invalid @enderror" id="frenos" wire:model.defer="frenos">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -473,6 +550,13 @@
       </div>
       <div class="mb-3">
         <label for="frenoemergencia" class="form-label">Freno de energencia*</label>
+
+        <audio id="myAudioFrenosEmergencia" controls hidden>
+        <source src="{{ asset('audios/FrenoEmergencia.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playFrenosEmergencia"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('frenoemergencia') is-invalid @enderror" id="frenoemergencia" wire:model.defer="frenoemergencia">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -485,6 +569,13 @@
       </div>
       <div class="mb-3">
         <label for="frenoliquido" class="form-label">Nivel de liquido de freno*</label>
+
+        <audio id="myAudioLiquidoFreno" controls hidden>
+        <source src="{{ asset('audios/LiquidoFreno.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLiquidoFreno"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('frenoliquido') is-invalid @enderror" id="frenoliquido" wire:model.defer="frenoliquido">
             <option>--Seleccionar--</option>
             <option value="Maxima">Maxima</option>
@@ -496,6 +587,13 @@
       </div>
       <div class="mb-3">
         <label for="aceite" class="form-label">Nivel de aceite de Motor*</label>
+
+        <audio id="myAudioAceiteMotor" controls hidden>
+        <source src="{{ asset('audios/AceiteMotor.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playAceiteMotor"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('aceite') is-invalid @enderror" id="aceite" wire:model.defer="aceite">
             <option>--Seleccionar--</option>
             <option value="Nivel Maxima">Nivel Maxima</option>
@@ -507,6 +605,13 @@
       </div>
       <div class="mb-3">
         <label for="refrigerante" class="form-label">Nivel de liquido refrigerante*</label>
+
+        <audio id="myAudioLiquidoRefrigernate" controls hidden>
+        <source src="{{ asset('audios/LiquidoRefrigerante.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLiquidoRefrigernate"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('refrigerante') is-invalid @enderror" id="refrigerante" wire:model.defer="refrigerante">
             <option>--Seleccionar--</option>
             <option value="Nivel Maxima">Nivel Maxima</option>
@@ -518,6 +623,13 @@
       </div>
       <div class="mb-3">
         <label for="balloneta" class="form-label">Estado de la balloneta*</label>
+
+        <audio id="myAudioBalloneta" controls hidden>
+        <source src="{{ asset('audios/Balloneta.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playBalloneta"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('balloneta') is-invalid @enderror" id="balloneta" wire:model.defer="balloneta">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -542,6 +654,13 @@
     </div>
     <div class="mb-3">
         <label for="bocina" class="form-label">Estado de Bocina*</label>
+
+        <audio id="myAudioBocina" controls hidden>
+        <source src="{{ asset('audios/Bocina.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playBocina"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('bocina') is-invalid @enderror" id="bocina" wire:model.defer="bocina">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -553,7 +672,14 @@
         @enderror
       </div>
       <div class="mb-3">
-        <label for="alarmareto" class="form-label">Alarma de reto*</label>
+        <label for="alarmareto" class="form-label">Alarma de retro*</label>
+
+        <audio id="myAudioRetro" controls hidden>
+        <source src="{{ asset('audios/AlarmaRetro.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playRetro"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('alarmareto') is-invalid @enderror" id="alarmareto" wire:model.defer="alarmareto">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -571,7 +697,7 @@
 
     {{-- Herramientas y accesorios --}}
     @if ($currentStep == 5)
-      <div class="step-one">
+      <div class="step-five">
      <div class="form-control">
     <div class="card-header bg-secondary text-white">
       5/8 - Herramientas y accesorios
@@ -579,6 +705,13 @@
     </div>
     <div class="mb-3">
         <label for="llanta" class="form-label">Llanta de emergencia*</label>
+
+        <audio id="myAudioLlantaEmergencia" controls hidden>
+        <source src="{{ asset('audios/llantaEmergente.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLlantaEmergencia"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('llanta') is-invalid @enderror" id="llanta" wire:model.defer="llanta">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -591,6 +724,13 @@
       </div>
       <div class="mb-3">
         <label for="gata" class="form-label">Elevador Hidráulico (Gata)*</label>
+
+        <audio id="myAudioHidraulica" controls hidden>
+        <source src="{{ asset('audios/hidraulicaGata.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playHidraulica"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('gata') is-invalid @enderror" id="gata" wire:model.defer="gata">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -603,6 +743,13 @@
       </div>
       <div class="mb-3">
         <label for="cinturonseguridad" class="form-label">Cinturón de Seguridad*</label>
+
+        <audio id="myAudioCinturonSeguridad" controls hidden>
+        <source src="{{ asset('audios/CinturonSeguridad.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playCinturonSeguridad"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('cinturonseguridad') is-invalid @enderror" id="cinturonseguridad" wire:model.defer="cinturonseguridad">
             <option>--Seleccionar--</option>
             <option value="Buen estado en colores brillante (reflectivo)">Buen estado en colores brillante (reflectivo)</option>
@@ -614,6 +761,13 @@
       </div>
       <div class="mb-3">
         <label for="extintor" class="form-label">Estado del Extintor*</label>
+
+        <audio id="myAudioExtintor" controls hidden>
+        <source src="{{ asset('audios/extintores.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playExtintor"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('extintor') is-invalid @enderror" id="extintor" wire:model.defer="extintor">
             <option>--Seleccionar--</option>
             <option value="Extintor en buen estado con fecha de caducidad larga">Extintor en buen estado con fecha de caducidad larga</option>
@@ -626,6 +780,13 @@
       </div>
       <div class="mb-3">
         <label for="velocimetro" class="form-label">Estado del Velocímetro*</label>
+
+        <audio id="myAudioVelocimetro" controls hidden>
+        <source src="{{ asset('audios/Velocimetro.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playVelocimetro"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('velocimetro') is-invalid @enderror" id="velocimetro" wire:model.defer="velocimetro">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -639,6 +800,13 @@
       </div>
       <div class="mb-3">
         <label for="triangulotranca" class="form-label">Estado de triángulos y Tranca (traba llantas)*</label>
+
+        <audio id="myAudioTriangulo" controls hidden>
+        <source src="{{ asset('audios/TrianguloyTranca.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playTriangulo"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('triangulotranca') is-invalid @enderror" id="triangulotranca" wire:model.defer="triangulotranca">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -654,6 +822,13 @@
       </div>
       <div class="mb-3">
         <label for="conoseguridad" class="form-label">Estado de Conos de seguridad*</label>
+
+        <audio id="myAudioCono" controls hidden>
+        <source src="{{ asset('audios/ConoSeguridad.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playCono"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('conoseguridad') is-invalid @enderror" id="conoseguridad" wire:model.defer="conoseguridad">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -667,6 +842,13 @@
       </div>
       <div class="mb-3">
         <label for="linterna" class="form-label">Linterna de Emergencia*</label>
+
+        <audio id="myAudioLinterna" controls hidden>
+        <source src="{{ asset('audios/LinternaEmergencia.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLinterna"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('linterna') is-invalid @enderror" id="linterna" wire:model.defer="linterna">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -680,6 +862,13 @@
       </div>
       <div class="mb-3">
         <label for="martilloseguridad" class="form-label">Martillo de seguridad.*</label>
+
+        <audio id="myAudioMartillo" controls hidden>
+        <source src="{{ asset('audios/MartilloSeguridad.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playMartillo"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('martilloseguridad') is-invalid @enderror" id="martilloseguridad" wire:model.defer="martilloseguridad">
             <option>--Seleccionar--</option>
             <option value="Buen estado">Buen estado</option>
@@ -697,7 +886,7 @@
 
       {{-- Limpeza y orden del vehículo interno y externo --}}
       @if ($currentStep == 6)
-      <div class="step-one">
+      <div class="step-six">
      <div class="form-control">
     <div class="card-header bg-secondary text-white">
       6/8 - Limpieza y orden del vehículo interno y externo
@@ -705,6 +894,13 @@
     </div>
     <div class="mb-3">
         <label for="limpiezayaseo" class="form-label">Limpieza y aseo interior/exterior del furgón o Quilla *</label>
+
+        <audio id="myAudioLimpiezaFurgon" controls hidden>
+        <source src="{{ asset('audios/LimpiezaFurgon.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLimpiezaFurgon"><i class="fa-solid fa-volume-high"></i></button>
+
         <table class="table table-striped">
          <tr>
             <th>
@@ -759,6 +955,13 @@
       </div>
       <div class="mb-3">
         <label for="limpiezacabina" class="form-label">Limpieza y estado de la cabina *</label>
+
+        <audio id="myAudioLimpiezaCabina" controls hidden>
+        <source src="{{ asset('audios/LimpeizaCabina.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playLimpiezaCabina"><i class="fa-solid fa-volume-high"></i></button>
+
         <table class="table table-striped">
          <tr>
             <th>
@@ -800,7 +1003,7 @@
 
       {{-- Equipo de Primeros Auxilios --}}
       @if ($currentStep == 7)
-      <div class="step-one">
+      <div class="step-seven">
      <div class="form-control">
     <div class="card-header bg-secondary text-white">
       7/8 - Equipo de Primeros Auxilios
@@ -808,6 +1011,13 @@
     </div>
     <div class="mb-3">
         <label for="botiquin" class="form-label">Vehículo cuenta con botiquín de primeros auxilios.*</label>
+
+        <audio id="myAudioBotiquin" controls hidden>
+        <source src="{{ asset('audios/Botiquin.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playBotiquin"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('botiquin') is-invalid @enderror" id="botiquin" wire:model.defer="botiquin">
             <option>--Seleccionar--</option>
             <option value="Si">Si</option>
@@ -823,7 +1033,7 @@
 
       {{-- Responsabilidades del conductor --}}
       @if ($currentStep == 8)
-      <div class="step-one">
+      <div class="step-eight">
      <div class="form-control">
     <div class="card-header bg-secondary text-white">
       8/8 - Responsabilidades del conductor
@@ -831,6 +1041,13 @@
     </div>
     <div class="mb-3">
         <label for="vehiculo" class="form-label">He revisado la carga y acepto el estado de la misma al salir de planta.*</label>
+
+        <audio id="myAudioResponsabilidad" controls hidden>
+        <source src="{{ asset('audios/Responsabilidad.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+         </audio>
+         <button class=" btn btn-sm btn-primary" wire:click="playResponsabilidad"><i class="fa-solid fa-volume-high"></i></button>
+
         <select class="form-select @error('vehiculo') is-invalid @enderror" id="vehiculo" wire:model.defer="vehiculo">
             <option>--Seleccionar--</option>
             <option value="Si acepto">Si acepto</option>
@@ -860,13 +1077,13 @@
         @endif
         @if ($currentStep == 8)
         <div class="col-md-6 col-sm-6 d-flex justify-content-end">
-        <button class="btn btn-success" wire:click="GuardarCampos()" wire:loading.attr='disabled' wire:target='GuardarCampos()' class="disabled:opacity-60">
+        <button class="btn btn-md btn-success" wire:click="GuardarCampos()" wire:loading.attr='disabled' wire:target='GuardarCampos()' class="disabled:opacity-60">
         <div wire:loading>
-         <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+         <span class="spinner-border spinner-border-md" role="status" aria-hidden="true"></span>
          <span >Loading...</span>
          </div>
          <div wire:loading.remove>
-             Enviar
+             TERMINAR
          </div>
         </button>
         </div>
@@ -928,6 +1145,130 @@ Livewire.on('Guardado', function(message){
    });
    window.livewire.on('playParabrisa', () => {
        const audio = document.getElementById('myAudioParabrisa');
+       audio.play();
+   });
+   window.livewire.on('playRetrovisor', () => {
+       const audio = document.getElementById('myAudioRetrovisores');
+       audio.play();
+   });
+   window.livewire.on('playLimpiaparabrisa', () => {
+       const audio = document.getElementById('myAudioLimpiaparabrisa');
+       audio.play();
+   });
+   window.livewire.on('playCajaFuerte', () => {
+       const audio = document.getElementById('myAudioCajaFuerte');
+       audio.play();
+   });
+   window.livewire.on('playLucesBajas', () => {
+       const audio = document.getElementById('myAudioLucesBajas');
+       audio.play();
+   });
+   window.livewire.on('playNeblineros', () => {
+       const audio = document.getElementById('myAudioNeblineros');
+       audio.play();
+   });
+   window.livewire.on('playLucesDirecciones', () => {
+       const audio = document.getElementById('myAudioLucesDirecciones');
+       audio.play();
+   });
+   window.livewire.on('playLucesParqueo', () => {
+       const audio = document.getElementById('myAudioLucesParqueo');
+       audio.play();
+   });
+   window.livewire.on('playLucesFreno', () => {
+       const audio = document.getElementById('myAudioLucesFreno');
+       audio.play();
+   });
+   window.livewire.on('playLucesReflectivos', () => {
+       const audio = document.getElementById('myAudioLucesReflectivos');
+       audio.play();
+   });
+   window.livewire.on('playFaros', () => {
+       const audio = document.getElementById('myAudioFaros');
+       audio.play();
+   });
+   window.livewire.on('playFrenos', () => {
+       const audio = document.getElementById('myAudioFrenos');
+       audio.play();
+   });
+   window.livewire.on('playFrenosEmergencia', () => {
+       const audio = document.getElementById('myAudioFrenosEmergencia');
+       audio.play();
+   });
+   window.livewire.on('playLiquidoFreno', () => {
+       const audio = document.getElementById('myAudioLiquidoFreno');
+       audio.play();
+   });
+   window.livewire.on('playAceiteMotor', () => {
+       const audio = document.getElementById('myAudioAceiteMotor');
+       audio.play();
+   });
+   window.livewire.on('playLiquidoRefrigernate', () => {
+       const audio = document.getElementById('myAudioLiquidoRefrigernate');
+       audio.play();
+   });
+   window.livewire.on('playBalloneta', () => {
+       const audio = document.getElementById('myAudioBalloneta');
+       audio.play();
+   });
+   window.livewire.on('playBocina', () => {
+       const audio = document.getElementById('myAudioBocina');
+       audio.play();
+   });
+   window.livewire.on('playRetro', () => {
+       const audio = document.getElementById('myAudioRetro');
+       audio.play();
+   });
+   window.livewire.on('playLlantaEmergencia', () => {
+       const audio = document.getElementById('myAudioLlantaEmergencia');
+       audio.play();
+   });
+   window.livewire.on('playHidraulica', () => {
+       const audio = document.getElementById('myAudioHidraulica');
+       audio.play();
+   });
+   window.livewire.on('playCinturonSeguridad', () => {
+       const audio = document.getElementById('myAudioCinturonSeguridad');
+       audio.play();
+   });
+   window.livewire.on('playExtintor', () => {
+       const audio = document.getElementById('myAudioExtintor');
+       audio.play();
+   });
+   window.livewire.on('playVelocimetro', () => {
+       const audio = document.getElementById('myAudioVelocimetro');
+       audio.play();
+   });
+   window.livewire.on('playTriangulo', () => {
+       const audio = document.getElementById('myAudioTriangulo');
+       audio.play();
+   });
+   window.livewire.on('playCono', () => {
+       const audio = document.getElementById('myAudioCono');
+       audio.play();
+   });
+   window.livewire.on('playLinterna', () => {
+       const audio = document.getElementById('myAudioLinterna');
+       audio.play();
+   });
+   window.livewire.on('playMartillo', () => {
+       const audio = document.getElementById('myAudioMartillo');
+       audio.play();
+   });
+   window.livewire.on('playLimpiezaFurgon', () => {
+       const audio = document.getElementById('myAudioLimpiezaFurgon');
+       audio.play();
+   });
+   window.livewire.on('playLimpiezaCabina', () => {
+       const audio = document.getElementById('myAudioLimpiezaCabina');
+       audio.play();
+   });
+   window.livewire.on('playBotiquin', () => {
+       const audio = document.getElementById('myAudioBotiquin');
+       audio.play();
+   });
+   window.livewire.on('playResponsabilidad', () => {
+       const audio = document.getElementById('myAudioResponsabilidad');
        audio.play();
    });
 </script>

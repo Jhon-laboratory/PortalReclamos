@@ -60,9 +60,6 @@ class DistribucionsTable extends DataTableComponent
         return [
             Column::make("Id", "id")
                 ->sortable(),
-            Column::make("Fecha", "fecha")
-                ->sortable()
-                ->searchable(),
             Column::make("Centro de Distribucion", "Almacen.name")
                 ->sortable()
                 ->searchable(),
