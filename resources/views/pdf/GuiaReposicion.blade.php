@@ -87,7 +87,7 @@
                 <img src="img/logo.png" width="250">
             </td>
             <td>
-            <h1 class="mt-2" style="color: #333">Guia de Novedades</h1>
+            <h1 class="mt-2" style="color: #333">Guia de Novedades/Reposiciones</h1>
             </td>
             </table>
     </header>
@@ -98,7 +98,10 @@
                 Fecha
             </th>
             <th class="border-2 border-dark text-center">
-                Ot - OTCLIENTE
+                OT
+            </th>
+            <th class="border-2 border-dark text-center">
+             OTCliente
             </th>
             <th class="border-2 border-dark text-center">
                 Guia#
@@ -109,7 +112,10 @@
             {{ $Reposicion->Cabecera->fecha }}
         </td>
         <td class="border-2 border-dark text-center">
-            {{ $Reposicion->Cabecera->codigo }} -  {{ $Reposicion->Cabecera->otcliente }}
+            {{ $Reposicion->Cabecera->codigo }}
+        </td>
+        <td class="border-2 border-dark text-center">
+        {{ $Reposicion->Cabecera->otcliente }}
         </td>
         <td class="border-2 border-dark text-center">
             {{ $Reposicion->n_guia }}
@@ -119,7 +125,7 @@
         <th class="border-2 border-dark text-center">
             Proveedor
         </th>
-        <th class="border-2 border-dark text-center">
+        <th colspan="2" class="border-2 border-dark text-center">
             Cliente
         </th>
         <th class="border-2 border-dark text-center">
@@ -130,7 +136,7 @@
         <td class="border-2 border-dark text-center">
             {{ $Reposicion->Cabecera->Proveedores->social_reason }}
         </td>
-        <td class="border-2 border-dark text-center">
+        <td colspan="2" class="border-2 border-dark text-center">
             {{ $Reposicion->Cabecera->Clientes->social_reason }}
         </td>
         <td class="border-2 border-dark text-center">
@@ -144,7 +150,7 @@
       <th class="border-2 border-dark text-center">
             Codigo
         </th>
-        <th class="border-2 border-dark text-center">
+        <th colspan="2" class="border-2 border-dark text-center">
             Descripción
         </th>
         <th class="border-2 border-dark text-center">
@@ -155,7 +161,7 @@
       <td class="border-2 border-dark text-center">
             {{ $Reposicion->Cabecera->CodigoF->codigo }}
         </td>
-        <td class="border-2 border-dark text-center">
+        <td colspan="2" class="border-2 border-dark text-center">
             {{ $Reposicion->Cabecera->CodigoF->descripcion }}
         </td>
         <td class="border-2 border-dark text-center">

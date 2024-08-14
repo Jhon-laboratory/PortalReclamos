@@ -21,8 +21,8 @@ class DistribucionsTable extends DataTableComponent
 
     public function configure(): void
     {
-        $this->setPrimaryKey('id');
-        $this->setDefaultSort('id', 'desc');
+        $this->setPrimaryKey('id', 'desc');
+        // $this->setDefaultSort('distribucions.id', 'desc');
         $this->setBulkActions([
         'deleteSelected' => 'Eliminar',
         'exportSelected' => 'Exportar'
@@ -58,8 +58,7 @@ class DistribucionsTable extends DataTableComponent
     public function columns(): array
     {
         return [
-            Column::make("Id", "id")
-                ->sortable(),
+            Column::make("Id", "id"),
             Column::make("Centro de Distribucion", "Almacen.name")
                 ->sortable()
                 ->searchable(),
@@ -97,7 +96,7 @@ class DistribucionsTable extends DataTableComponent
 
     public function builder(): builder
     {
-      return Distribucion::where('distribucions.estado', 1);
+        return Distribucion::where('distribucions.estado', 1)->orderBy('distribucions.id', 'desc');
     }
 
     public function deleteSelected()

@@ -62,6 +62,7 @@ use App\Http\Controllers\Correo_clienteController;
 use App\Http\Controllers\Dissatisfaction_serviceController;
 use App\Http\Controllers\EmployeeDistribucionController;
 use App\Http\Controllers\Guia_Confirmacion_MaquilaController;
+use App\Http\Livewire\Componentes\ComponenteCodigo;
 use App\Http\Livewire\Componentes\ComponenteProgramacion;
 use App\Http\Livewire\Distribucion\Solicitudes as DistribucionSolicitudes;
 use App\Http\Livewire\Guest\ChecklistDistribucion;
@@ -185,6 +186,7 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
         Route::get('Reposiciones-Operacion-Maquila/{id}', GuiaReposicionOperacionaMaquila::class)->name('Guia.Reposicion.operacion');
         Route::get('Confirmacion-Maquila-Reposiciones/{id}', GuiaReposicionMaquilaOperacion::class)->name('Guia.Reposicion.Maquila');
         Route::get('Guia-Reposicion/{id}', [Guia_MaquilaController::class, 'GuiaReposicion'])->name('Reposicion.pdf');
+        Route::get('Editar-Componente/{id}', ComponenteCodigo::class)->name('Componente.editar');
 
         //Rutas de Check list de pasillos.
           Route::resource('ChecksPasillos', PasilloController::class)->except(['show'])->parameters(['checkPasillos', 'checkPasillo'])->names('check.pasillos');

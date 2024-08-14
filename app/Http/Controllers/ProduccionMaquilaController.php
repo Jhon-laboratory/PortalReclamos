@@ -32,9 +32,15 @@ class ProduccionMaquilaController extends Controller
     public function informeCierre(){
         if (auth()->user()->userable_type == "App\Models\Supplier") {
          $CabecerasCierre = Cabecera::whereIn('estado', [4,5])->where('supplier_id', Auth::user()->Supplier->id)->get();
+        }if (auth()->user()->userable_type == "App\Models\Client") {
+            $clients[] = auth()->user()->Clientes->id;
+            // foreach ($clients as $value) {
+            //     $cliente[] = $value->id;
+            // }
+            $CabecerasCierre = Cabecera::whereIn('estado', [3,4,5])->whereIn('client_id', $clients)->get();
         } else {
-          if (auth()->user()->id == 31 || auth()->user()->id == 35 || auth()->user()->id == 2) {
-            $CabecerasCierre = Cabecera::whereIn('estado', [3,4,5])->get();
+          if (auth()->user()->id == 31 || auth()->user()->id == 35 || auth()->user()->id == 1) {
+            $CabecerasCierre = Cabecera::whereIn('estado', [1,2,3,4,5])->get();
           } else {
             $clients = auth()->user()->Employee->clients;
             foreach ($clients as $value) {

@@ -1,4 +1,7 @@
 $('#reclamos').DataTable({
+    "language": {
+            "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+    },
         responsive: true,
         autoWidth: true,
         processing: true,

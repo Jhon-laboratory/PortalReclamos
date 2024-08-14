@@ -3,7 +3,7 @@
         <div class="">
             <div class="page-title">
                 <div class="title_left">
-                    <h3>Plataforma de Maquila - Reposiciones</h3>
+                    <h3>Plataforma de Maquila - Reposiciones/Novedades</h3>
                 </div>
 
                 <div class="title_right">

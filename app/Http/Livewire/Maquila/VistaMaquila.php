@@ -430,7 +430,7 @@ class VistaMaquila extends Component
              'caj_uni' => $validarNovedad['empaque'],
              'estado' => $validarNovedad['estado'],
              'observacion' => $this->observacion,
-             'imagen'=> $imagene
+             'imagen'=> $imagene ?? null
         ]);
         // }
 
@@ -597,25 +597,60 @@ class VistaMaquila extends Component
         if ($Novedades == null) {
 
         }else {
-            $this->guias = Guia_remicion::generateUniqueGuia(8);
-            $datosguiasNovedad = Guia_remicion::create([
-            'cabecera_id' => $this->Inf->id,
-            'n_guia' => $this->guias,
-            'estado' => 6,
-            'client_id' => $this->Inf->client_id,
-           ]);
 
-         $GuiasNovedad = Maquila_novedades::select('*')
-        ->where('cabecera_id', $this->Inf->id)
-        ->where('programacione_id', $this->Programacion)
-        ->whereDate('created_at', now()->format('Y-m-d'))->get();
+        $datosCrearGuias = Maquila_novedades::whereIn('id', $Novedades)->whereIn('estado', ["Mal estado","Buen estado"])->whereDate('created_at', now()->format('Y-m-d'))->get();
+            if (isset($datosCrearGuias)) {
+        $this->guias = Guia_remicion::generateUniqueGuia(8);
+        $datosguiasNovedades = Guia_remicion::create([
+        'cabecera_id' => $this->Inf->id,
+        'n_guia' => $this->guias,
+        'estado' => 9,
+        'client_id' => $this->Inf->client_id,
+        'user_id' => auth()->user()->id,
+       ]);
 
-          foreach ($GuiasNovedad as $value) {
-              $ids[] = $value->id;
-          }
-          $Novedades = DB::table('maquila_novedades')
+       foreach ($datosCrearGuias as $value11) {
+        $ids[] = $value11->id;
+       }
+
+       $ActualizarNovedades = DB::table('maquila_novedades')
           ->whereIn('id', $ids)
+          ->update(['guia_remicion_id' => $datosguiasNovedades->id]);
+
+       }
+
+       $datosCrearGuia = Maquila_novedades::whereIn('id', $Novedades)->whereIn('estado', ["Sobrante","Faltante"])->whereDate('created_at', now()->format('Y-m-d'))->get();
+
+    //    dd($datosCrearGuia);
+
+       if (isset($datosCrearGuia)) {
+        $this->guias = Guia_remicion::generateUniqueGuia(8);
+        $datosguiasNovedad = Guia_remicion::create([
+        'cabecera_id' => $this->Inf->id,
+        'n_guia' => $this->guias,
+        'estado' => 6,
+        'client_id' => $this->Inf->client_id,
+       ]);
+
+       foreach ($datosCrearGuia as $value10) {
+        $idst[] = $value10->id;
+       }
+
+       $updateNovedades = DB::table('maquila_novedades')
+          ->whereIn('id', $idst)
           ->update(['guia_remicion_id' => $datosguiasNovedad->id]);
+       }
+
+        //     dd($datosCrearGuias);
+
+        //     $GuiasNovedad = Maquila_novedades::select('*')
+        //     ->where('cabecera_id', $this->Inf->id)
+        //     ->where('programacione_id', $this->Programacion)
+        //     ->whereDate('created_at', now()->format('Y-m-d'))->get();
+
+        //   foreach ($GuiasNovedad as $value) {
+        //       $ids[] = $value->id;
+        //   }
 
         }
 
@@ -702,10 +737,10 @@ class VistaMaquila extends Component
                 $CorreOperacion[] = $usuarios->email;
                 }
             }
-            $array = [$CorreOperacion, "OcortezH@ransa.net"];
+            $array = [$CorreOperacion];
 
             $correoCopia = Arr::flatten($array);
-         Mail::to('stevemontenegro_9@hotmail.com')->cc($correoCopia)->send(new NotificacionInformeClienteMaquila($this->Inf->id));
+        // Mail::to('stevemontenegro_9@hotmail.com')->cc($correoCopia)->send(new NotificacionInformeClienteMaquila($this->Inf->id));
          Mail::to([$correos])->cc($correoCopia)->send(new NotificacionGuiasAvances($this->datosguias->id));
 
          $this->emit('mensaje', 'Enviado sastifactoriamente');
@@ -731,11 +766,11 @@ class VistaMaquila extends Component
                 $CorreOperacion[] = $usuarios->email;
                 }
             }
-            $array = [$CorreOperacion, "OcortezH@ransa.net"];
+            $array = [$CorreOperacion];
 
             $correoCopia = Arr::flatten($array);
 
-          Mail::to('stevemontenegro_9@hotmail.com')->cc($correoCopia)->send(new NotificacionInformeClienteMaquila($this->Inf->id));
+          // Mail::to('stevemontenegro_9@hotmail.com')->cc($correoCopia)->send(new NotificacionInformeClienteMaquila($this->Inf->id));
           Mail::to([$correos])->cc($correoCopia)->send(new NotificacionGuiasAvances($this->datosguias->id));
 
           $this->emit('mensaje', 'Enviado sastifactoriamente');

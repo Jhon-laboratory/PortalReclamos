@@ -853,8 +853,9 @@
                                             <select class="form-select input @error('estado') is-invalid @enderror" wire:model.defer='estado' style="width: 150px" id="floatingSelect">
                                                 <option selected>Seleccionar</option>
                                                 <option value="Mal estado">Mal estado</option>
-                                                <option value="Reprocesados">Reprocesados</option>
-                                                <option value="Rechazado">Rechazado</option>
+                                                <option value="Sobrante">Sobrante</option>
+                                                <option value="Faltante">Faltante</option>
+                                                <option value="Buen estado">Buen estado</option>
                                               </select>
                                               <label for="floatingSelect" class="text-lead-900">Estado</label>
                                         </div>

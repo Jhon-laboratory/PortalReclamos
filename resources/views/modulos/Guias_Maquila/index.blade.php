@@ -85,6 +85,9 @@
                                                     @case(6)
                                                     <span class="bg-lead-500 p-1 rounded text-white">Reposiciones</span>
                                                     @break
+                                                    @case(9)
+                                                    <span class="bg-lead-500 p-1 rounded text-white">Recibir Novedades</span>
+                                                    @break
                                                 @default
 
                                             @endswitch
@@ -107,7 +110,9 @@
                                                         @case(6)
                                                         <a href="{{ route('adm.Guia.Reposicion.operacion', encrypt($Cabeceras->id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
                                                         @break
-
+                                                        @case(9)
+                                                        <a href="{{ route('adm.Guia.Reposicion.operacion', encrypt($Cabeceras->id)) }}" class="btn btn-orange-500 text-white border"><i class="fa fa-info"></i></a>
+                                                        @break
                                                     @default
 
                                                 @endswitch

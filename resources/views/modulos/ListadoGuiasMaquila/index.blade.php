@@ -56,6 +56,12 @@
                                         <td>
 
                                            @switch($listados->estado)
+                                                   @case(1)
+                                                   <span class="bg-green-500 p-1 rounded text-white">Pendiente - Operación</span>
+                                                   @break
+                                                   @case(2)
+                                                   <span class="bg-green-500 p-1 rounded text-white">Pendiente - Maquila</span>
+                                                   @break
                                                     @case(3)
                                                     <span class="bg-green-500 p-1 rounded text-white">Cerrado Operación - Maquila</span>
                                                     @break

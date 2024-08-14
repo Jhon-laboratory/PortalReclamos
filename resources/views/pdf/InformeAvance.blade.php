@@ -475,15 +475,6 @@
             Cantidad Personal
         </th>
         <th class="border-2 border-dark text-center">
-            Hora Pausa
-        </th>
-        <th class="border-2 border-dark text-center">
-            Hora de Reinicio
-         </th>
-         <th class="border-2 border-dark text-center">
-            cantidad Personal
-        </th>
-        <th class="border-2 border-dark text-center">
             Fecha de registro
         </th>
      </tr>
@@ -513,23 +504,6 @@
         </td>
         <td class="border-2 border-dark text-center">
             {{ $Programa->n_persona_1 }}
-        </td>
-        <td class="border-2 border-dark text-center">
-            @if ($Programa->hora_pausa == null)
-
-            @else
-            {{ $Programa->hora_pausa->format('H:i')}}
-            @endif
-        </td>
-        <td class="border-2 border-dark text-center">
-            @if ($Programa->hora_reinicio == null)
-
-            @else
-            {{ $Programa->hora_reinicio->format('H:i') }}
-            @endif
-        </td>
-        <td class="border-2 border-dark text-center">
-            {{ $Programa->n_persona_2 }}
         </td>
         <td class="border-2 border-dark text-center">
             {{ $Programa->created_at->format('Y-m-d') }}

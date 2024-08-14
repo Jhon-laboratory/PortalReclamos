@@ -26,7 +26,7 @@ class Guia_MaquilaController extends Controller
         foreach ($clients as $value) {
             $cliente[] = $value->id;
         }
-       $Cabecera = Guia_remicion::whereIn('client_id', $cliente)->whereIn('estado', [1,2,4,6])->orWhereIn('estado_maquila', [1,2,3])->get();
+       $Cabecera = Guia_remicion::whereIn('client_id', $cliente)->whereIn('estado', [1,2,4,6,9])->orWhereIn('estado_maquila', [1,2,3])->get();
 
        return view('modulos.Guias_Maquila.index', compact('Cabecera'));
     }
@@ -94,7 +94,7 @@ class Guia_MaquilaController extends Controller
 
         $ipdf = PDF::loadView('pdf.InformeAvance', compact('ia', 'comp'));
 
-        return $ipdf->stream("$ia->codigo.pdf");
+        return $ipdf->stream($ia->codigo.".pdf");
     }
 
 
@@ -110,7 +110,7 @@ class Guia_MaquilaController extends Controller
 
         $opdf = PDF::loadView('pdf.GuiaMaquilaOperacion', compact('Go'));
 
-        return $opdf->stream("$Go->n_guia.pdf");
+        return $opdf->stream($Go->n_guia.".pdf");
     }
 
      /**

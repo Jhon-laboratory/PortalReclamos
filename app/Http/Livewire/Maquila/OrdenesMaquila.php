@@ -320,14 +320,7 @@ class OrdenesMaquila extends Component
 
     function Enviar()
     {
-        // $Inf = Cabecera::find($this->GuardarCabecera->id);
-        // foreach ($Inf->Clientes->empleado as $Responsables) {
-        //  $Operacion = $Responsables->users;
-        //  foreach ($Operacion as $usuarios) {
-        //  $CorreOperacion[] = $usuarios->email;
-        //  }
-        //  }
-        //  dd($CorreOperacion);
+
         $this->guia = Guia_remicion::generateUniqueGuia(8);
         $datosguias = Guia_remicion::create([
         'cabecera_id' => $this->GuardarCabecera->id,
@@ -342,18 +335,24 @@ class OrdenesMaquila extends Component
 
        $Inf = Cabecera::find($this->GuardarCabecera->id);
 
+       foreach ($Inf->Clientes->users as $correoCliente) {
+           $ClienteC[] = $correoCliente->email;
+         }
+
        foreach ($Inf->Clientes->empleado as $Responsables) {
         $Operacion = $Responsables->users;
         foreach ($Operacion as $usuarios) {
         $CorreOperacion[] = $usuarios->email;
         }
         }
-        $array = [$CorreOperacion, "OcortezH@ransa.net"];
+        $array = [$CorreOperacion];
         $correoCopia = Arr::flatten($array);
-       Mail::to('stevemontenegro_9@hotmail.com')->cc($correoCopia)->send(new NotificacionClienteMaquila($this->GuardarCabecera->id));
+
+
+       Mail::to($ClienteC)->cc($correoCopia)->send(new NotificacionClienteMaquila($this->GuardarCabecera->id));
        Mail::to('stevenmontorres96@gmail.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionOperacionMaquila($this->GuardarCabecera->id));
        if ($this->GuardarCabecera->supplier_id == 1) {
-        Mail::to('nchango@dprissa.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionMaquila($this->GuardarCabecera->id));
+        Mail::to('dprissa@proveedor.com')->cc(['smontenegrot@ransa.net'])->send(new NotificacionMaquila($this->GuardarCabecera->id));
        }else {
         # code...
        }

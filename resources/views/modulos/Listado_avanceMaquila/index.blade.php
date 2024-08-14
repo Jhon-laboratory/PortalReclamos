@@ -36,6 +36,7 @@
                                     <tr>
                                         <th>ID</th>
                                         <th>Orden de Trabajo</th>
+                                        <th>Orden de Cliente</th>
                                         <th>Cantidad</th>
                                         <th data-priority="1">Proveedor</th>
                                         <th>Fecha de la Solicitud</th>
@@ -52,6 +53,7 @@
                                        <tr>
                                         <td>{{ $Cabecera->id }}</td>
                                         <td> <strong>{{ $Cabecera->codigo }}</strong></td>
+                                        <td>{{$Cabecera->otcliente}}</td>
                                         <td>{{ $Cabecera->cantidad }} {{ $Cabecera->cj_un }}</td>
                                         <td>{{ $Cabecera->Proveedores->social_reason }}</td>
                                         <td>{{ $Cabecera->fecha }}</td>
@@ -67,6 +69,12 @@
                                         <td>{{ $Cabecera->solicitud }}</td>
                                         <td>
                                             @switch($Cabecera->estado)
+                                               @case(1)
+                                               <span class="bg-lead-500 p-1 rounded btn-group btn-group-sm text-white" style="font-size: 11px">En Espera Confirmacion de Operación</span>
+                                               @break
+                                               @case(2)
+                                               <span class="bg-lead-500 p-1 rounded btn-group btn-group-sm text-white" style="font-size: 11px">En Espera Confirmacion de Maquila</span>
+                                               @break
                                                 @case(3)
                                                 <span class="bg-green-500 p-1 rounded btn-group btn-group-sm text-white" style="font-size: 11px">En Espera</span>
                                                 @break
@@ -85,6 +93,24 @@
                                                 {{--  <a href="{{ route('adm.Reporte.muestreo.maquila', encrypt($Cabecera->id)) }}" class="btn btn-green-500 text-white border" target="_blank" ><i class="fa fa-file-pdf"></i> Reporte de Muestreo</a>  --}}
 
                                                 @switch($Cabecera->estado)
+                                                   @case(1)
+                                                   @if (auth()->user()->id == 31 || auth()->user()->id == 35 || auth()->user()->id == 1)
+                                                    <a href="{{route('adm.Guias.Maquila.edit', encrypt($Cabecera->id))}}" class="btn btn-orange-500 text-white border" style="font-size:11px"><i class="fa fa-file-pdf"></i> Cierre de la actividad</a>
+                                                    <a href="{{route('adm.Programacion.Produccion', encrypt($Cabecera->id))}}" class="btn btn-green-500 text-white border" style="font-size:11px"><i class="fa fa-file-pdf"></i> Programación</a>
+                                                    <a href="{{ route('adm.Componente.editar', encrypt($Cabecera->id)) }}" class="btn btn-green-500 text-white border" style="font-size:11px"><i class="fa fa-file-pdf"></i>Componentes</a>
+                                                    @else
+
+                                                    @endif
+                                                   @break
+                                                   @case(2)
+                                                   @if (auth()->user()->id == 31 || auth()->user()->id == 35 || auth()->user()->id == 1)
+                                                    <a href="{{route('adm.Guias.Maquila.edit', encrypt($Cabecera->id))}}" class="btn btn-orange-500 text-white border" style="font-size:11px"><i class="fa fa-file-pdf"></i> Cierre de la actividad</a>
+                                                    <a href="{{route('adm.Programacion.Produccion', encrypt($Cabecera->id))}}" class="btn btn-green-500 text-white border" style="font-size:11px"><i class="fa fa-file-pdf"></i> Programación</a>
+                                                    <a href="{{route('adm.Componente.editar', encrypt($Cabecera->id))}}" class="btn btn-green-500 text-white border" style="font-size:11px"><i class="fa fa-file-pdf"></i>Componentes</a>
+                                                    @else
+
+                                                    @endif
+                                                   @break
                                                     @case(3)
                                                    {{--<a href="{{ route('adm.Informe.avances.maquila', encrypt($Cabecera->id)) }}" class="btn btn-lead-500 text-white border" target="_blank"><i class="fa fa-file-pdf"></i> Informe de Avances</a>--}}
                                                     @if (auth()->user()->id == 31 || auth()->user()->id == 35 || auth()->user()->id == 1)

@@ -258,6 +258,7 @@
                          </li> --}}
                             @break
                             @case('App\Models\Client')
+                            @can('adm.clients.muestreo.index')
                             <li><a><i class="fa-solid fa-list-ul"></i> Listado Muestreo Cliente <span class="fa fa-chevron-down"></span></a>
                                 <ul class="nav child_menu">
                                     <li class="sub_menu"><a
@@ -265,6 +266,21 @@
                                     </li>
                                 </ul>
                             </li>
+                            @endcan
+                            @can('adm.Cierre.informe')
+                            <li><a><i class="fa-solid fa-list-ul"></i> Administración Cliente<span class="fa fa-chevron-down"></span></a>
+                                <ul class="nav child_menu">
+                                    <li class="sub_menu"><a
+                                        href="{{ route('adm.Cierre.informe') }}">Listado de Actividades</a>
+                                    </li>
+                                    @can('adm.Listado.guias.maquila.index')
+                                    <li class="sub_menu"><a
+                                        href="{{ route('adm.Listado.guias.maquila.index') }}">Listado de Guias</a>
+                                    </li>
+                                    @endcan
+                                </ul>
+                            </li>
+                            @endcan
                             @break
                             @case('App\Models\Supplier')
 

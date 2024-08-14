@@ -45,14 +45,19 @@ class ConfirmarOperacion extends Component
             }
 
           } else {
+
           $Actualizar = DB::table('guia_remicions')
           ->where('id', $this->Maquila->id)
           ->update(['user_id' => auth()->user()->id,
             'observacion' => $this->Observacion,
             'estado' => 5]);
 
+            foreach ($this->Maquila->Cabecera->Clientes->users as $correoCliente) {
+                $Cliente[] = $correoCliente->email;
+              }
+
             //Generar un aviso de correo de las guias ya firmada para el cliente y proveedor y operacion.
-            Mail::to('SMontenegroT@ransa.net')->cc('OcortezH@ransa.net')->send(new NotificacionGuiasAvances($this->Maquila->id));
+            Mail::to($Cliente)->cc('SMontenegroT@ransa.net')->send(new NotificacionGuiasAvances($this->Maquila->id));
 
             return redirect()->route('adm.Guias.Maquila.index');
         }
