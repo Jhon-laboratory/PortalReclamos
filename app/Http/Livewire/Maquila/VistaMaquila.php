@@ -559,7 +559,7 @@ class VistaMaquila extends Component
     }
 }
 
-
+  // guar los avances de las maquilas
     function EnviarYregistarguia()
     {
         if ($this->Programacion == null) {
@@ -589,6 +589,7 @@ class VistaMaquila extends Component
             if ($Muestreo == null) {
               $this->emit('Error','No ha registrado el Reporte de Muestreo.');
             } else {
+            // Guias de reposiciones
           $datoNovedades = Maquila_novedades::where('programacione_id', $this->Programacion)->where('cabecera_id', $this->Inf->id)->get();
           $Novedades = null;
           foreach ($datoNovedades as $value4) {
@@ -640,6 +641,8 @@ class VistaMaquila extends Component
           ->whereIn('id', $idst)
           ->update(['guia_remicion_id' => $datosguiasNovedad->id]);
        }
+
+       // crear los corres para las guias de resposicon.
 
         //     dd($datosCrearGuias);
 

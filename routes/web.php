@@ -62,10 +62,12 @@ use App\Http\Controllers\Correo_clienteController;
 use App\Http\Controllers\Dissatisfaction_serviceController;
 use App\Http\Controllers\EmployeeDistribucionController;
 use App\Http\Controllers\Guia_Confirmacion_MaquilaController;
+use App\Http\Controllers\pruebaController;
 use App\Http\Livewire\Componentes\ComponenteCodigo;
 use App\Http\Livewire\Componentes\ComponenteProgramacion;
 use App\Http\Livewire\Distribucion\Solicitudes as DistribucionSolicitudes;
 use App\Http\Livewire\Guest\ChecklistDistribucion;
+use App\Http\Livewire\Guest\FormularioDePrueba;
 use App\Http\Livewire\Maquila\ConfirmarOperacion;
 use App\Http\Livewire\Maquila\GuiaReposicionMaquilaOperacion;
 use App\Http\Livewire\Maquila\GuiaReposicionOperacionaMaquila;
@@ -92,6 +94,7 @@ Route::get('Reclamo', ReclamoCliente::class)->name('reclamo.visita');
 Route::get('Encuesta/cliente/{solicitude}', EncuentaCliente::class)->name('encuesta.cliente');
 Route::get('Muestreos cliente', Muestreos::class)->name('muestreo.cliente');
 Route::get('Checklist-Inspeccion-Transporte', ChecklistDistribucion::class)->name('Checklist.Distribucion');
+Route::get('Formulario-de-prueba', FormularioDePrueba::class)->name('prueba');
 
 
 // Rutas para usuarios administrador
@@ -101,6 +104,9 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
         Route::get('/dashboard', function () {
             return view('dashboard');
         })->name('dashboard');
+
+        Route::resource('formulario-prueba', pruebaController::class)->except(['show'])->parameters(['Prueba' => 'Prueba de formulario'])->names('prueba.form');
+
         Route::post('dataacciones', [ActionController::class, 'getData'])->name('data');
         Route::resource('acciones', ActionController::class)->except(['show'])->parameters(['acciones' => 'action'])->names('actions');
         Route::post('dataservicios_insatisfaccions', [Dissatisfaction_serviceController::class, 'getData'])->name('data');

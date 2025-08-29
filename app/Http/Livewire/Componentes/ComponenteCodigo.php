@@ -18,12 +18,13 @@ class ComponenteCodigo extends Component
         'Componente_edit.fecha'=> 'required',
     ];
 
-
+    // Consulta de los datos generales.
     public function mount($id)
     {
     $this->Componente = Cabecera::find(decrypt($id));
     }
 
+    //Abrir el modal para editar la programacion
     function EditProgramacion(Produccione $Componente_edit)
     {
         $this->Componente_edit = $Componente_edit;
@@ -31,6 +32,7 @@ class ComponenteCodigo extends Component
         $this->abrir = true;
     }
 
+    //actualizar los campos requerido.
     function Update()
     {
         $this->validate();
@@ -44,6 +46,7 @@ class ComponenteCodigo extends Component
        return redirect()->route('adm.Componente.editar', encrypt($this->Componente->id));
     }
 
+  //Eliminar los compomentes para el armando de combo
     function EliminarComponentes($id)
     {
         $elimanarComponente = DB::table('producciones')->where('id', $id)->delete();

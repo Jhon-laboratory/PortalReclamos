@@ -226,6 +226,12 @@
                     </ul>
                     </li>
 
+                    <li><a><i class="fa fa-truck-arrow-right"></i> Prueba Formulario <span class="fa fa-chevron-down"></span></a>
+                        <ul class="nav child_menu">
+                          <li><a href="{{ route('adm.prueba.form.index') }}">Resultados</a></li>
+                    </ul>
+                    </li>
+
                     {{--  <li><a> Prueba de Catalogo de Producto <span class="fa fa-chevron-down"></span></a>
                         <ul class="nav child_menu">
                           <li><a href="{{ route('Prueba.DI') }}">Catalogo Disensa</a></li>
